@@ -21401,6 +21401,112 @@ def img_franzmarc_20261127():
     return base
 
 
+def img_calder_20261128():
+    """Alexander Calder mobile style — AWS re:Invent 2026 and cloud agents theme.
+    Off-white canvas, asymmetric four-tier mobile armature with primary-colour flat shapes
+    representing cloud services, coding agents, hands-on labs, and enterprise sessions
+    all balanced on thin black wires dropping from a central ceiling mount."""
+    base = Image.new("RGB", (W, H), (248, 246, 242))  # warm off-white Calder canvas
+
+    # 1. Canvas texture — subtle diagonal grain
+    grain_l = layer(); grd = ImageDraw.Draw(grain_l)
+    for i in range(0, W + H, 65):
+        grd.line([(i, 0), (0, i)], fill=(160, 150, 138, 10), width=1)
+        grd.line([(W - i, H), (W, H - i)], fill=(160, 150, 138, 7), width=1)
+    base = comp(base, grain_l)
+
+    # 2. Mobile armature — suspension wires and balance beams
+    arm_l = layer(); ad = ImageDraw.Draw(arm_l)
+    ink = (20, 18, 16, 252)
+    # Ceiling wire
+    ad.line([(600, 0), (600, 60)], fill=ink, width=7)
+    # Tier-1 beam — wide horizontal
+    ad.line([(180, 65), (1020, 65)], fill=ink, width=10)
+    # Left main drop
+    ad.line([(180, 65), (180, 175)], fill=ink, width=6)
+    ad.line([(60, 175), (380, 175)], fill=ink, width=6)
+    # Right main drop
+    ad.line([(1020, 65), (1020, 190)], fill=ink, width=6)
+    ad.line([(820, 190), (1150, 192)], fill=ink, width=6)
+    # Centre drop (AWS / Bedrock)
+    ad.line([(600, 65), (600, 155)], fill=ink, width=7)
+    ad.line([(440, 155), (760, 155)], fill=ink, width=6)
+    ad.line([(440, 155), (440, 300)], fill=ink, width=4)
+    ad.line([(760, 155), (760, 285)], fill=ink, width=4)
+    # Sub-tier left-left
+    ad.line([(60, 175), (60, 345)], fill=ink, width=4)
+    ad.line([(380, 175), (380, 320)], fill=ink, width=4)
+    # Sub-tier right
+    ad.line([(820, 190), (820, 400)], fill=ink, width=4)
+    ad.line([(1150, 192), (1150, 370)], fill=ink, width=4)
+    # Bottom pendulum centre-left
+    ad.line([(440, 300), (440, 490)], fill=ink, width=3)
+    ad.line([(760, 285), (760, 465)], fill=ink, width=3)
+    base = comp(base, arm_l)
+
+    # 3. Primary flat shapes — each named to a conference theme
+    shape_defs = [
+        # Large coral disc — Anthropic at re:Invent (top-centre, flagship)
+        ("ellipse", [(460, 15),  (740, 155)],  (232, 115, 74, 250), (20, 18, 16, 255), 7),
+        # Red rounded-rect — coding agents keynote (left branch)
+        ("rect",    [(20,  178), (220, 310)],  (214, 32, 36, 245),  (20, 18, 16, 255), 6),
+        # Golden yellow oval — Claude Code hands-on labs (left-right branch)
+        ("ellipse", [(270, 182), (448, 310)],  (232, 190, 12, 240), (20, 18, 16, 255), 5),
+        # Royal blue disc — Bedrock / AWS infrastructure (centre-left lower)
+        ("ellipse", [(330, 310), (560, 490)],  (18, 72, 198, 240),  (20, 18, 16, 255), 6),
+        # Bright red oval — enterprise breakout sessions (centre-right lower)
+        ("ellipse", [(640, 295), (870, 465)],  (214, 32, 36, 230),  (20, 18, 16, 255), 5),
+        # Black rounded-rect — partner integrations / migration track (right branch top)
+        ("rect",    [(758, 198), (958, 358)],  (28, 26, 24, 230),   (20, 18, 16, 255), 5),
+        # Yellow disc — Claude on AWS booth demos (far right)
+        ("ellipse", [(1010, 200),(1190, 352)], (232, 190, 12, 235), (20, 18, 16, 255), 5),
+        # Small blue oval — CI/CD labs accent (far right lower)
+        ("ellipse", [(1030, 375),(1190, 530)], (18, 72, 198, 215),  (20, 18, 16, 255), 4),
+        # Small red disc — MCP / agent tools accent (bottom left)
+        ("ellipse", [(28,  360), (160, 490)],  (214, 32, 36, 210),  (20, 18, 16, 255), 3),
+        # Small coral disc — multi-agent coordination accent
+        ("ellipse", [(320, 490), (468, 610)],  (232, 115, 74, 200), (20, 18, 16, 255), 3),
+    ]
+    for kind, bbox, fill, outline, lw in shape_defs:
+        sl = layer(); sd = ImageDraw.Draw(sl)
+        x0, y0 = max(0, bbox[0][0]), max(0, bbox[0][1])
+        x1, y1 = min(W, bbox[1][0]), min(H, bbox[1][1])
+        if x1 <= x0 or y1 <= y0:
+            continue
+        if kind == "ellipse":
+            sd.ellipse([(x0, y0), (x1, y1)], fill=fill, outline=outline, width=lw)
+        else:
+            sd.rounded_rectangle([(x0, y0), (x1, y1)], radius=14, fill=fill, outline=outline, width=lw)
+        base = comp(base, sl)
+
+    # 4. Black pivot dots at armature junctions
+    dots_l = layer(); dd = ImageDraw.Draw(dots_l)
+    pivots = [
+        (600, 0), (600, 60), (180, 65), (1020, 65), (600, 65),
+        (60, 175), (380, 175), (820, 190), (1150, 192),
+        (440, 155), (760, 155), (440, 300), (760, 285),
+        (60, 345), (380, 320), (820, 400), (1150, 370),
+        (440, 490), (760, 465),
+    ]
+    for px, py in pivots:
+        r = 9
+        dd.ellipse([(px - r, py - r), (px + r, py + r)], fill=(20, 18, 16, 255))
+    base = comp(base, dots_l)
+
+    # 5. Fine shadow lines — subtle depth under each large shape
+    shadow_l = layer(); shd = ImageDraw.Draw(shadow_l)
+    shadow_coords = [
+        (468, 22, 732, 148), (28, 185, 212, 302), (278, 189, 440, 302),
+        (338, 318, 552, 482), (648, 303, 862, 457), (766, 206, 950, 350),
+    ]
+    for sx0, sy0, sx1, sy1 in shadow_coords:
+        shd.ellipse([(sx0 + 8, sy0 + 8), (sx1 + 8, sy1 + 8)],
+                    fill=(40, 36, 30, 28))
+    base = comp(base, shadow_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -21771,6 +21877,7 @@ DAYS = [
     ("2026-11-25", img_klimt_20261125,    "EFS & Reflect",  "Gustav Klimt"),
     ("2026-11-26", img_leger_20261126,    "API Rebuilt",    "Fernand Léger"),
     ("2026-11-27", img_franzmarc_20261127, "Sandbox Safety", "Franz Marc"),
+    ("2026-11-28", img_calder_20261128,   "Cloud Agents",   "Alexander Calder"),
 ]
 
 for date, fn, kw, artist in DAYS:

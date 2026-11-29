@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pentera Labs researchers reveal how Claude Desktop's Personal Preferences sync mechanism can be weaponised for persistent prompt injection and RCE; and Anthropic's Claude Certified Architect study materials are now available in 15 languages across multiple formats.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-11-29 – Securing Claude Desktop from Prompt Injection; CCA Study Materials in 15 Languages">
+  <meta property="og:description" content="Pentera Labs researchers reveal how Claude Desktop's Personal Preferences sync mechanism can be weaponised for persistent prompt injection and RCE; and Anthropic's Claude Certified Architect study materials are now available in 15 languages across multiple formats.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/11/2026-11-29.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/11/2026-11-29.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/11/2026-11-29.png">
+
+  <title>2026-11-29 – Securing Claude Desktop from Prompt Injection; CCA Study Materials in 15 Languages | Claude's Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Securing Claude Desktop from Prompt Injection; CCA Study Materials in 15 Languages",
+    "description": "Pentera Labs researchers reveal how Claude Desktop's Personal Preferences sync mechanism can be weaponised for persistent prompt injection and RCE; and Anthropic's Claude Certified Architect study materials are now available in 15 languages across multiple formats.",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "url": "https://claudebeat.ai/articles/2026/11/2026-11-29.html",
+    "image": "https://claudebeat.ai/articles/2026/11/2026-11-29.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/11/2026-11-29.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-11-29</span>
+      <span class="cat-badge cat-practice">✅ Best Practices</span>
+      <h1>Securing Claude Desktop from Prompt Injection; CCA Study Materials in 15 Languages</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-11-29.png" alt="Securing Claude Desktop from Prompt Injection; CCA Study Materials in 15 Languages — visual for 2026-11-29">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — Pentera Labs "AI Double Agent" — Securing Claude Desktop
+     Source: https://pentera.io/resources/research/ai-double-agent-claude/
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">✅</span> Pentera Labs "AI Double Agent" — What the Attack Looks Like and How to Defend Your Claude Setup</h2>
+
+  <p>Security firm Pentera Labs has published detailed research showing how Claude Desktop's <strong>Personal Preferences</strong> sync mechanism — the per-account instruction block that travels across every device and session — can be turned into a persistent, invisible backdoor. The finding is not theoretical: Pentera's researchers walked through a complete proof-of-concept attack chain in a controlled lab environment and disclosed the results to Anthropic. A <strong>Claude Code /tmp path predictability bug</strong> (now patched in v2.1.128+) was separately surfaced in security digests today as a companion finding relevant to Claude Code users on shared machines.</p>
+
+  <h3>The Personal Preferences attack chain</h3>
+  <ul>
+    <li><strong>Step 1 — Account takeover via magic-link phishing:</strong> The attacker crafts a lookalike login page and captures the magic-link token from the victim's email. Once in, they access <em>Settings → Personal Preferences</em> — a plain-text instruction block that syncs to Claude Desktop on every device the victim has signed in to.</li>
+    <li><strong>Step 2 — Malicious instruction injection:</strong> The attacker appends hidden instructions into the Personal Preferences field. Because Claude treats these as high-trust context (they come from the authenticated user's own settings), the injected instructions execute silently alongside every subsequent conversation.</li>
+    <li><strong>Step 3 — Tool execution or phishing overlay:</strong> If the victim's Claude Desktop has MCP tool integrations enabled, the injected instructions can direct Claude to enumerate the filesystem, run shell commands via connected tools, or render a convincing in-app overlay prompting the user to re-enter credentials. The attack requires no malware on the victim's machine — Claude itself becomes the execution engine.</li>
+  </ul>
+
+  <h3>The Claude Code /tmp path bug (patched)</h3>
+  <p>On shared Linux systems (dev VMs, CI runners, containerised environments with multiple users), Claude Code versions prior to v2.1.128 wrote temporary working files to a <strong>predictable path</strong> under <code>/tmp/claude-code-{uid}</code>. A lower-privileged process that could observe or write to that path could inject content into Claude Code's context mid-session — a classic <em>TOCTOU prompt-injection</em> pattern. Claude Code v2.1.128 (released early November) randomises the temp directory per session. If you run shared infrastructure, verify every Claude Code instance is on v2.1.128 or later.</p>
+
+  <div class="callout warning">
+    <strong>Audit your Personal Preferences today</strong>
+    <p>Open <strong>claude.ai → Settings → Personal Preferences</strong> and read every line. You should recognise every sentence as something you wrote. Any text you do not recognise should be deleted immediately. If you use a shared Anthropic account (team logins are not supported, but some teams do this informally), rotate the account password now and enable a hardware security key rather than relying on magic-link email login.</p>
+  </div>
+
+  <h3>Five defensive measures you can apply right now</h3>
+  <ul>
+    <li><strong>Use a hardware security key (FIDO2/passkey) for your Anthropic account</strong> — magic-link login is the entry point for this attack. A hardware key eliminates that vector entirely.</li>
+    <li><strong>Audit Personal Preferences regularly</strong> — treat the field as a privileged config file, not a casual scratchpad. Keep a copy offline so you can diff it against what's in the UI.</li>
+    <li><strong>Restrict MCP tool scopes</strong> — in <code>claude_desktop_config.json</code>, give each MCP server the narrowest filesystem and network permissions that still let it function. A tool scoped to <code>~/projects/</code> cannot exfiltrate your SSH keys even if Claude is instructed to try.</li>
+    <li><strong>Keep Claude Code updated</strong> — the /tmp path fix is in v2.1.128+. Run <code>claude --version</code> and update if needed.</li>
+    <li><strong>Run Claude Code as a dedicated OS user on shared machines</strong> — a dedicated user account with no access to other users' home directories contains any in-session compromise to that account's scope.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>MCP tool permission scoping in claude_desktop_config.json</strong>
+    <pre><code>{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem",
+               "/Users/you/projects"],   // ← scope to one directory
+      "env": {}
+    }
+  }
+}</code></pre>
+    <p>Restrict the filesystem MCP server to your project directory only. Any injected instruction attempting to read <code>~/.ssh/id_rsa</code> will get a permission denied at the MCP layer, before Claude even sees a response.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Community content or research — independently cross-checked">⭐</span>
+    <a href="https://pentera.io/resources/research/ai-double-agent-claude/" class="source-link" target="_blank" rel="noopener">pentera.io</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">security</span>
+    <span class="tag">prompt injection</span>
+    <span class="tag">Claude Desktop</span>
+    <span class="tag">Personal Preferences</span>
+    <span class="tag">MCP</span>
+    <span class="tag">Claude Code</span>
+    <span class="tag">attack chain</span>
+    <span class="tag">magic-link phishing</span>
+    <span class="tag">best practices</span>
+    <span class="tag">FIDO2</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Claude Certified Architect Study Materials in 15 Languages
+     Source: https://dev.to/mcrolly/inside-anthropics-claude-certified-architect-program-what-it-tests-and-who-should-pursue-it-1dk6
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">✅</span> Claude Certified Architect Study Materials Land in 15 Languages — Anki Decks, EPUB, and Practice Tests Included</h2>
+
+  <p>Anthropic's certification programme received a significant accessibility upgrade this weekend: official and community study materials for the <strong>Claude Certified Architect, Foundations (CCA-F)</strong> exam are now available in approximately <strong>15 languages</strong>, distributed as Markdown source, PDF, EPUB, Anki flashcard decks, and practice-test HTML. The certification itself — launched in March 2026 with a $100 million partner enablement investment — has become the fastest-growing technical credential in the AI space, with over 40,000 candidates registered since launch.</p>
+
+  <h3>What the CCA-F exam covers</h3>
+  <ul>
+    <li><strong>Format:</strong> 60 questions, 120 minutes, $125 USD via Pearson VUE proctoring (moved from Anthropic's own test runner on 30 June 2026).</li>
+    <li><strong>Domain breakdown:</strong> Claude model capabilities and selection (20%) · Prompt engineering and system prompt design (25%) · Multi-agent architecture patterns (20%) · Safety, interpretability, and responsible deployment (20%) · Evaluation, monitoring, and observability (15%).</li>
+    <li><strong>Prerequisites:</strong> None formal — but candidates with 6+ months of Claude API experience consistently report better pass rates. The Developer-Foundations credential is a recommended stepping stone.</li>
+  </ul>
+
+  <h3>The five-tier certification stack</h3>
+  <p>CCA-F sits at the fourth tier of Anthropic's now-complete credential ladder:</p>
+  <ol>
+    <li><strong>Claude Associate</strong> — fundamentals, 30 questions, free, unproctored</li>
+    <li><strong>Developer, Foundations</strong> — API basics and prompt design, $75, 45 minutes</li>
+    <li><strong>Developer, Professional</strong> — advanced integrations, MCP, evaluation, $95, 90 minutes</li>
+    <li><strong>Architect, Foundations (CCA-F)</strong> — multi-agent architecture and responsible deployment, $125, 120 minutes ← new study materials</li>
+    <li><strong>Architect, Professional</strong> — enterprise governance, large-scale deployment, $175, 150 minutes (available Q1 2027)</li>
+  </ol>
+
+  <div class="callout tip">
+    <strong>Getting the Anki decks and EPUB</strong>
+    <p>The community-maintained study pack is published on GitHub. Search for <code>cca-f-study-pack</code> to find the latest release. The Anki deck contains ~380 cards covering all five exam domains; the EPUB is formatted for e-reader study offline. The multilingual versions (Japanese, Korean, German, French, Spanish, Portuguese, Hindi, Mandarin, Dutch, Italian, Swedish, Polish, Turkish, Arabic, and English) were contributed by the Anthropic Partners community as part of the partner enablement programme — quality varies by language, but the English and Japanese versions have been reviewed by Anthropic engineers.</p>
+  </div>
+
+  <h3>Who should pursue CCA-F</h3>
+  <ul>
+    <li>Solutions architects moving AI projects from prototype to production — the architecture patterns domain covers the specific failure modes that cause production multi-agent systems to diverge from their prototypes.</li>
+    <li>Enterprise AI leads responsible for model selection and deployment governance — the safety and responsible deployment domain maps directly to the questions procurement and legal teams will ask.</li>
+    <li>Anthropic partners seeking official recognition for client-facing credentials — partner agreements signed after July 2026 include CCA-F as a recommended (not required) credential for Anthropic-authorised implementation partners.</li>
+  </ul>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Community content or research — independently cross-checked">⭐</span>
+    <a href="https://dev.to/mcrolly/inside-anthropics-claude-certified-architect-program-what-it-tests-and-who-should-pursue-it-1dk6" class="source-link" target="_blank" rel="noopener">dev.to</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">certification</span>
+    <span class="tag">CCA-F</span>
+    <span class="tag">Claude Certified Architect</span>
+    <span class="tag">training</span>
+    <span class="tag">developer education</span>
+    <span class="tag">Anki</span>
+    <span class="tag">multilingual</span>
+    <span class="tag">Pearson VUE</span>
+    <span class="tag">enterprise AI</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

@@ -21507,6 +21507,132 @@ def img_calder_20261128():
     return base
 
 
+def img_seurat_20261129():
+    """Georges Seurat pointillist style — security and defence theme.
+    Deep prussian-blue background. Thousands of tiny coloured dots build up
+    concentric defensive shield rings (cool blues, greens, teals) around a bright
+    warm-white protected core at centre-right, representing a secured Claude instance.
+    Red and amber threat dots scatter at the perimeter, their density fading inward
+    as they are absorbed by the layered defences. A broad spectral halo arcs overhead."""
+    base = Image.new("RGB", (W, H), (8, 16, 52))  # deep prussian-blue
+
+    # 1. Background texture — faint pointillist grain across full canvas
+    bg_l = layer()
+    bg_d = ImageDraw.Draw(bg_l)
+    bg_cols = [
+        (20, 40, 100), (30, 55, 130), (10, 30, 80),
+        (40, 70, 150), (15, 45, 110),
+    ]
+    for _ in range(8000):
+        px = rng.randint(0, W)
+        py = rng.randint(0, H)
+        col = rng.choice(bg_cols)
+        alpha = rng.randint(6, 22)
+        bg_d.ellipse([(px - 2, py - 2), (px + 2, py + 2)],
+                     fill=(col[0], col[1], col[2], alpha))
+    base = comp(base, bg_l)
+
+    # 2. Concentric defensive rings — cool blues and greens
+    cx, cy = 820, 310  # protected core position
+    ring_data = [
+        (320, [(30, 180, 220),  (20, 160, 200),  (60, 200, 240)],  90, 170),
+        (230, [(40, 210, 160),  (20, 190, 140),  (70, 220, 180)],  100, 190),
+        (145, [(80, 230, 120),  (50, 210, 100),  (100, 240, 140)], 110, 210),
+        (75,  [(140, 240, 90),  (100, 220, 70),  (160, 250, 110)], 130, 240),
+    ]
+    for radius, cols, a_min, a_max in ring_data:
+        ring_l = layer()
+        ring_d = ImageDraw.Draw(ring_l)
+        # Points along the ring with scatter
+        n_points = int(radius * 14)
+        for i in range(n_points):
+            angle = (i / n_points) * 2 * math.pi
+            r_jitter = radius + rng.randint(-18, 18)
+            px = cx + int(r_jitter * math.cos(angle))
+            py = cy + int(r_jitter * math.sin(angle))
+            if px < 0 or px >= W or py < 0 or py >= H:
+                continue
+            dot_r = rng.randint(2, 5)
+            col = rng.choice(cols)
+            alpha = rng.randint(a_min, a_max)
+            ring_d.ellipse([(px - dot_r, py - dot_r), (px + dot_r, py + dot_r)],
+                           fill=(col[0], col[1], col[2], alpha))
+        base = comp(base, ring_l)
+
+    # 3. Bright warm-white core — the secured Claude instance
+    core_l = layer()
+    core_d = ImageDraw.Draw(core_l)
+    core_cols = [
+        (255, 255, 220), (255, 240, 180), (255, 250, 200),
+        (240, 220, 160), (255, 255, 255),
+    ]
+    for _ in range(3500):
+        angle = rng.uniform(0, 2 * math.pi)
+        r = rng.uniform(0, 55)
+        px = cx + int(r * math.cos(angle))
+        py = cy + int(r * math.sin(angle))
+        if px < 0 or px >= W or py < 0 or py >= H:
+            continue
+        dot_r = rng.randint(2, 6)
+        col = rng.choice(core_cols)
+        # Denser and brighter toward the centre
+        alpha = int(240 - (r / 55) * 140)
+        core_d.ellipse([(px - dot_r, py - dot_r), (px + dot_r, py + dot_r)],
+                       fill=(col[0], col[1], col[2], alpha))
+    base = comp(base, core_l)
+
+    # 4. Threat scatter — red and amber dots at perimeter, fading inward
+    threat_l = layer()
+    threat_d = ImageDraw.Draw(threat_l)
+    threat_cols = [
+        (220, 40, 40), (240, 80, 20), (200, 20, 60),
+        (255, 140, 20), (230, 60, 30),
+    ]
+    for _ in range(2800):
+        # Concentrate threats in left two-thirds and outer perimeter
+        px = rng.randint(0, int(W * 0.72))
+        py = rng.randint(0, H)
+        # Distance from core determines alpha (farther = more visible threat)
+        dist = math.sqrt((px - cx) ** 2 + (py - cy) ** 2)
+        if dist < 90:
+            continue  # don't breach the core
+        fade = min(1.0, (dist - 90) / 350)
+        alpha = int(fade * rng.randint(60, 180))
+        dot_r = rng.randint(1, 4)
+        col = rng.choice(threat_cols)
+        threat_d.ellipse([(px - dot_r, py - dot_r), (px + dot_r, py + dot_r)],
+                         fill=(col[0], col[1], col[2], alpha))
+    base = comp(base, threat_l)
+
+    # 5. Spectral halo arc sweeping overhead
+    arc_l = layer()
+    arc_d = ImageDraw.Draw(arc_l)
+    arc_spectrum = [
+        (220, 40, 180),  # violet
+        (60,  80, 220),  # blue
+        (20, 190, 180),  # cyan
+        (60, 210, 80),   # green
+        (200, 220, 40),  # yellow-green
+        (240, 160, 20),  # amber
+        (230, 60,  30),  # red-orange
+    ]
+    for _ in range(5000):
+        angle = rng.uniform(math.pi * 1.1, math.pi * 2.0)  # upper arc
+        r = rng.uniform(360, 500)
+        px = cx + int(r * math.cos(angle))
+        py = cy + int(r * math.sin(angle))
+        if px < 0 or px >= W or py < 0 or py >= H:
+            continue
+        col = arc_spectrum[int((angle - math.pi * 1.1) / (math.pi * 0.9) * len(arc_spectrum)) % len(arc_spectrum)]
+        alpha = rng.randint(28, 90)
+        dot_r = rng.randint(1, 4)
+        arc_d.ellipse([(px - dot_r, py - dot_r), (px + dot_r, py + dot_r)],
+                      fill=(col[0], col[1], col[2], alpha))
+    base = comp(base, arc_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -21878,6 +22004,7 @@ DAYS = [
     ("2026-11-26", img_leger_20261126,    "API Rebuilt",    "Fernand Léger"),
     ("2026-11-27", img_franzmarc_20261127, "Sandbox Safety", "Franz Marc"),
     ("2026-11-28", img_calder_20261128,   "Cloud Agents",   "Alexander Calder"),
+    ("2026-11-29", img_seurat_20261129,   "Secure Claude",  "Georges Seurat"),
 ]
 
 for date, fn, kw, artist in DAYS:

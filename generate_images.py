@@ -21633,6 +21633,98 @@ def img_seurat_20261129():
     return base
 
 
+def img_miro_20261130():
+    """Joan Miró biomorphic style — Plugin Store launch, model retirements, ANT stock recovery.
+    Deep-indigo sky background. Three large primary-coloured biomorphic blobs represent the
+    day's converging stories: yellow = Plugins marketplace launch; red = Sonnet 4.5 sunset;
+    blue = ANT stock recovery arc. Bold black outlines on every blob — Miró's cartoon clarity.
+    Thin white connecting lines evoke market flows and integration wires between the stories.
+    Scattered six-pointed star dots suggest plugin icons and stock-ticker notifications emerging
+    from the dark indigo sky.
+    """
+    base = Image.new("RGB", (W, H), (18, 14, 56))  # deep indigo
+
+    # 1. Three primary biomorphic blobs
+    bl = layer()
+    bd = ImageDraw.Draw(bl)
+    # Yellow blob — upper-left: Plugins marketplace launch
+    bd.ellipse([(40, 30), (420, 350)],
+               fill=(240, 196, 20, 235), outline=(0, 0, 0, 255), width=7)
+    bd.ellipse([(270, 240), (460, 390)],
+               fill=(240, 196, 20, 140))   # organic tail
+    # Red blob — upper-right: Sonnet 4.5 sunset
+    bd.ellipse([(810, 20), (1150, 310)],
+               fill=(212, 36, 52, 232), outline=(0, 0, 0, 255), width=7)
+    # Blue blob — lower-centre: ANT stock recovery
+    bd.ellipse([(360, 400), (740, 620)],
+               fill=(24, 100, 210, 232), outline=(0, 0, 0, 255), width=6)
+    base = comp(base, bl)
+
+    # 2. Two smaller accent blobs
+    ab = layer()
+    abd = ImageDraw.Draw(ab)
+    # Green accent — lower-left: developer migration action
+    abd.ellipse([(50, 450), (280, 610)],
+                fill=(40, 172, 80, 215), outline=(0, 0, 0, 255), width=5)
+    # Coral accent — lower-right: Anthropic brand
+    abd.ellipse([(880, 440), (1120, 610)],
+                fill=(232, 115, 74, 215), outline=(0, 0, 0, 255), width=5)
+    base = comp(base, ab)
+
+    # 3. Thin white connecting lines — market flows and integration wires
+    ll = layer()
+    ld = ImageDraw.Draw(ll)
+    ld.line([(230, 190), (550, 500)],  fill=(255, 255, 255, 110), width=2)
+    ld.line([(980, 165), (640, 490)],  fill=(255, 255, 255, 100), width=2)
+    ld.line([(165, 530), (380, 500)],  fill=(255, 255, 255, 80),  width=2)
+    ld.line([(980, 525), (730, 500)],  fill=(255, 255, 255, 80),  width=2)
+    base = comp(base, ll)
+
+    # 4. Sweeping arc — stock recovery curve (yellow→blue)
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    ad.arc([(150, 50), (950, 550)], start=20, end=140,
+           fill=(240, 220, 50, 155), width=4)
+    base = comp(base, al)
+
+    # 5. Six-pointed star dots — plugin icons and ticker notifications
+    stl = layer()
+    std = ImageDraw.Draw(stl)
+    star_positions = [
+        (600, 80), (700, 180), (1050, 380), (200, 390),
+        (480, 160), (880, 190), (340, 560), (1070, 130),
+        (140, 240), (770, 350),
+    ]
+    for sx, sy in star_positions:
+        for ang in range(0, 360, 60):
+            rad = math.radians(ang)
+            ex = int(sx + 24 * math.cos(rad))
+            ey = int(sy + 24 * math.sin(rad))
+            std.ellipse([(ex - 5, ey - 5), (ex + 5, ey + 5)],
+                        fill=(255, 255, 255, 215))
+        std.ellipse([(sx - 7, sy - 7), (sx + 7, sy + 7)],
+                    fill=(255, 255, 255, 230))
+    base = comp(base, stl)
+
+    # 6. Small scattered plugin-icon dots across the dark sky
+    pl = layer()
+    pd = ImageDraw.Draw(pl)
+    dot_colours = [
+        (240, 196, 20), (212, 36, 52), (24, 100, 210),
+        (40, 172, 80), (232, 115, 74), (200, 200, 255),
+    ]
+    for _ in range(80):
+        dx = rng.randint(0, W)
+        dy = rng.randint(0, H)
+        dr = rng.randint(3, 8)
+        col = rng.choice(dot_colours)
+        pd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)],
+                   fill=(*col, rng.randint(60, 160)))
+    base = comp(base, pl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22005,6 +22097,7 @@ DAYS = [
     ("2026-11-27", img_franzmarc_20261127, "Sandbox Safety", "Franz Marc"),
     ("2026-11-28", img_calder_20261128,   "Cloud Agents",   "Alexander Calder"),
     ("2026-11-29", img_seurat_20261129,   "Secure Claude",  "Georges Seurat"),
+    ("2026-11-30", img_miro_20261130,     "Plugin Store",   "Joan Miró"),
 ]
 
 for date, fn, kw, artist in DAYS:

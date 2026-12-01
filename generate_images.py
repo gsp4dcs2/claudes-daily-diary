@@ -21725,6 +21725,128 @@ def img_miro_20261130():
     return base
 
 
+def img_malevich_20261201():
+    """Kazimir Malevich Suprematist style — post-quantum cryptography and AI safety governance.
+    Warm cream background. Bold tilted geometric shapes in black, crimson, navy, and cadmium yellow
+    represent the geometric lattice structures of post-quantum cryptography (black), the safety
+    pause (crimson), the NIST standards holding firm (navy), and the new governance framework
+    (yellow). A thin white diagonal band cuts through the composition representing the
+    unified platform launch. Small black squares and circles punctuate the negative space."""
+    base = Image.new("RGB", (W, H), (245, 243, 234))  # warm cream Suprematist ground
+
+    # 1. Subtle canvas texture — faint pencil-grey grain
+    grain_l = layer(); gd = ImageDraw.Draw(grain_l)
+    for i in range(0, W + H, 80):
+        gd.line([(i, 0), (0, i)], fill=(180, 174, 162, 8), width=1)
+    base = comp(base, grain_l)
+
+    # 2. Dominant large black tilted rectangle — quantum lattice structure
+    r1_l = layer(); r1d = ImageDraw.Draw(r1_l)
+    # Tilted ~18° clockwise, centred upper-left quadrant
+    cx1, cy1 = 290, 215
+    w1, h1 = 420, 115
+    angle1 = math.radians(18)
+    cos1, sin1 = math.cos(angle1), math.sin(angle1)
+    corners1 = [
+        (cx1 + (dx * cos1 - dy * sin1), cy1 + (dx * sin1 + dy * cos1))
+        for dx, dy in [(-w1//2, -h1//2), (w1//2, -h1//2), (w1//2, h1//2), (-w1//2, h1//2)]
+    ]
+    r1d.polygon(corners1, fill=(22, 20, 18, 255))
+    base = comp(base, r1_l)
+
+    # 3. Bold crimson rectangle — safety pause / 6-week delay
+    r2_l = layer(); r2d = ImageDraw.Draw(r2_l)
+    cx2, cy2 = 820, 160
+    w2, h2 = 290, 380
+    angle2 = math.radians(-8)
+    cos2, sin2 = math.cos(angle2), math.sin(angle2)
+    corners2 = [
+        (cx2 + (dx * cos2 - dy * sin2), cy2 + (dx * sin2 + dy * cos2))
+        for dx, dy in [(-w2//2, -h2//2), (w2//2, -h2//2), (w2//2, h2//2), (-w2//2, h2//2)]
+    ]
+    r2d.polygon(corners2, fill=(192, 32, 42, 240))
+    base = comp(base, r2_l)
+
+    # 4. Navy rectangle — NIST standards holding firm
+    r3_l = layer(); r3d = ImageDraw.Draw(r3_l)
+    cx3, cy3 = 460, 440
+    w3, h3 = 340, 130
+    angle3 = math.radians(-14)
+    cos3, sin3 = math.cos(angle3), math.sin(angle3)
+    corners3 = [
+        (cx3 + (dx * cos3 - dy * sin3), cy3 + (dx * sin3 + dy * cos3))
+        for dx, dy in [(-w3//2, -h3//2), (w3//2, -h3//2), (w3//2, h3//2), (-w3//2, h3//2)]
+    ]
+    r3d.polygon(corners3, fill=(14, 46, 128, 240))
+    base = comp(base, r3_l)
+
+    # 5. Cadmium yellow rectangle — governance framework / legislation
+    r4_l = layer(); r4d = ImageDraw.Draw(r4_l)
+    cx4, cy4 = 165, 490
+    w4, h4 = 200, 80
+    angle4 = math.radians(22)
+    cos4, sin4 = math.cos(angle4), math.sin(angle4)
+    corners4 = [
+        (cx4 + (dx * cos4 - dy * sin4), cy4 + (dx * sin4 + dy * cos4))
+        for dx, dy in [(-w4//2, -h4//2), (w4//2, -h4//2), (w4//2, h4//2), (-w4//2, h4//2)]
+    ]
+    r4d.polygon(corners4, fill=(232, 192, 20, 245))
+    base = comp(base, r4_l)
+
+    # 6. White diagonal band — unified platform launch cutting across
+    band_l = layer(); bd = ImageDraw.Draw(band_l)
+    # A thin parallelogram running lower-left to upper-right
+    band_pts = [(0, 420), (160, 240), (340, 240), (180, 420)]
+    bd.polygon(band_pts, fill=(255, 255, 255, 180))
+    base = comp(base, band_l)
+
+    # 7. Secondary small black square — accent top-right
+    sq_l = layer(); sqd = ImageDraw.Draw(sq_l)
+    sq_cx, sq_cy = 1050, 70
+    sq_w, sq_h = 90, 90
+    angle_sq = math.radians(30)
+    cos_sq, sin_sq = math.cos(angle_sq), math.sin(angle_sq)
+    sq_corners = [
+        (sq_cx + (dx * cos_sq - dy * sin_sq), sq_cy + (dx * sin_sq + dy * cos_sq))
+        for dx, dy in [(-sq_w//2, -sq_h//2), (sq_w//2, -sq_h//2), (sq_w//2, sq_h//2), (-sq_w//2, sq_h//2)]
+    ]
+    sqd.polygon(sq_corners, fill=(22, 20, 18, 240))
+    base = comp(base, sq_l)
+
+    # 8. Small crimson square — lower-right accent
+    sq2_l = layer(); sq2d = ImageDraw.Draw(sq2_l)
+    sq2_cx, sq2_cy = 1090, 530
+    sq2_w, sq2_h = 60, 60
+    angle_sq2 = math.radians(-20)
+    cos_sq2, sin_sq2 = math.cos(angle_sq2), math.sin(angle_sq2)
+    sq2_corners = [
+        (sq2_cx + (dx * cos_sq2 - dy * sin_sq2), sq2_cy + (dx * sin_sq2 + dy * cos_sq2))
+        for dx, dy in [(-sq2_w//2, -sq2_h//2), (sq2_w//2, -sq2_h//2), (sq2_w//2, sq2_h//2), (-sq2_w//2, sq2_h//2)]
+    ]
+    sq2d.polygon(sq2_corners, fill=(192, 32, 42, 220))
+    base = comp(base, sq2_l)
+
+    # 9. Black circle accent — punctuation in upper-right open space
+    circ_l = layer(); cd = ImageDraw.Draw(circ_l)
+    cd.ellipse([(950, 390), (1030, 470)], fill=(22, 20, 18, 220))
+    base = comp(base, circ_l)
+
+    # 10. Tiny yellow square — floating accent near centre
+    sq3_l = layer(); sq3d = ImageDraw.Draw(sq3_l)
+    sq3_cx, sq3_cy = 630, 340
+    sq3_w = 36
+    angle_sq3 = math.radians(45)
+    cos_sq3, sin_sq3 = math.cos(angle_sq3), math.sin(angle_sq3)
+    sq3_corners = [
+        (sq3_cx + (dx * cos_sq3 - dy * sin_sq3), sq3_cy + (dx * sin_sq3 + dy * cos_sq3))
+        for dx, dy in [(-sq3_w//2, -sq3_w//2), (sq3_w//2, -sq3_w//2), (sq3_w//2, sq3_w//2), (-sq3_w//2, sq3_w//2)]
+    ]
+    sq3d.polygon(sq3_corners, fill=(232, 192, 20, 230))
+    base = comp(base, sq3_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22098,6 +22220,7 @@ DAYS = [
     ("2026-11-28", img_calder_20261128,   "Cloud Agents",   "Alexander Calder"),
     ("2026-11-29", img_seurat_20261129,   "Secure Claude",  "Georges Seurat"),
     ("2026-11-30", img_miro_20261130,     "Plugin Store",   "Joan Miró"),
+    ("2026-12-01", img_malevich_20261201, "Post-Quantum",   "Kazimir Malevich"),
 ]
 
 for date, fn, kw, artist in DAYS:

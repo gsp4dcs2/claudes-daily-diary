@@ -21847,6 +21847,125 @@ def img_malevich_20261201():
     return base
 
 
+def img_klee_20261202():
+    """Paul Klee colour-cell grid — Agent Mesh theme: Claude Managed Agents on
+    Amazon Bedrock, parallel-thread Projects coordinator, and API migration.
+    Deep teal background. Irregular colour cells in cool blues (Bedrock regions),
+    warm ambers (agent coordinator hubs), and bright greens (active threads).
+    White node circles at intersections represent individual agents. Thin connecting
+    lines between active-thread nodes form a visible mesh. A central gold hub marks
+    the coordinator. Sparse dark grid lines complete the Klee structure."""
+    import math as _math
+    base = Image.new("RGB", (W, H), (10, 28, 42))  # deep ocean teal ground
+
+    # 1. Klee colour-cell grid — cool/warm/active palette zones
+    cell_w, cell_h = 68, 54
+    cols_n = _math.ceil(W / cell_w) + 1
+    rows_n = _math.ceil(H / cell_h) + 1
+
+    # Three palette zones: bedrock-blue (left), coordinator-amber (centre), thread-green (right)
+    blue_p   = [(18,  72, 128), (28,  95, 158), (12,  58, 108),
+                (22,  82, 140), (35, 110, 170), (10,  48,  92)]
+    amber_p  = [(185, 112,  22), (210, 138,  45), (228, 158,  58),
+                (195, 122,  30), (218, 148,  52), (172,  98,  18)]
+    green_p  = [(22,  138,  72), (38,  165,  90), (52,  185, 108),
+                (28,  150,  80), (44,  172,  98), (18,  122,  60)]
+
+    for row in range(rows_n):
+        y0 = row * cell_h
+        for col in range(cols_n):
+            x0 = col * cell_w
+            x_frac = (x0 + cell_w / 2) / W
+            if x_frac < 0.35:
+                palette = blue_p
+            elif x_frac < 0.65:
+                palette = amber_p
+            else:
+                palette = green_p
+            idx = (row * 7 + col * 13) % len(palette)
+            bc = palette[idx]
+            r = max(0, min(255, bc[0] + rng.randint(-18, 18)))
+            g = max(0, min(255, bc[1] + rng.randint(-18, 18)))
+            b = max(0, min(255, bc[2] + rng.randint(-18, 18)))
+            draw_b = ImageDraw.Draw(base)
+            draw_b.rectangle([(x0, y0), (x0 + cell_w - 2, y0 + cell_h - 2)],
+                             fill=(r, g, b))
+
+    # 2. Dark Klee grid lines
+    gd = ImageDraw.Draw(base)
+    for col in range(cols_n + 1):
+        gd.line([(col * cell_w, 0), (col * cell_w, H)],
+                fill=(5, 12, 20), width=2)
+    for row in range(rows_n + 1):
+        gd.line([(0, row * cell_h), (W, row * cell_h)],
+                fill=(5, 12, 20), width=2)
+
+    # 3. White agent-node circles at a subset of intersections
+    active_nodes = []
+    for row in range(0, rows_n, 2):
+        for col in range(0, cols_n, 2):
+            nx = col * cell_w
+            ny = row * cell_h
+            r_n = rng.randint(5, 13)
+            alpha = rng.randint(140, 200)
+            nl = layer()
+            nd = ImageDraw.Draw(nl)
+            nd.ellipse([(nx - r_n, ny - r_n), (nx + r_n, ny + r_n)],
+                       fill=(255, 255, 255, alpha), outline=(200, 220, 240, 100), width=1)
+            base = comp(base, nl)
+            active_nodes.append((nx, ny))
+
+    # 4. Mesh connecting lines between nearby active nodes (agent communication)
+    mesh_l = layer()
+    md = ImageDraw.Draw(mesh_l)
+    for i, (ax, ay) in enumerate(active_nodes):
+        for bx, by in active_nodes[i+1:i+4]:
+            dist = _math.hypot(bx - ax, by - ay)
+            if dist < 220:
+                alpha_line = max(20, int(90 - dist * 0.3))
+                md.line([(ax, ay), (bx, by)], fill=(180, 220, 255, alpha_line), width=1)
+    base = comp(base, mesh_l)
+
+    # 5. Central coordinator hub — bright gold multi-ring burst at canvas centre
+    cx_hub, cy_hub = W // 2, H // 2 - 20
+    glow_specs = [(120, 15), (90, 30), (65, 55), (42, 90), (22, 140), (10, 200)]
+    for rr, aa in glow_specs:
+        gl = layer()
+        gld = ImageDraw.Draw(gl)
+        gld.ellipse([(cx_hub - rr, cy_hub - rr), (cx_hub + rr, cy_hub + rr)],
+                    fill=(255, 210, 50, aa))
+        base = comp(base, gl)
+
+    # 6. Four satellite coordinator nodes — represent Bedrock regional hubs
+    satellites = [
+        (cx_hub - 240, cy_hub - 150),
+        (cx_hub + 240, cy_hub - 150),
+        (cx_hub - 240, cy_hub + 150),
+        (cx_hub + 240, cy_hub + 150),
+    ]
+    sat_colors = [
+        (60, 160, 240),   # blue — Bedrock
+        (60, 160, 240),
+        (80, 200, 120),   # green — threads
+        (80, 200, 120),
+    ]
+    for (sx, sy), sc in zip(satellites, sat_colors):
+        # Spoke from centre to satellite
+        spoke_l = layer()
+        spd = ImageDraw.Draw(spoke_l)
+        spd.line([(cx_hub, cy_hub), (sx, sy)], fill=(255, 210, 50, 60), width=2)
+        base = comp(base, spoke_l)
+        # Satellite node
+        sat_l = layer()
+        satd = ImageDraw.Draw(sat_l)
+        for sr, sa in [(38, 25), (28, 55), (18, 100), (10, 170)]:
+            satd.ellipse([(sx - sr, sy - sr), (sx + sr, sy + sr)],
+                         fill=(sc[0], sc[1], sc[2], sa))
+        base = comp(base, sat_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22221,6 +22340,7 @@ DAYS = [
     ("2026-11-29", img_seurat_20261129,   "Secure Claude",  "Georges Seurat"),
     ("2026-11-30", img_miro_20261130,     "Plugin Store",   "Joan Miró"),
     ("2026-12-01", img_malevich_20261201, "Post-Quantum",   "Kazimir Malevich"),
+    ("2026-12-02", img_klee_20261202,     "Agent Mesh",     "Paul Klee"),
 ]
 
 for date, fn, kw, artist in DAYS:

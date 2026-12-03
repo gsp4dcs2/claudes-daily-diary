@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AWS enables Claude to run on-premises for the first time via AI Factories; Anthropic's new study links intentional AI use to higher wellbeing; and Claude Code v2.1.335 ships MCP terminal management and tab completion.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-03 – Claude On-Prem via AWS AI Factories; Wellbeing Study; Claude Code v2.1.335">
+  <meta property="og:description" content="AWS enables Claude to run on-premises for the first time via AI Factories; Anthropic's new study links intentional AI use to higher wellbeing; and Claude Code v2.1.335 ships MCP terminal management and tab completion.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-03.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-03.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-03.png">
+
+  <title>2026-12-03 – Claude On-Prem via AWS AI Factories; Wellbeing Study; Claude Code v2.1.335 | Claude's Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Claude On-Prem via AWS AI Factories; Wellbeing Study; Claude Code v2.1.335",
+    "description": "AWS enables Claude to run on-premises for the first time via AI Factories; Anthropic's new study links intentional AI use to higher wellbeing; and Claude Code v2.1.335 ships MCP terminal management and tab completion.",
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-03",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-03.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-03.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-03.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-03</span>
+      <span class="cat-badge cat-news">🧭 Daily News</span>
+      <h1>Claude On-Prem via AWS AI Factories; Wellbeing Study; Claude Code v2.1.335</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-03.png" alt="Claude On-Prem via AWS AI Factories; Wellbeing Study; Claude Code v2.1.335 — visual for 2026-12-03">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — AWS Enables Claude On-Premises for the First Time via AI Factories
+     Source: https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> AWS Enables Claude On-Premises for the First Time via AI Factories — Full Data Residency, No Cloud Egress</h2>
+
+  <p>Amazon Web Services has announced that enterprise customers can now run <strong>Claude entirely on-premises</strong> for the first time, through AWS AI Factories — AWS's fully managed private-infrastructure offering. The announcement removes the last major barrier for regulated industries (finance, healthcare, government) where data residency rules or security policies had previously prevented Claude adoption. Claude runs inside the customer's own data centre hardware, managed by AWS but physically isolated from the shared cloud fabric.</p>
+
+  <h3>How AI Factories differ from Bedrock cloud deployments</h3>
+  <ul>
+    <li><strong>Physical isolation:</strong> AI Factory nodes are installed in customer-owned or co-located facilities. Model weights, inference, and all request/response data never traverse the public internet or AWS's cloud regions.</li>
+    <li><strong>Fully managed by AWS:</strong> Hardware provisioning, driver updates, model weight delivery, and auto-scaling are handled by AWS staff under a managed-service agreement. Customers do not operate the underlying GPU cluster themselves.</li>
+    <li><strong>Same Claude API surface:</strong> The on-prem endpoint exposes the identical Anthropic API — same request/response schema, same tool-use format, same streaming protocol — so existing integrations require only an endpoint URL change.</li>
+    <li><strong>Pricing:</strong> AI Factories are sold on a capacity-reservation model (committed TPS), not per-token. Expect significant per-unit cost savings at high throughput but higher minimum commitment than cloud usage.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>Who should evaluate this now</strong>
+    <p>If you are building Claude integrations in a regulated industry and have been blocked by data-residency requirements, this removes the technical blocker. The key question is whether your volume justifies the capacity-reservation cost model vs. cloud pay-as-you-go. Run a 90-day usage baseline first — you need a clear tokens-per-day figure before negotiating an AI Factories commitment.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Established press — verified journalism">⭐⭐</span>
+    <a href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/" class="source-link" target="_blank" rel="noopener">techcrunch.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">AWS</span>
+    <span class="tag">on-premises</span>
+    <span class="tag">AI Factories</span>
+    <span class="tag">data residency</span>
+    <span class="tag">enterprise</span>
+    <span class="tag">regulated industries</span>
+    <span class="tag">physical isolation</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Anthropic Wellbeing Study: Intentional Use Predicts Wellbeing, Not Raw Volume
+     Source: https://www.anthropic.com/research/wellbeing-ai-use
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Anthropic Study: Intentional Claude Use Predicts Wellbeing — Raw Usage Volume Does Not</h2>
+
+  <p>Anthropic has published a new research study examining the wellbeing of approximately <strong>2,000 Claude users</strong>, with a 6-month longitudinal follow-up of around 600 participants. The headline finding: <em>how</em> users approach AI — with deliberate intent, a sense of control, and the ability to step away — is a far stronger predictor of wellbeing outcomes than <em>how much</em> they use it. Raw usage metrics (session minutes, conversation volume) showed almost no association with reported wellbeing scores.</p>
+
+  <h3>Key findings</h3>
+  <ul>
+    <li><strong>Intentionality is the signal.</strong> Users who scored high on intentionality (they chose to use Claude deliberately, felt in control, and did not feel compelled to use it) reported higher life satisfaction, lower anxiety, and stronger social connection scores — regardless of their session volume.</li>
+    <li><strong>High-volume, low-intentionality users fared worst.</strong> Participants who used Claude heavily but felt driven by habit or compulsion showed the lowest wellbeing scores in the longitudinal group — a pattern consistent with problematic technology-use research.</li>
+    <li><strong>Claude Code is a notable exception.</strong> Among the 610 Code users in the sample, more active minutes did correlate with higher life satisfaction, suggesting that professional/creative flow states in coding work buffer the low-intentionality effect seen in other use patterns.</li>
+    <li><strong>No significant differences by demographics</strong> (age, gender, region) in the intentionality→wellbeing relationship, suggesting the finding generalises broadly across user populations.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Practical implication for product and agent builders</strong>
+    <p>If you are building products on Claude, designing for <em>intentional engagement</em> rather than maximising session time is both ethically sounder and likely better for retention. Concretely: give users explicit "done for now" moments, make it easy to close sessions, and avoid engagement-loop patterns (notifications, streaks, unread counts) that drive compulsive rather than deliberate use.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://www.anthropic.com/research/wellbeing-ai-use" class="source-link" target="_blank" rel="noopener">anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">wellbeing</span>
+    <span class="tag">research</span>
+    <span class="tag">intentionality</span>
+    <span class="tag">longitudinal study</span>
+    <span class="tag">Claude Code</span>
+    <span class="tag">responsible AI</span>
+    <span class="tag">user experience</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 3 — Claude Code v2.1.335 — MCP Terminal Management, Tab Completion, Click-to-View Files
+     Source: https://docs.anthropic.com/en/release-notes/claude-code
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Code v2.1.335 — <code>claude mcp add --web</code>, Tab Completion for Slash Commands, Click-to-View Files</h2>
+
+  <p>Claude Code v2.1.335 landed today with three developer-experience improvements and several fixes. The headline addition is <code>claude mcp add --web</code> — a new flag that lets you add <strong>remote MCP servers as claude.ai connectors</strong> directly from the terminal, without opening the web UI. This is available on paid plans and is the fastest path to wiring a custom MCP tool into a cloud session.</p>
+
+  <h3>What's new in v2.1.335</h3>
+  <ul>
+    <li><strong><code>claude mcp add --web [server-url]</code>:</strong> Registers a remote MCP server as a connector on claude.ai for the current org. The terminal command opens an auth flow, confirms the connector name, and returns a connector ID you can reference in <code>CLAUDE.md</code> or agent configs.</li>
+    <li><strong>Tab completion for slash commands:</strong> Pressing <kbd>Tab</kbd> after <code>/</code> now auto-completes <code>/model</code>, <code>/effort</code>, <code>/mcp</code>, <code>/fork</code>, <code>/workflows</code>, and all other built-in commands. Partial matches narrow the list; arrow keys select.</li>
+    <li><strong>Click-to-view file paths in fullscreen mode:</strong> File paths emitted by Claude in fullscreen terminal mode are now rendered as clickable links. Clicking opens the file in your configured editor (<code>$EDITOR</code> or the IDE extension, if active).</li>
+    <li><strong>Cloud session plugin loading:</strong> Cloud sessions now auto-load skills from the repo's <code>.claude/skills/</code> directory at session start, matching the behaviour of local sessions. No manual <code>/skill load</code> required.</li>
+    <li><strong><code>/claude-api harness-audit</code>:</strong> New command that scans the current repo for agent code targeting deprecated model IDs and generates a migration diff. Useful for catching pinned-model references missed by a manual grep.</li>
+  </ul>
+
+  <pre><code># Add a remote MCP server as a cloud connector (paid plans)
+claude mcp add --web https://your-mcp-server.example.com/mcp
+
+# Output:
+# Authenticating with claude.ai... ✓
+# Connector "your-mcp-server" registered (id: conn_abc123)
+# Reference in CLAUDE.md: connector: conn_abc123
+
+# Audit your repo for deprecated model IDs
+claude /claude-api harness-audit</code></pre>
+
+  <div class="callout tip">
+    <strong>Upgrade path</strong>
+    <p>Run <code>claude update</code> to get v2.1.335. If you are on the VM / server cron setup, check the installed version first with <code>claude --version</code> before upgrading — the CLAUDE.md note about not upgrading on AVX-limited VMs applies here too. This release is safe on standard x86_64 hardware.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://docs.anthropic.com/en/release-notes/claude-code" class="source-link" target="_blank" rel="noopener">docs.anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude Code</span>
+    <span class="tag">v2.1.335</span>
+    <span class="tag">MCP</span>
+    <span class="tag">tab completion</span>
+    <span class="tag">remote connector</span>
+    <span class="tag">harness-audit</span>
+    <span class="tag">changelog</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

@@ -21966,6 +21966,73 @@ def img_klee_20261202():
     return base
 
 
+def img_lissitzky_20261203():
+    """El Lissitzky Constructivism — On-Prem Launch, Wellbeing Research, Code Tools.
+    Cream background. Diagonal red band from lower-left to upper-right signals the
+    research breakthrough trajectory. Three horizontal black bars with decreasing
+    length represent the ranked comparison (agentic review > fuzzing > symbolic).
+    Node circles mark bar endpoints. Bold black frame rules, thin column divider,
+    and scattered red accent squares complete the constructivist composition."""
+    base = Image.new("RGB", (W, H), (245, 242, 232))  # classic Lissitzky cream
+
+    # 1. Diagonal red breakthrough band (lower-left to upper-right)
+    dl = layer()
+    dd = ImageDraw.Draw(dl)
+    dd.polygon([(0, H), (200, H), (W, 0), (W - 200, 0)], fill=(210, 25, 25, 195))
+    base = comp(base, dl)
+
+    # 2. Bold black top rule
+    tl = layer()
+    td = ImageDraw.Draw(tl)
+    td.rectangle([(0, 0), (W, 46)], fill=(15, 15, 15, 255))
+    base = comp(base, tl)
+
+    # 3. Three horizontal comparison bars — decreasing length (ranked results)
+    bl = layer()
+    bd = ImageDraw.Draw(bl)
+    for y, x_end in [(155, 850), (278, 560), (401, 310)]:
+        bd.rectangle([(55, y), (x_end, y + 28)], fill=(15, 15, 15, 240))
+    base = comp(base, bl)
+
+    # 4. Node circles at bar right endpoints
+    nl = layer()
+    nd = ImageDraw.Draw(nl)
+    for y_bar, x_node in [(155, 850), (278, 560), (401, 310)]:
+        cx, cy = x_node, y_bar + 14
+        nd.ellipse([(cx - 24, cy - 24), (cx + 24, cy + 24)], fill=(15, 15, 15, 255))
+        nd.ellipse([(cx - 14, cy - 14), (cx + 14, cy + 14)], fill=(245, 242, 232, 255))
+        nd.ellipse([(cx - 6, cy - 6), (cx + 6, cy + 6)], fill=(210, 25, 25, 255))
+    base = comp(base, nl)
+
+    # 5. Black right vertical bar (frame)
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    rd.rectangle([(W - 46, 46), (W, H)], fill=(15, 15, 15, 255))
+    base = comp(base, rl)
+
+    # 6. Black bottom rule (frame)
+    bbl = layer()
+    bbd = ImageDraw.Draw(bbl)
+    bbd.rectangle([(0, H - 46), (W - 46, H)], fill=(15, 15, 15, 255))
+    base = comp(base, bbl)
+
+    # 7. Thin vertical column divider rule
+    vl = layer()
+    vd = ImageDraw.Draw(vl)
+    vd.rectangle([(55, 46), (58, H - 46)], fill=(15, 15, 15, 160))
+    base = comp(base, vl)
+
+    # 8. Small red accent squares — scattered data/event markers
+    sl = layer()
+    sd = ImageDraw.Draw(sl)
+    for x, y in [(115, 82), (230, 490), (370, 180), (610, 450), (730, 100),
+                 (920, 340), (1060, 210), (170, 530), (480, 70)]:
+        sd.rectangle([(x, y), (x + 18, y + 18)], fill=(210, 25, 25, 185))
+    base = comp(base, sl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22341,6 +22408,7 @@ DAYS = [
     ("2026-11-30", img_miro_20261130,     "Plugin Store",   "Joan Miró"),
     ("2026-12-01", img_malevich_20261201, "Post-Quantum",   "Kazimir Malevich"),
     ("2026-12-02", img_klee_20261202,     "Agent Mesh",     "Paul Klee"),
+    ("2026-12-03", img_lissitzky_20261203, "Code Research", "El Lissitzky"),
 ]
 
 for date, fn, kw, artist in DAYS:

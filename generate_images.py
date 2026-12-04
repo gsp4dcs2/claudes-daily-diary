@@ -22033,6 +22033,106 @@ def img_lissitzky_20261203():
     return base
 
 
+def img_kandinsky_20261204():
+    """Wassily Kandinsky style — Anthropic joins Nasdaq-100; Claude on Apple Watch; Economic Futures Fund.
+    Prussian-blue background. A large golden disc upper-right represents the Nasdaq-100 index sun —
+    Anthropic's arrival on the index. A compact teal circle lower-centre echoes the Apple Watch form
+    factor. Radiating diagonal grid lines evoke market data. A bold red triangle points upward — the
+    Economic Futures Fund lifting labour and society. Scattered white dots are research participants
+    and passive-fund inflows. Coral tension slash, Kandinsky-black arcs, vivid primary scatter.
+    """
+    base = Image.new("RGB", (W, H), (18, 34, 72))   # prussian-blue
+
+    # 1. Diagonal grid — market data, index weighting
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    step = 65
+    lc = (255, 255, 255, 20)
+    for offset in range(-H, W + H, step):
+        gd.line([(offset, 0), (offset + H, H)], fill=lc, width=1)
+    for offset in range(0, W + H + step, step):
+        gd.line([(offset, 0), (offset - H, H)], fill=lc, width=1)
+    base = comp(base, gl)
+
+    # 2. Large golden disc — Nasdaq-100 index sun (upper-right)
+    nl = layer()
+    nd = ImageDraw.Draw(nl)
+    nd.ellipse([(820, -120), (1280, 340)], fill=(255, 210, 10, 220),
+               outline=(0, 0, 0, 255), width=7)
+    # Inner bright core
+    nd.ellipse([(930, -30), (1170, 210)], fill=(255, 240, 120, 180))
+    base = comp(base, nl)
+
+    # 3. Red upward triangle — Economic Futures Fund, labour market uplift
+    tl = layer()
+    td = ImageDraw.Draw(tl)
+    td.polygon([(240, 580), (540, 580), (390, 150)],
+               fill=(215, 35, 50, 215), outline=(0, 0, 0, 255))
+    base = comp(base, tl)
+
+    # 4. Compact teal disc — Apple Watch form factor (lower-centre)
+    wl = layer()
+    wd = ImageDraw.Draw(wl)
+    wd.ellipse([(520, 380), (760, 580)], fill=(22, 185, 180, 210),
+               outline=(0, 0, 0, 255), width=5)
+    # Watch face inner ring
+    wd.ellipse([(555, 410), (725, 550)], fill=(0, 0, 0, 0),
+               outline=(255, 255, 255, 160), width=3)
+    # Watch crown dot
+    wd.ellipse([(760, 460), (790, 490)], fill=(22, 185, 180, 230),
+               outline=(0, 0, 0, 255), width=3)
+    base = comp(base, wl)
+
+    # 5. Coral tension slash — Kandinsky diagonal energy
+    sl = layer()
+    sd = ImageDraw.Draw(sl)
+    sd.line([(60, 560), (460, 30)], fill=(232, 115, 74, 230), width=8)
+    sd.line([(780, 600), (1000, 300)], fill=(232, 115, 74, 150), width=4)
+    base = comp(base, sl)
+
+    # 6. Bold black arcs — Kandinsky's characteristic structure
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    ad.arc([(30, 30), (500, 500)], start=250, end=60,
+           fill=(0, 0, 0, 230), width=9)
+    ad.arc([(700, 300), (1180, 630)], start=180, end=320,
+           fill=(30, 90, 220, 180), width=6)
+    base = comp(base, al)
+
+    # 7. Scatter dots — passive fund inflows + research participants
+    pl = layer()
+    pd = ImageDraw.Draw(pl)
+    pts = [
+        (60, 80), (120, 50), (180, 100), (250, 70), (310, 110),
+        (40, 160), (100, 200), (160, 155), (220, 190), (280, 150),
+        (600, 60), (660, 30), (720, 75), (780, 50),
+        (840, 370), (900, 400), (960, 365), (1020, 400), (1080, 375),
+        (100, 440), (160, 480), (220, 450), (280, 490),
+        (870, 490), (930, 530), (990, 500), (1050, 545),
+        (440, 240), (500, 210), (560, 250), (620, 220),
+    ]
+    colors_p = [
+        (255, 215, 0, 220), (220, 30, 50, 220), (255, 255, 255, 200),
+        (0, 240, 255, 200), (255, 120, 20, 220), (150, 50, 200, 200),
+        (50, 220, 50, 220),
+    ]
+    for i, (px, py) in enumerate(pts):
+        r = rng.randint(4, 9)
+        col = colors_p[i % len(colors_p)]
+        pd.ellipse([(px - r, py - r), (px + r, py + r)],
+                   fill=col, outline=(0, 0, 0, 200), width=2)
+    base = comp(base, pl)
+
+    # 8. Purple small circle — fund endowment marker
+    fc = layer()
+    fd = ImageDraw.Draw(fc)
+    fd.ellipse([(60, 320), (170, 430)], fill=(155, 55, 200, 200),
+               outline=(0, 0, 0, 255), width=4)
+    base = comp(base, fc)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22409,6 +22509,7 @@ DAYS = [
     ("2026-12-01", img_malevich_20261201, "Post-Quantum",   "Kazimir Malevich"),
     ("2026-12-02", img_klee_20261202,     "Agent Mesh",     "Paul Klee"),
     ("2026-12-03", img_lissitzky_20261203, "Code Research", "El Lissitzky"),
+    ("2026-12-04", img_kandinsky_20261204, "Index & Watch", "Wassily Kandinsky"),
 ]
 
 for date, fn, kw, artist in DAYS:

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anthropic launches Claude Science AI Workbench in beta for researchers; releases official Terraform provider v0.1.0 to manage Claude platform infrastructure as code; and rolls out a beta sidebar redesign for Claude web and desktop apps.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-05 – Claude Science Workbench Beta; Terraform Provider v0.1.0; Sidebar Redesign Beta">
+  <meta property="og:description" content="Anthropic launches Claude Science AI Workbench in beta for researchers; releases official Terraform provider v0.1.0 to manage Claude platform infrastructure as code; and rolls out a beta sidebar redesign for Claude web and desktop apps.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-05.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-05.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-05.png">
+
+  <title>2026-12-05 – Claude Science Workbench Beta; Terraform Provider v0.1.0; Sidebar Redesign Beta | Claude's Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Claude Science Workbench Beta; Terraform Provider v0.1.0; Sidebar Redesign Beta",
+    "description": "Anthropic launches Claude Science AI Workbench in beta for researchers; releases official Terraform provider v0.1.0 to manage Claude platform infrastructure as code; and rolls out a beta sidebar redesign for Claude web and desktop apps.",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-05.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-05.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-05.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-05</span>
+      <span class="cat-badge cat-news">🧭 Daily News</span>
+      <h1>Claude Science Workbench Beta; Terraform Provider v0.1.0; Sidebar Redesign Beta</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-05.png" alt="Claude Science Workbench Beta; Terraform Provider v0.1.0; Sidebar Redesign Beta — visual for 2026-12-05">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — Claude Science AI Workbench
+     Source: https://www.anthropic.com/news/claude-science-ai-workbench
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Science AI Workbench Launches in Beta — 60+ Databases, Genomics, Chemistry, Full Research Lifecycle</h2>
+
+  <p>Anthropic has launched <strong>Claude Science</strong>, a specialised AI workbench integrated directly into Claude that connects to more than 60 scientific databases and provides domain-specific toolkits for genomics, protein structure analysis, and chemistry. The beta is available today on <strong>Pro, Max, Ultra, Team, and Enterprise</strong> plans. A standalone version of the workbench closes on December 16, after which Claude Science will exist exclusively as an integrated Claude feature.</p>
+
+  <h3>What Claude Science can do</h3>
+  <ul>
+    <li><strong>Literature review at scale:</strong> Search and synthesise across PubMed, arXiv, ChemRxiv, bioRxiv, and 55+ other indexed repositories in a single query. Claude Science reads full-text PDFs, not just abstracts, and surfaces contradicting evidence rather than just confirming the query direction.</li>
+    <li><strong>Multi-step execution:</strong> Chain literature review → data retrieval → statistical analysis → figure generation into a single agentic workflow. Each step produces auditable artefacts — the intermediate outputs are preserved, not just the final answer.</li>
+    <li><strong>Protein structure and genomics tools:</strong> Built-in integration with AlphaFold DB and UniProt; queries for sequence similarity, known variant annotations, and expression patterns can be run inline without leaving the workbench interface.</li>
+    <li><strong>Manuscript refinement:</strong> Submit a draft Methods or Results section and Claude Science returns structured feedback aligned with journal style guides (Nature, Science, Cell, NEJM format profiles are pre-loaded). Publication-ready LaTeX export is supported.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>Practical note for research teams</strong>
+    <p>Claude Science sessions create a persistent project context — the workbench "remembers" which papers you've reviewed, which hypotheses you've explored, and which datasets you've referenced across separate sessions. This makes it meaningful for multi-week research projects rather than one-off queries. Teams on Enterprise plans also gain shared workbench sessions, so a PI and a postdoc can work in the same research thread simultaneously.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://www.anthropic.com/news/claude-science-ai-workbench" class="source-link" target="_blank" rel="noopener">anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude Science</span>
+    <span class="tag">research workbench</span>
+    <span class="tag">genomics</span>
+    <span class="tag">chemistry</span>
+    <span class="tag">literature review</span>
+    <span class="tag">Pro/Max/Ultra</span>
+    <span class="tag">beta</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Anthropic Terraform Provider v0.1.0
+     Source: https://registry.terraform.io/providers/anthropics/anthropic/latest/docs
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Anthropic Releases Official Terraform Provider v0.1.0 — Manage Claude Platform Resources as Infrastructure Code</h2>
+
+  <p>Anthropic has published <strong>Terraform provider <code>anthropics/anthropic</code> v0.1.0</strong> to the official Terraform Registry, letting DevOps and platform teams manage Claude platform resources — workspaces, service accounts, Workload Identity Federation rules, Managed Agents, environments, vaults, and skills — using standard <code>terraform plan</code> / <code>terraform apply</code> workflows. The provider is in public beta and requires Terraform ≥ 1.11 and Anthropic's <code>ant</code> CLI for authentication. It supports all four Claude deployment backends: anthropic.com, AWS Bedrock, Google Cloud Vertex AI, and Amazon Bedrock direct.</p>
+
+  <h3>Key resources the provider manages</h3>
+  <ul>
+    <li><code>anthropic_workspace</code> — create and configure isolated workspaces with separate API key namespaces, usage quotas, and audit log destinations</li>
+    <li><code>anthropic_managed_agent</code> — declare Managed Agent configurations (model, tool access, memory, spending cap) in HCL; version-control agent definitions the same way you version-control Kubernetes manifests</li>
+    <li><code>anthropic_workload_identity_federation</code> — configure federated identity trust between your cloud IAM and Anthropic workspaces without long-lived API keys stored in CI/CD secrets</li>
+    <li><code>anthropic_vault</code> — provision encrypted secret stores attached to workspaces, used by agents to access credentials without exposing them in prompts</li>
+  </ul>
+
+  <pre><code># Example: declare a Claude workspace and a Managed Agent in HCL
+terraform {
+  required_providers {
+    anthropic = {
+      source  = "anthropics/anthropic"
+      version = "~> 0.1"
+    }
+  }
+}
+
+resource "anthropic_workspace" "prod" {
+  name        = "production"
+  description = "Production Claude workspace"
+  quota_tokens_per_day = 50000000
+}
+
+resource "anthropic_managed_agent" "support_bot" {
+  workspace_id = anthropic_workspace.prod.id
+  name         = "support-bot"
+  model        = "claude-sonnet-4-6"
+  system_prompt_ref = "s3://my-bucket/prompts/support-v3.txt"
+  tools        = ["web_search", "computer_use"]
+  spend_cap_usd = 500
+}</code></pre>
+
+  <div class="callout">
+    <strong>Why this matters for teams managing multiple Claude deployments</strong>
+    <p>Before this provider, teams deploying Claude into production had to manage workspaces and agent configuration through the Anthropic Console UI or bespoke API scripts — neither of which integrates with standard GitOps review workflows. With the Terraform provider, workspace creation, agent definitions, and access policies can live in the same pull-request review cycle as the application code that calls them. Drift detection (<code>terraform plan</code>) becomes an audit mechanism for catching unauthorised Console changes.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://registry.terraform.io/providers/anthropics/anthropic/latest/docs" class="source-link" target="_blank" rel="noopener">registry.terraform.io</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Terraform</span>
+    <span class="tag">infrastructure as code</span>
+    <span class="tag">DevOps</span>
+    <span class="tag">workspaces</span>
+    <span class="tag">Managed Agents</span>
+    <span class="tag">GitOps</span>
+    <span class="tag">v0.1.0</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 3 — Beta Sidebar Redesign for Claude Web and Desktop
+     Source: https://testingcatalog.com/anthropic-rolling-out-a-new-look-for-claude-on-the-web/
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Beta Sidebar Redesign Rolls Out for Claude Web and Desktop — Pinned Items, Condensed Recents, Separate Claude Code Icon</h2>
+
+  <p>Anthropic has begun a beta rollout of a redesigned navigation sidebar for Claude's web and desktop apps. The new layout introduces <strong>pinned items</strong> at the top of the sidebar for conversations and projects you access most often, a condensed <strong>Recents</strong> section showing only the last day's chats or the 3 most recent (whichever is fewer), and a full <strong>Library</strong> section for scrolling through older conversations and saved artefacts. A dedicated top-level icon for <strong>Claude Code</strong> now appears alongside the main chat icon — previously it was buried inside the Tools menu. Users can opt out of the beta from the account menu and revert to the previous sidebar layout while Anthropic collects feedback.</p>
+
+  <h3>What changes and what to watch for</h3>
+  <ul>
+    <li><strong>Pinned conversations:</strong> Right-click any conversation to pin it. Pins persist across devices and sessions — useful for long-running projects where you return to the same context repeatedly.</li>
+    <li><strong>Condensed Recents:</strong> The old sidebar showed up to 30 recent chats, which became noisy for heavy users. The new default trims this to the last 24 hours or 3 items; older conversations move to Library. No conversations are deleted — they are just moved out of the primary scroll path.</li>
+    <li><strong>Claude Code shortcut:</strong> The dedicated icon navigates directly to a Claude Code session. This is a visual promotion of Claude Code as a first-class surface, not buried under a tool selector dropdown.</li>
+    <li><strong>Artefact Library:</strong> Generated files, code snippets, and documents now have their own browsable section under Library, separate from chat threads. Searchable by filename and creation date.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>Early feedback note</strong>
+    <p>The condensed Recents section is the most discussed change. If you rely on scrolling recent chats to find work from earlier in the week, the Library section replaces that workflow. Anthropic is explicitly asking for feedback on the Library UX before finalising the layout — if you are in the beta, the feedback button is in the account menu next to the "Revert sidebar" option.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Community content or research — independently cross-checked">⭐</span>
+    <a href="https://testingcatalog.com/anthropic-rolling-out-a-new-look-for-claude-on-the-web/" class="source-link" target="_blank" rel="noopener">testingcatalog.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">sidebar redesign</span>
+    <span class="tag">UI beta</span>
+    <span class="tag">pinned chats</span>
+    <span class="tag">Library</span>
+    <span class="tag">Claude Code icon</span>
+    <span class="tag">web app</span>
+    <span class="tag">desktop</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

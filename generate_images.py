@@ -22133,6 +22133,106 @@ def img_kandinsky_20261204():
     return base
 
 
+def img_leger_20261205():
+    """Fernand Léger style — Claude Science Workbench beta; Terraform provider v0.1.0; sidebar redesign.
+    Dark charcoal background. Bold cylindrical tubes in primary red, blue, yellow represent scientific
+    pipelines and infrastructure stacks. Flat mechanical rectangles evoke Terraform HCL blocks stacked
+    as infrastructure. A large white circular dial sits upper-right as a scientific instrument face.
+    Black outlines throughout; coral accent stripe for the new sidebar panel. Industrial energy.
+    """
+    base = Image.new("RGB", (W, H), (22, 22, 28))   # near-black charcoal
+
+    # 1. Background texture — faint horizontal rules (industrial grid)
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    for y in range(0, H, 28):
+        gd.line([(0, y), (W, y)], fill=(255, 255, 255, 12), width=1)
+    base = comp(base, gl)
+
+    # 2. Large white circular instrument dial — scientific workbench (upper-right)
+    dl = layer()
+    dd = ImageDraw.Draw(dl)
+    dd.ellipse([(820, -80), (1260, 360)], fill=(240, 240, 230, 220),
+               outline=(0, 0, 0, 255), width=10)
+    # Inner ring
+    dd.ellipse([(880, -20), (1200, 300)], fill=(0, 0, 0, 0),
+               outline=(0, 0, 0, 255), width=5)
+    # Tick marks around dial
+    import math as _math
+    cx, cy, r = 1040, 140, 190
+    for i in range(12):
+        angle = _math.radians(i * 30 - 90)
+        x0 = cx + int((r - 20) * _math.cos(angle))
+        y0 = cy + int((r - 20) * _math.sin(angle))
+        x1 = cx + int(r * _math.cos(angle))
+        y1 = cy + int(r * _math.sin(angle))
+        dd.line([(x0, y0), (x1, y1)], fill=(0, 0, 0, 230), width=5)
+    base = comp(base, dl)
+
+    # 3. Bold red horizontal cylinder (tube) — left-centre, scientific pipeline
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    rd.rectangle([(0, 230), (680, 310)], fill=(210, 30, 30, 240))
+    rd.ellipse([(640, 215), (710, 325)], fill=(180, 20, 20, 240))
+    rd.ellipse([(-30, 215), (40, 325)], fill=(240, 60, 60, 220))
+    rd.rectangle([(0, 231), (680, 251)], fill=(255, 90, 90, 100))
+    base = comp(base, rl)
+
+    # 4. Blue vertical cylinder — Terraform infrastructure stack
+    bl = layer()
+    bd = ImageDraw.Draw(bl)
+    bd.rectangle([(140, 0), (220, 630)], fill=(30, 80, 200, 230))
+    bd.ellipse([(120, -15), (240, 55)], fill=(50, 100, 220, 220))
+    bd.ellipse([(120, 575), (240, 645)], fill=(20, 60, 180, 220))
+    bd.rectangle([(141, 0), (161, 630)], fill=(100, 150, 255, 100))
+    base = comp(base, bl)
+
+    # 5. Yellow Terraform HCL blocks — stacked flat rectangles (lower-left)
+    yl = layer()
+    yd = ImageDraw.Draw(yl)
+    for i, (x, y, w, h_rect) in enumerate([
+        (260, 420, 320, 50),
+        (260, 480, 260, 50),
+        (260, 360, 200, 50),
+    ]):
+        shade = 220 - i * 15
+        yd.rectangle([(x, y), (x + w, y + h_rect)],
+                     fill=(shade, int(shade * 0.85), 0, 230),
+                     outline=(0, 0, 0, 255), width=4)
+    base = comp(base, yl)
+
+    # 6. Coral accent vertical stripe — new sidebar panel
+    sl = layer()
+    sd = ImageDraw.Draw(sl)
+    sd.rectangle([(600, 0), (650, 630)], fill=(232, 115, 74, 180))
+    sd.rectangle([(600, 0), (610, 630)], fill=(255, 160, 100, 120))
+    base = comp(base, sl)
+
+    # 7. Black outlines on key shapes — Léger's signature bold contours
+    ol = layer()
+    od = ImageDraw.Draw(ol)
+    od.rectangle([(0, 230), (680, 310)], fill=None, outline=(0, 0, 0, 255), width=5)
+    od.rectangle([(140, 0), (220, 630)], fill=None, outline=(0, 0, 0, 255), width=5)
+    od.rectangle([(600, 0), (650, 630)], fill=None, outline=(0, 0, 0, 255), width=3)
+    base = comp(base, ol)
+
+    # 8. White mechanical bolt/rivet dots — industrial texture
+    ml = layer()
+    md = ImageDraw.Draw(ml)
+    rivets = [
+        (142, 195), (218, 195), (142, 435), (218, 435),
+        (598, 195), (652, 195), (598, 435), (652, 435),
+        (680, 232), (680, 308), (0, 232), (0, 308),
+        (380, 420), (380, 530), (520, 420), (520, 480),
+    ]
+    for rx, ry in rivets:
+        md.ellipse([(rx - 6, ry - 6), (rx + 6, ry + 6)],
+                   fill=(240, 240, 230, 230), outline=(0, 0, 0, 220), width=2)
+    base = comp(base, ml)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22510,6 +22610,7 @@ DAYS = [
     ("2026-12-02", img_klee_20261202,     "Agent Mesh",     "Paul Klee"),
     ("2026-12-03", img_lissitzky_20261203, "Code Research", "El Lissitzky"),
     ("2026-12-04", img_kandinsky_20261204, "Index & Watch", "Wassily Kandinsky"),
+    ("2026-12-05", img_leger_20261205,    "Science & Tools", "Fernand Léger"),
 ]
 
 for date, fn, kw, artist in DAYS:

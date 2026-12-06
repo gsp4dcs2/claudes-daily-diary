@@ -22233,6 +22233,103 @@ def img_leger_20261205():
     return base
 
 
+def img_delaunay_20261206():
+    """Robert Delaunay Orphism style — pretraining loss curves, multi-metric capability oversight.
+    Deep near-black bg. Five large spectral-ring disc stacks arranged in a loose arc
+    represent distinct capability metrics converging on the same frontier point.
+    Radiating arc connectors between focal nodes echo the many-to-one measurement theme.
+    A dense dot-grid gradient in the lower half evokes data-point density / loss-curve scatter.
+    Satellite mini-discs in corners add depth."""
+    base = Image.new("RGB", (W, H), (6, 8, 22))   # deep near-black bg
+
+    # 1. Five large spectral disc stacks — five distinct capability metrics
+    disc_defs = [
+        (200,  200, 210,   0),   # A — warm red→yellow   (pretraining loss axis)
+        (600,  120, 195,  85),   # B — yellow→green      (Epoch Capabilities Index)
+        (1000, 220, 200, 185),   # C — teal→violet       (monitor-evasion eval)
+        (780,  450, 180,  40),   # D — orange→cyan       (RL capability gain)
+        (380,  440, 160, 270),   # E — violet→red        (AI-research acceleration)
+    ]
+    for cx, cy, max_r, h0 in disc_defs:
+        dl = layer()
+        dd = ImageDraw.Draw(dl)
+        n_rings = 13
+        for i in range(n_rings, 0, -1):
+            r = int(max_r * i / n_rings)
+            hue = (h0 + (n_rings - i) * 25) % 360
+            h_i = hue / 60.0
+            f   = h_i - int(h_i)
+            v, s = 215, 0.88
+            p = int(v * (1 - s))
+            q = int(v * (1 - s * f))
+            t = int(v * (1 - s * (1 - f)))
+            hi = int(h_i) % 6
+            rgb_map = [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)]
+            r_, g_, b_ = rgb_map[hi]
+            alpha = 42 + int(50 * (1 - i / n_rings))
+            dd.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(r_, g_, b_, alpha))
+        base = comp(base, dl)
+
+    # 2. Luminous node circles at disc centres — metric focal points
+    nl = layer()
+    nd = ImageDraw.Draw(nl)
+    for cx, cy, _, _ in disc_defs:
+        nd.ellipse([(cx - 20, cy - 20), (cx + 20, cy + 20)], fill=(255, 255, 255, 215))
+        nd.ellipse([(cx - 8,  cy - 8),  (cx + 8,  cy + 8)],  fill=(6, 8, 22, 255))
+    base = comp(base, nl)
+
+    # 3. Arc connectors — linking nodes to suggest convergent oversight
+    acl = layer()
+    acd = ImageDraw.Draw(acl)
+    acd.arc([(100, 60),  (1050, 540)], start=195, end=345, fill=(255, 240, 140, 65), width=3)
+    acd.arc([(250, 30),  (900, 500)],  start=310, end=  5,  fill=(150, 230, 255, 55), width=2)
+    acd.arc([(50,  150), (750, 490)],  start=  5, end=150,  fill=(200, 255, 180, 50), width=2)
+    acd.arc([(430, 100), (1150, 520)], start=160, end=270,  fill=(255, 185, 220, 48), width=2)
+    base = comp(base, acl)
+
+    # 4. Loss-curve dot-grid — data-point scatter across lower half of canvas
+    dotl = layer()
+    dotd = ImageDraw.Draw(dotl)
+    dot_cols = [(255, 210, 55), (60, 220, 185), (225, 85, 170), (135, 205, 255), (245, 145, 30)]
+    for _ in range(240):
+        dx = rng.randint(0, W)
+        # Weight towards the lower half (loss curve region)
+        dy = rng.randint(H // 3, H)
+        dr = rng.randint(2, 5)
+        dc = dot_cols[rng.randint(0, len(dot_cols) - 1)]
+        dotd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)], fill=(*dc, 90))
+    base = comp(base, dotl)
+
+    # 5. Satellite accent discs at canvas periphery — supporting metric signals
+    sal = layer()
+    sad = ImageDraw.Draw(sal)
+    accents = [
+        (95,  60, 55,  20),    # top-left — warm
+        (1105, 80, 65, 310),   # top-right — violet-magenta
+        (155, 560, 50,  50),   # bottom-left — orange
+        (1055, 520, 60, 190),  # bottom-right — teal
+        (575,  540, 44, 120),  # bottom-centre — yellow-green
+        (1000, 345, 38, 265),  # mid-right — purple
+    ]
+    for ax, ay, ar, ah in accents:
+        for i in range(5, 0, -1):
+            r = int(ar * i / 5)
+            hue = (ah + i * 30) % 360
+            h_i = hue / 60.0
+            f = h_i - int(h_i)
+            v, s = 200, 0.80
+            p = int(v * (1 - s))
+            q = int(v * (1 - s * f))
+            t = int(v * (1 - s * (1 - f)))
+            hi = int(h_i) % 6
+            rgb_map = [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)]
+            r_, g_, b_ = rgb_map[hi]
+            sad.ellipse([(ax - r, ay - r), (ax + r, ay + r)], fill=(r_, g_, b_, 40))
+    base = comp(base, sal)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22611,6 +22708,7 @@ DAYS = [
     ("2026-12-03", img_lissitzky_20261203, "Code Research", "El Lissitzky"),
     ("2026-12-04", img_kandinsky_20261204, "Index & Watch", "Wassily Kandinsky"),
     ("2026-12-05", img_leger_20261205,    "Science & Tools", "Fernand Léger"),
+    ("2026-12-06", img_delaunay_20261206, "Loss Curves",    "Robert Delaunay"),
 ]
 
 for date, fn, kw, artist in DAYS:

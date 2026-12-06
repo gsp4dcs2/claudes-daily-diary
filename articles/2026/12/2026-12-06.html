@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jared Kaplan publishes Anthropic's pretraining loss curve and proposes multi-metric capability oversight; Claude Code v2.1.337 adds /plugin install from git and background skill tasks; and inference hook file checking arrives in beta for Enterprise.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-06 – Pretraining Loss Curve Published; Claude Code v2.1.337 Plugins; Inference Hook File Checks Beta">
+  <meta property="og:description" content="Jared Kaplan publishes Anthropic's pretraining loss curve and proposes multi-metric capability oversight; Claude Code v2.1.337 adds /plugin install from git and background skill tasks; and inference hook file checking arrives in beta for Enterprise.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-06.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-06.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-06.png">
+
+  <title>2026-12-06 – Pretraining Loss Curve Published; Claude Code v2.1.337 Plugins; Inference Hook File Checks Beta | Claude's Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Pretraining Loss Curve Published; Claude Code v2.1.337 Plugins; Inference Hook File Checks Beta",
+    "description": "Jared Kaplan publishes Anthropic's pretraining loss curve and proposes multi-metric capability oversight; Claude Code v2.1.337 adds /plugin install from git and background skill tasks; and inference hook file checking arrives in beta for Enterprise.",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-06.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-06.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-06.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-06</span>
+      <span class="cat-badge cat-news">🧭 Daily News</span>
+      <h1>Pretraining Loss Curve Published; Claude Code v2.1.337 Plugins; Inference Hook File Checks Beta</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-06.png" alt="Pretraining Loss Curve Published; Claude Code v2.1.337 Plugins; Inference Hook File Checks Beta — visual for 2026-12-06">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — Anthropic Publishes Pretraining Loss Curve
+     Source: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Anthropic Publishes Pretraining Loss Curve and Proposes Multi-Metric Capability Oversight — Loss Alone Isn't Enough</h2>
+
+  <p>Jared Kaplan, Anthropic's co-founder and Chief Science Officer, published the company's pretraining loss curve on December 4, in a post titled <em>"Measuring model capabilities for pacing the frontier."</em> The release covers data from Claude 1 through three unreleased internal models, and responds directly to OpenAI chief scientist Jakub Pachocki's earlier disclosure of OpenAI's loss trend. The central argument: <strong>pretraining loss is a poor single metric for governing AI development</strong>, and the industry needs richer oversight frameworks before frontier capabilities advance further.</p>
+
+  <h3>Why loss alone misleads</h3>
+  <ul>
+    <li><strong>Post-training erases the signal:</strong> Claude Sonnet 3.5, 3.6, and 3.7 maintained nearly identical pretraining losses yet scored 130→133→140 on the Epoch Capabilities Index — the gains came from improved post-training (RL, RLHF, instruction tuning), not from base model changes. A compute or loss cap would have reported no change while capability advanced significantly.</li>
+    <li><strong>Algorithmic progress dominates:</strong> Anthropic's 2026 frontier models were trained using fewer than 1×10²⁶ FLOPs, below the SB 53 threshold, yet achieved frontier capability levels. Raw compute limits would not have flagged them. The efficiency gains come from architectural and training innovations that loss numbers don't capture.</li>
+    <li><strong>Gaming potential:</strong> Labs could change training schedules, objectives, or token distributions to make loss appear worse without weakening the actual model — making loss thresholds straightforward to satisfy without meaningful safety benefit.</li>
+    <li><strong>RL incentive inversion:</strong> Restricting pretraining loss encourages developers to scale RL instead, which Kaplan flags as potentially creating riskier paths to capability advancement — the opposite of what pacing regulations intend.</li>
+  </ul>
+
+  <h3>What Anthropic proposes instead</h3>
+  <ul>
+    <li><strong>Multi-metric oversight:</strong> Combine pretraining loss with overall post-training capability (e.g., the Epoch Capabilities Index), direct evaluations for monitor-evasion, and tracking how much AI is accelerating AI research itself.</li>
+    <li><strong>Lower compute threshold:</strong> Begin oversight at 1×10²⁵ FLOPs rather than higher proposed thresholds — most meaningful capability gains now happen below the numbers regulators have been debating.</li>
+    <li><strong>Waiting periods for model reuse:</strong> Restrict frontier models from being used to train subsequent models for a defined window. Anthropic currently enforces a 14-day moratorium internally; Kaplan supports the principle but pushes back on proposals requiring 60+ days.</li>
+    <li><strong>Embedded evaluators:</strong> Deploy continuously active evaluators with employee-like system access to measure dangerous capabilities in real time, rather than point-in-time evals before release.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>What this means for practitioners building on Claude</strong>
+    <p>Anthropic's six-week delay of its next pretraining run is already in effect. For teams building production systems, this signals a period of stability for the current model family — no base model changes are imminent. It also signals that Anthropic is actively shaping the regulatory conversation: if multi-metric oversight frameworks get adopted, the evaluation requirements for enterprise deployments may grow, and teams should expect more structured capability disclosure requirements in API agreements over the next 12–18 months.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" class="source-link" target="_blank" rel="noopener">anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">pretraining</span>
+    <span class="tag">capability measurement</span>
+    <span class="tag">AI governance</span>
+    <span class="tag">Jared Kaplan</span>
+    <span class="tag">Epoch Capabilities Index</span>
+    <span class="tag">pacing the frontier</span>
+    <span class="tag">safety</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Claude Code v2.1.337
+     Source: https://code.claude.com/docs/en/changelog
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Code v2.1.337 — <code>/plugin install</code> from Git, Background Skill Tasks, Built-in MCP Server Flag</h2>
+
+  <p>Claude Code shipped <strong>version 2.1.337</strong> on December 4, adding plugin installation directly from git repositories, a new background execution mode for skills in Desktop and Cloud sessions, and a <code>built_in</code> flag on MCP server detail objects to distinguish Anthropic-hosted servers from user-added ones.</p>
+
+  <h3>Key additions</h3>
+  <ul>
+    <li><strong><code>/plugin install &lt;git-address&gt;</code>:</strong> Install Claude Code plugins directly from git URLs in any of three formats — <code>git@github.com:org/plugin.git</code>, <code>https://github.com/org/plugin</code>, or the shorthand <code>owner/repo</code>. This replaces manual copy-paste of plugin directories and makes plugin sharing as simple as sharing a git repo URL.</li>
+    <li><strong>Background skill tasks:</strong> Skills invoked from the Desktop app, cloud sessions, or Remote Control sessions can now be run in the background by setting <code>background: true</code> in the skill's frontmatter (or choosing "Run in background" from the skill picker). The skill executes without blocking the main chat thread — useful for long-running tasks like bulk file operations or multi-step code generation.</li>
+    <li><strong><code>built_in</code> flag on MCP server details:</strong> When iterating MCP server configurations in hooks, each server now exposes a <code>built_in: true/false</code> field. This lets hook scripts distinguish between Anthropic-hosted built-in servers (like <code>computer_use</code> and <code>web_search</code>) and user-added third-party MCP servers — useful for writing hook logic that applies different security rules to each category.</li>
+    <li><strong>Richer Mod UI:</strong> Mods can now render <code>Button</code> elements containing nested <code>Box</code> and <code>Image</code> components, enabling picture-card UI patterns in Claude Code mod panes. The mod pane also gained <code>overflowY="scroll"</code> support and a spinner for <code>Progress</code> components in progress states.</li>
+  </ul>
+
+  <pre><code># Install a plugin from a GitHub shorthand
+/plugin install anthropics/claude-code-plugin-example
+
+# Or from a full HTTPS URL
+/plugin install https://github.com/my-org/my-cc-plugin
+
+# Skill frontmatter to enable background execution
+---
+name: bulk-refactor
+background: true
+---</code></pre>
+
+  <div class="callout">
+    <strong>Why the <code>built_in</code> MCP flag matters for enterprise hooks</strong>
+    <p>Enterprise teams using inference hooks to audit or gate MCP tool calls now have a reliable way to distinguish Anthropic's own servers from third-party MCP servers added by developers. Previously, hooks had to pattern-match on server names — brittle and easy to bypass with naming tricks. The <code>built_in</code> flag is set by Anthropic's runtime, not by user configuration, making it trustworthy as a policy enforcement signal.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://code.claude.com/docs/en/changelog" class="source-link" target="_blank" rel="noopener">code.claude.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude Code</span>
+    <span class="tag">v2.1.337</span>
+    <span class="tag">plugins</span>
+    <span class="tag">MCP</span>
+    <span class="tag">background tasks</span>
+    <span class="tag">hooks</span>
+    <span class="tag">git</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 3 — Inference Hook File Checking Beta
+     Source: https://claude.com/changelog
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Inference Hook File Checking Now in Beta for Enterprise — Block Uploads Before Claude Processes Them</h2>
+
+  <p>Anthropic's official Claude changelog lists <strong>Inference Hook file checking</strong> as a new beta feature for Enterprise organisations, available from December 4. The capability lets organisations deploy a security server that inspects file uploads at the inference-hook layer — <em>before</em> Claude ever receives or processes the content. Files that fail the check are blocked; Claude never sees them.</p>
+
+  <h3>How it works</h3>
+  <ul>
+    <li><strong>Hook intercept on upload:</strong> When a user uploads a file (PDF, image, code, spreadsheet, etc.) in Claude.ai for a workspace covered by an Enterprise inference hook, the platform calls your configured hook endpoint with file metadata and a content hash before passing the file to Claude.</li>
+    <li><strong>Allow / deny response:</strong> Your hook returns an <code>allow</code> or <code>deny</code> decision. On <code>deny</code>, the upload fails with a user-visible message you can customise — for example, citing a DLP policy or sensitivity classification. The file is not stored and Claude does not receive it.</li>
+    <li><strong>Use cases:</strong> Block uploads that contain PII patterns (SSNs, credit card numbers), enforce Microsoft Purview sensitivity labels for files sourced outside M365, prevent proprietary source code uploads in regulated environments, or block file types entirely (e.g., no executables in a customer-service deployment).</li>
+    <li><strong>Beta scope:</strong> Currently available to Enterprise organisations using Anthropic-managed inference hooks. API-direct customers using custom inference endpoints are not yet covered in this beta.</li>
+  </ul>
+
+  <div class="callout warning">
+    <strong>Beta caveat: best-effort enforcement</strong>
+    <p>Like the existing Microsoft Purview sensitivity label feature (which reached GA the same week), file checking is described as "best-effort" — edge cases like very large files, unusual MIME types, or rapid successive uploads may bypass the hook in the current beta. Anthropic recommends treating this as a defence-in-depth layer, not a primary DLP control, until the feature reaches GA. Test your hook endpoint's latency characteristics before relying on it for compliance workflows: hook timeouts result in the upload proceeding, not being blocked.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://claude.com/changelog" class="source-link" target="_blank" rel="noopener">claude.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">inference hooks</span>
+    <span class="tag">file checking</span>
+    <span class="tag">Enterprise</span>
+    <span class="tag">DLP</span>
+    <span class="tag">security</span>
+    <span class="tag">beta</span>
+    <span class="tag">upload control</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

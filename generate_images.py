@@ -22330,6 +22330,64 @@ def img_delaunay_20261206():
     return base
 
 
+def img_rothko_20261207():
+    """Mark Rothko colour field — IPO close, service outage, Dispatch retirement.
+    Three luminous bands: deep midnight-blue (the gravity of a historic IPO), warm
+    amber-gold (the financial milestone), cool slate-grey (endings and transitions).
+    Background is near-black; a soft teal bloom at upper-right evokes the Nasdaq
+    ticker going live and then briefly going dark."""
+    base = Image.new("RGB", (W, H), (14, 12, 20))   # very dark near-black
+
+    def soft_band(img, y0, y1, colour, feather=65, margin=70):
+        """Rothko soft-edged colour band with feathered top and bottom."""
+        bl = layer()
+        bd = ImageDraw.Draw(bl)
+        r, g, b = colour
+        # Core solid rectangle
+        bd.rectangle([(margin, y0 + feather), (W - margin, y1 - feather)],
+                     fill=(r, g, b, 215))
+        # Feather top edge
+        for i in range(feather):
+            alpha = int(190 * (i / feather))
+            bd.rectangle([(margin + i, y0 + i), (W - margin - i, y0 + i + 1)],
+                         fill=(r, g, b, alpha))
+        # Feather bottom edge
+        for i in range(feather):
+            alpha = int(190 * ((feather - i) / feather))
+            bd.rectangle([(margin + i, y1 - i - 1), (W - margin - i, y1 - i)],
+                         fill=(r, g, b, alpha))
+        return comp(img, bl)
+
+    # Top band — deep midnight blue: the weight of a historic IPO closing
+    base = soft_band(base, 25, 240, (22, 48, 108), feather=60, margin=65)
+
+    # Middle band — warm amber-gold: $119.5B, the financial milestone (widest)
+    base = soft_band(base, 215, 435, (192, 128, 28), feather=70, margin=55)
+
+    # Bottom band — cool slate-grey with blue tint: outage, endings, Dispatch retiring
+    base = soft_band(base, 408, 605, (52, 68, 88), feather=58, margin=65)
+
+    # Inner luminous glow on the gold band — warmth of the IPO milestone
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    for i in range(50):
+        alpha = int(55 * (1 - i / 50))
+        gd.rectangle([(160 + i, 275 + i), (W - 160 - i, 375 - i)],
+                     fill=(250, 210, 70, alpha))
+    base = comp(base, gl)
+
+    # Teal bloom upper-right — Nasdaq ticker going live / brief outage shadow
+    tl = layer()
+    td = ImageDraw.Draw(tl)
+    for i in range(90):
+        alpha = int(35 * (1 - i / 90))
+        td.ellipse([(W - 300 - i * 2, 10 - i), (W - 10 + i, 190 + i * 2)],
+                   fill=(30, 155, 170, alpha))
+    base = comp(base, tl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22709,6 +22767,7 @@ DAYS = [
     ("2026-12-04", img_kandinsky_20261204, "Index & Watch", "Wassily Kandinsky"),
     ("2026-12-05", img_leger_20261205,    "Science & Tools", "Fernand Léger"),
     ("2026-12-06", img_delaunay_20261206, "Loss Curves",    "Robert Delaunay"),
+    ("2026-12-07", img_rothko_20261207,  "IPO Closes",     "Mark Rothko"),
 ]
 
 for date, fn, kw, artist in DAYS:

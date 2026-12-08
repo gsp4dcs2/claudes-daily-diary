@@ -22388,6 +22388,88 @@ def img_rothko_20261207():
     return base
 
 
+def img_moholy_20261208():
+    """László Moholy-Nagy Bauhaus — transparency, trust, and open accountability.
+    White-cream background, large overlapping semi-transparent primary circles,
+    bold structural grid, and primary-coloured solid anchors. Evokes the themes
+    of model lifecycle transparency (Sonnet 4.6 sunset), scientific openness
+    (London AI summit), and legal accountability (Bloomsbury settlement)."""
+    base = Image.new("RGB", (W, H), (248, 247, 242))   # warm near-white Bauhaus canvas
+
+    # 1. Large overlapping translucent circles — Moholy photogram core motif
+    circles = [
+        (260, 190, 220, (220, 35, 35, 80)),      # red — legal accountability
+        (520, 260, 195, (25, 80, 210, 72)),       # blue — scientific transparency
+        (380, 150, 170, (215, 185, 0, 65)),       # yellow — openness / trust
+        (700, 230, 160, (25, 80, 210, 60)),       # blue right — model data
+        (230, 380, 140, (220, 35, 35, 52)),       # red lower-left
+        (610, 390, 150, (215, 185, 0, 55)),       # yellow lower-right
+        (800, 140, 115, (40, 160, 80, 55)),       # green accent — science / growth
+        (950, 350, 130, (220, 35, 35, 45)),       # red far-right
+    ]
+    for cx, cy, r, col in circles:
+        cl = layer()
+        cd = ImageDraw.Draw(cl)
+        cd.ellipse([(cx - r, cy - r), (cx + r, cy + r)],
+                   fill=col, outline=(0, 0, 0, 100), width=3)
+        base = comp(base, cl)
+
+    # 2. Semi-transparent rectangular overlays — Bauhaus constructive geometry
+    rects = [
+        (650,  50, 1150, 370, (25, 80, 210, 44)),   # large blue right
+        (810, 155, 1180, 510, (220, 35, 35, 38)),    # large red far-right
+        (730, 310, 1080, 590, (215, 185, 0, 48)),    # yellow lower-right
+        (870,  40, 1160, 215, (0, 0, 0, 20)),        # dark accent top-right
+        (100, 420, 460, 580, (25, 80, 210, 30)),     # blue lower-left tint
+    ]
+    for x0, y0, x1, y1, col in rects:
+        rl = layer()
+        rd = ImageDraw.Draw(rl)
+        rd.rectangle([(x0, y0), (x1, y1)], fill=col, outline=(0, 0, 0, 80), width=2)
+        base = comp(base, rl)
+
+    # 3. Thin black structural grid — Bauhaus engineering precision
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    for y in [158, 315, 472]:
+        gd.line([(0, y), (W, y)], fill=(20, 20, 20, 160), width=2)
+    for x in [395, 660, 940]:
+        gd.line([(x, 0), (x, H)], fill=(20, 20, 20, 160), width=2)
+    base = comp(base, gl)
+
+    # 4. Solid primary anchors — bold shapes that ground the composition
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    # Black filled circle — upper-right anchor (clarity, finality)
+    ad.ellipse([(1040, 24), (1148, 132)], fill=(12, 12, 12, 255))
+    # Red square — lower-left anchor (legal settlement weight)
+    ad.rectangle([(36, 492), (148, 604)], fill=(210, 18, 18, 255))
+    # Yellow triangle — lower-centre (science pointing forward)
+    ad.polygon([(545, 605), (625, 438), (705, 605)], fill=(210, 178, 0, 215))
+    # Blue horizontal bar — left mid (transparency axis)
+    ad.rectangle([(0, 312), (380, 320)], fill=(25, 80, 210, 210))
+    # Green small circle — upper-centre (growth / science accent)
+    ad.ellipse([(555, 38), (615, 98)], fill=(40, 160, 80, 220))
+    base = comp(base, al)
+
+    # 5. Photogram scatter — tiny primary dots suggesting data signals
+    dl = layer()
+    dd = ImageDraw.Draw(dl)
+    dot_cols = [
+        (210, 18, 18, 140), (25, 80, 210, 140),
+        (210, 178, 0, 140), (12, 12, 12, 120), (40, 160, 80, 130),
+    ]
+    for _ in range(140):
+        dx = rng.randint(0, W)
+        dy = rng.randint(0, H)
+        dr = rng.randint(2, 6)
+        dc = dot_cols[rng.randint(0, len(dot_cols) - 1)]
+        dd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)], fill=dc)
+    base = comp(base, dl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22768,6 +22850,7 @@ DAYS = [
     ("2026-12-05", img_leger_20261205,    "Science & Tools", "Fernand Léger"),
     ("2026-12-06", img_delaunay_20261206, "Loss Curves",    "Robert Delaunay"),
     ("2026-12-07", img_rothko_20261207,  "IPO Closes",     "Mark Rothko"),
+    ("2026-12-08", img_moholy_20261208, "Trust & Light",  "László Moholy-Nagy"),
 ]
 
 for date, fn, kw, artist in DAYS:

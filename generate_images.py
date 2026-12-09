@@ -22470,6 +22470,101 @@ def img_moholy_20261208():
     return base
 
 
+def img_balla_20261209():
+    """Giacomo Balla Futurist style — simultaneous launch energy.
+    Near-black background, radiating colour planes from multiple vanishing
+    points, motion lines in primary colours, velocity arcs. Evokes the
+    simultaneous product releases of Dec 9: Slack GA, Code v2.1.340, and
+    the Cyber Safeguards policy update."""
+    base = Image.new("RGB", (W, H), (10, 10, 18))   # near-black futurist night
+
+    # 1. Radiating colour planes from two vanishing points — Balla force lines
+    vps = [(200, 315), (1050, 290)]
+    plane_cols = [
+        (220, 55, 30, 70),   # vermilion
+        (230, 160, 0, 65),   # golden yellow
+        (20, 90, 220, 72),   # electric blue
+        (190, 220, 20, 60),  # acid green
+        (200, 40, 200, 55),  # violet
+        (220, 100, 0, 60),   # orange
+    ]
+    for vx, vy in vps:
+        for i, col in enumerate(plane_cols):
+            angle = math.radians(i * 28 + (15 if vx < 600 else 8))
+            spread = math.radians(14)
+            pts = [(vx, vy)]
+            for a in [angle - spread, angle, angle + spread]:
+                pts.append((vx + int(math.cos(a) * 1400),
+                             vy + int(math.sin(a) * 1400)))
+            pl = layer()
+            pd = ImageDraw.Draw(pl)
+            pd.polygon(pts, fill=col)
+            base = comp(base, pl)
+
+    # 2. Bold motion arcs — velocity streaks across the canvas
+    ml = layer()
+    md = ImageDraw.Draw(ml)
+    arc_data = [
+        ( 80, 100, 420, 420, 200, 320, (220, 55, 30, 180), 5),
+        (300, 60,  700, 380, 180, 340, (230, 160, 0, 170), 4),
+        (500, 200, 950, 510, 220, 310, (20, 90, 220, 180), 5),
+        (700, 50, 1150, 400, 190, 350, (190, 220, 20, 155), 4),
+        (100, 340, 580, 580, 250, 310, (200, 40, 200, 160), 4),
+        (650, 300, 1180, 580, 230, 330, (220, 100, 0, 165), 4),
+    ]
+    for x0, y0, x1, y1, sa, ea, col, w in arc_data:
+        md.arc([(x0, y0), (x1, y1)], start=sa, end=ea, fill=col, width=w)
+    base = comp(base, ml)
+
+    # 3. Concentric speed rings from canvas centre — Balla rotational motif
+    cx, cy = W // 2, H // 2
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    ring_cols = [
+        (220, 55, 30, 90), (230, 160, 0, 80), (20, 90, 220, 85),
+        (190, 220, 20, 75), (200, 40, 200, 70),
+    ]
+    for i, col in enumerate(ring_cols):
+        r = 60 + i * 70
+        rd.ellipse([(cx - r, cy - r), (cx + r, cy + r)],
+                   outline=col, width=3)
+    base = comp(base, rl)
+
+    # 4. Bright solid primary anchors — Futurist force nodes
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    # Red triangle — upper-left (Slack launch)
+    ad.polygon([(60, 60), (200, 60), (130, 190)], fill=(220, 30, 20, 240))
+    # Yellow square — upper-right (Code release)
+    ad.rectangle([(980, 48), (1130, 148)], fill=(225, 170, 0, 240))
+    # Blue circle — lower-left (crypto policy)
+    ad.ellipse([(60, 450), (190, 580)], fill=(20, 85, 220, 240))
+    # Green diamond — lower-right
+    ad.polygon([(1080, 480), (1150, 540), (1080, 600), (1010, 540)],
+               fill=(160, 215, 15, 230))
+    # White central flash — peak velocity moment
+    ad.ellipse([(cx - 22, cy - 22), (cx + 22, cy + 22)],
+               fill=(255, 255, 255, 220))
+    base = comp(base, al)
+
+    # 5. Velocity dot scatter — kinetic energy particles
+    dl = layer()
+    dd = ImageDraw.Draw(dl)
+    dot_cols = [
+        (220, 55, 30, 160), (230, 160, 0, 155), (20, 90, 220, 155),
+        (190, 220, 20, 145), (255, 255, 255, 120), (200, 40, 200, 150),
+    ]
+    for _ in range(200):
+        dx = rng.randint(0, W)
+        dy = rng.randint(0, H)
+        dr = rng.randint(1, 5)
+        dc = dot_cols[rng.randint(0, len(dot_cols) - 1)]
+        dd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)], fill=dc)
+    base = comp(base, dl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22851,6 +22946,7 @@ DAYS = [
     ("2026-12-06", img_delaunay_20261206, "Loss Curves",    "Robert Delaunay"),
     ("2026-12-07", img_rothko_20261207,  "IPO Closes",     "Mark Rothko"),
     ("2026-12-08", img_moholy_20261208, "Trust & Light",  "László Moholy-Nagy"),
+    ("2026-12-09", img_balla_20261209,  "Launch Surge",   "Giacomo Balla"),
 ]
 
 for date, fn, kw, artist in DAYS:

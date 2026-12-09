@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Claude Tag goes GA in Slack for Team and Enterprise; Claude Code v2.1.340 adds locked effort levels and Vertex AI Google sign-in; Anthropic updates its Usage Policy to block cryptanalysis; and redesigned Projects activate by default for all Team plans.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-09 – Slack GA, Code v2.1.340 Enterprise Controls, Crypto Policy">
+  <meta property="og:description" content="Claude Tag goes GA in Slack for Team and Enterprise; Claude Code v2.1.340 adds locked effort levels and Vertex AI Google sign-in; Anthropic updates its Usage Policy to block cryptanalysis; and redesigned Projects activate by default for all Team plans.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-09.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-09.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-09.png">
+
+  <title>2026-12-09 – Slack GA, Code v2.1.340 Enterprise Controls, Crypto Policy | Claude's Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Slack GA, Code v2.1.340 Enterprise Controls, Crypto Policy",
+    "description": "Claude Tag goes GA in Slack for Team and Enterprise; Claude Code v2.1.340 adds locked effort levels and Vertex AI Google sign-in; Anthropic updates its Usage Policy to block cryptanalysis; and redesigned Projects activate by default for all Team plans.",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-09.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-09.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-09.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-09</span>
+      <span class="cat-badge cat-news">🧭 Daily News</span>
+      <h1>Slack GA, Code v2.1.340 Enterprise Controls, Crypto Policy</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-09.png" alt="Slack GA, Code v2.1.340 Enterprise Controls, Crypto Policy — visual for 2026-12-09">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — Claude Tag in Slack Generally Available
+     Source: https://claude.com/changelog
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Tag Hits GA in Slack — Team and Enterprise Can Now @-Mention Claude in Any Channel</h2>
+
+  <p>After months in limited beta, Anthropic has made <strong>Claude Tag for Slack</strong> generally available to all Team and Enterprise plan subscribers. Users can now @-mention Claude in any Slack channel it has been added to — no special workflow setup required. Claude reads the thread context, drafts replies, summarises discussions, and can kick off tool-use chains directly from Slack without leaving the conversation. Alongside the GA launch, Anthropic shipped two companion features: <strong>GitHub Read-Only Access from Slack</strong> (lets Claude answer codebase questions without write permissions) and an <strong>Enterprise Plugins page</strong> that consolidates all connectors, including org-owned plugins, into a single admin dashboard.</p>
+
+  <h3>What's new in the GA release</h3>
+  <ul>
+    <li><strong>Channel-level access:</strong> Admins add Claude to specific channels; users in those channels can @-mention it without any per-user setup. Claude sees the last 20 messages of thread context by default.</li>
+    <li><strong>GitHub Read-Only Access:</strong> Admins can connect a GitHub repo to Claude's Slack identity. Claude can answer questions about the codebase (file contents, PR summaries, CI status) without being granted push or write permissions — a meaningful security boundary for engineering teams.</li>
+    <li><strong>Enterprise Plugins consolidation:</strong> All Claude integrations — Slack, GitHub, Jira, Confluence, and org-owned custom plugins — now appear in a single Plugins page inside the Enterprise Admin Console. This replaces the previous scattered settings across multiple sub-menus.</li>
+    <li><strong>Compliance API records:</strong> Every Claude Tag interaction in Slack generates a compliance record (including Slack user IDs) accessible via the Compliance API — required by many enterprise legal and audit teams.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>Practical setup checklist</strong>
+    <p>To enable Claude Tag: (1) go to Enterprise Admin Console → Plugins → Slack → enable Tag; (2) invite @Claude to target channels; (3) optionally connect a GitHub repo under Plugins → GitHub → Read-Only. For compliance-sensitive teams, verify that Compliance API export is enabled before granting access — Slack user IDs are logged per message. Free and Pro plan users are not included; the feature requires a Team or Enterprise subscription.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://claude.com/changelog" class="source-link" target="_blank" rel="noopener">claude.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Slack</span>
+    <span class="tag">Claude Tag</span>
+    <span class="tag">Team plan</span>
+    <span class="tag">Enterprise</span>
+    <span class="tag">GitHub integration</span>
+    <span class="tag">plugins</span>
+    <span class="tag">compliance</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Claude Code v2.1.340 Enterprise Governance
+     Source: https://claude.com/changelog
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Code v2.1.340 — <code>lockedEffortLevel</code>, Vertex AI Google Sign-In, and Compliance Records for Slack</h2>
+
+  <p>Claude Code v2.1.340 landed on December 8–9 and is primarily an enterprise governance release. The headline addition is <code>lockedEffortLevel</code> in managed settings, which lets org admins set a fixed effort tier for all users — preventing individuals from toggling down to low effort to save tokens or up to max effort in cost-sensitive deployments. Additional highlights: Google sign-in support for Enterprise organisations using Vertex AI in the Admin Console, and new Compliance API records that log Claude Tag interactions in Slack including Slack user IDs for audit trails.</p>
+
+  <h3>Full change list</h3>
+  <ul>
+    <li><strong><code>lockedEffortLevel</code>:</strong> Set in org managed settings. Valid values match the existing <code>effortLevel</code> options. When locked, the per-session toggle is hidden from users. Useful for reproducible workflows and cost controls in large deployments.</li>
+    <li><strong>Google sign-in for Vertex AI orgs:</strong> Enterprise admins can now configure Google OAuth as the sign-in method for Vertex AI-backed Claude Code deployments. Previously, only email/password and SSO-via-SAML were supported.</li>
+    <li><strong>Compliance API — Slack:</strong> Every Claude Tag Slack interaction now appears in the Compliance API export alongside Slack user IDs, enabling audit teams to correlate Claude usage with Slack identity without requiring Slack eDiscovery access.</li>
+    <li><strong>Accept-Edits mode <code>mv</code> prompt:</strong> Accept-Edits mode now pauses and prompts for confirmation before executing any <code>mv</code> (file rename/move) command — reducing silent destructive operations in automated pipelines.</li>
+    <li><strong>Auto mode browser/simulator block:</strong> Auto mode will now refuse to execute browser automation or simulator actions when safety checks flag potential risk, surfacing a clear error message rather than silently skipping steps.</li>
+    <li><strong>Computer Use on macOS 15+ background:</strong> Computer Use tool now works correctly when Claude Code is running in the background on macOS 15 Sequoia and later — a regression introduced in v2.1.330 is resolved.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Developer action: pin your effort level in CI</strong>
+    <p>If you run Claude Code in CI pipelines and want reproducible token budgets, set <code>lockedEffortLevel</code> in your org's managed settings rather than relying on users not to change it. The lock is enforced server-side and survives CLI updates. If you use Accept-Edits mode in automated scripts, audit any <code>mv</code> calls — they will now block for user input unless you pre-approve them in your script's expect/interaction layer.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://claude.com/changelog" class="source-link" target="_blank" rel="noopener">claude.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude Code</span>
+    <span class="tag">v2.1.340</span>
+    <span class="tag">lockedEffortLevel</span>
+    <span class="tag">Vertex AI</span>
+    <span class="tag">enterprise governance</span>
+    <span class="tag">compliance</span>
+    <span class="tag">managed settings</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 3 — Anthropic Cyber Safeguards Usage Policy Update
+     Source: https://www.anthropic.com/legal/aup
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Anthropic Adds Crypto Safeguards to Usage Policy — Blocking Claude from Aiding Cryptanalysis</h2>
+
+  <p>Anthropic pushed a "Cyber Safeguards Update" to its Acceptable Use Policy, adding an explicit prohibition on using Claude to <em>develop new or improved methods to break widely-used cryptographic systems</em>. The rule applies across all Claude models and all access tiers — including users enrolled in the Cyber Verification Programme (CVP), where vetted researchers previously had broader security research permissions. The update is a direct operational follow-through on Anthropic's December 1 disclosure that researchers discovered theoretical weaknesses in widely-used NIST post-quantum standards while testing an unreleased model.</p>
+
+  <h3>What is blocked and what is explicitly allowed</h3>
+  <ul>
+    <li><strong>Blocked:</strong> Requesting Claude to develop, test, or refine algorithms or analytical techniques designed to break or weaken AES-256, RSA, ECDSA, or any NIST-standardised post-quantum algorithm (CRYSTALS-Kyber, CRYSTALS-Dilithium, FALCON, SPHINCS+).</li>
+    <li><strong>Allowed — adding encryption:</strong> Asking Claude to implement encryption in your own code — e.g. integrating a TLS library, adding AES-GCM to a data pipeline — is fully permitted.</li>
+    <li><strong>Allowed — fixing crypto bugs:</strong> Using Claude to identify misuse of cryptographic APIs (incorrect IV reuse, weak key derivation, padding oracle-vulnerable decryption) in your own codebase is permitted.</li>
+    <li><strong>Allowed — non-cryptographic quantum work:</strong> Quantum algorithm work that does not target encryption standards (optimisation problems, quantum simulation, Grover's algorithm for database search) remains permitted.</li>
+    <li><strong>CVP researchers:</strong> Even verified security researchers in the CVP programme are subject to this restriction. Legitimate cryptanalysis research should be conducted through Anthropic's academic access programme, which provides a supervised environment with output review before disclosure.</li>
+  </ul>
+
+  <div class="callout warning">
+    <strong>Impact on penetration testers and security researchers</strong>
+    <p>If you use Claude professionally for cryptographic security work — such as evaluating cipher suite configurations, assessing post-quantum readiness, or red-teaming TLS implementations — the new policy boundary is narrower than it may appear. The prohibition is specifically on <em>developing or improving methods to break</em> standardised ciphers; it does not prevent you from using Claude to audit existing implementations for misuse. When in doubt, the AUP's safe harbour is: "adding encryption" and "fixing crypto bugs" are always allowed. If your work falls into a grey area, contact Anthropic's security@anthropic.com before proceeding rather than risking an account flag.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://www.anthropic.com/legal/aup" class="source-link" target="_blank" rel="noopener">anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">usage policy</span>
+    <span class="tag">cryptography</span>
+    <span class="tag">security</span>
+    <span class="tag">AUP</span>
+    <span class="tag">post-quantum</span>
+    <span class="tag">Cyber Verification Programme</span>
+    <span class="tag">acceptable use</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

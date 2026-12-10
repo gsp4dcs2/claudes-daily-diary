@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Async Tools hit GA on the Messages API with updated SDKs; Claude Explore launches in beta for shared org-scoped artifacts; and Rivian announces Claude integration into its in-car Rivian Assistant at Autonomy &amp; AI Day.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-10 – Async Tools GA, Explore Shared Artifacts, Claude in Rivian">
+  <meta property="og:description" content="Async Tools hit GA on the Messages API with updated SDKs; Claude Explore launches in beta for shared org-scoped artifacts; and Rivian announces Claude integration into its in-car Rivian Assistant at Autonomy &amp; AI Day.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-10.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-10.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-10.png">
+
+  <title>2026-12-10 – Async Tools GA, Explore Shared Artifacts, Claude in Rivian | Claude's Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Async Tools GA, Explore Shared Artifacts, Claude in Rivian",
+    "description": "Async Tools hit GA on the Messages API with updated SDKs; Claude Explore launches in beta for shared org-scoped artifacts; and Rivian announces Claude integration into its in-car Rivian Assistant at Autonomy &amp; AI Day.",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-10.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-10.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-10.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-10</span>
+      <span class="cat-badge cat-news">🧭 Daily News</span>
+      <h1>Async Tools GA, Explore Shared Artifacts, Claude in Rivian</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-10.png" alt="Async Tools GA, Explore Shared Artifacts, Claude in Rivian — visual for 2026-12-10">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — Async Tools GA on Messages API
+     Source: https://claude.com/changelog
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Async Tools Hit GA on the Messages API — Non-Blocking Tool Calls Across All 12 Claude Models</h2>
+
+  <p>Anthropic has promoted <strong>Async Tools</strong> from beta to general availability on the Messages API. The feature lets Claude continue processing while a slow tool runs in the background — eliminating the latency wall that blocked responses when tool calls hit long-running operations like test suites, large data ingestions, or complex web searches. The release ships with updated SDKs: <strong>Python 2.16.0</strong>, <strong>TypeScript 1.16.0</strong>, and <strong>Go 2.17.0</strong>. Async Tools are available across all 12 models on Claude API, Bedrock, Google Cloud Vertex AI, AWS AI Foundry, and the Claude Platform, with a parallel opt-in beta rolling out for Managed Agents on Bedrock.</p>
+
+  <h3>How it works</h3>
+  <ul>
+    <li><strong>Running result:</strong> When Claude calls an async tool, the application immediately returns a <code>tool_result</code> marked <code>"status": "running"</code> — Claude acknowledges the call and continues generating the rest of its response without stalling.</li>
+    <li><strong>Completion callback:</strong> Once the tool finishes, the application passes the real result back to Claude in a follow-up message. Claude then incorporates the result into a final response or additional reasoning steps.</li>
+    <li><strong>SDK support:</strong> Python <code>anthropic&gt;=2.16.0</code> and TypeScript <code>@anthropic-ai/sdk&gt;=1.16.0</code> add first-class <code>AsyncToolResult</code> types. The Go SDK adds <code>AsyncToolResult</code> in <code>go-anthropic v2.17.0</code>.</li>
+    <li><strong>Managed Agents (beta):</strong> Per-session opt-in lets Managed Agents on Bedrock invoke async tools without blocking the agent loop — useful for agentic workflows where multiple tools may execute in parallel.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>Migration: add <code>"status": "running"</code> to existing tool_result handlers</strong>
+    <p>Existing synchronous tool pipelines are unaffected — Async Tools is opt-in per tool call, not a breaking change. To adopt it, update your SDK, then in your tool handler: (1) immediately return <code>{"type": "tool_result", "tool_use_id": "...", "status": "running"}</code> before dispatching the long-running work; (2) when work completes, re-inject the final <code>tool_result</code> with <code>"status": "done"</code> and the content. For CI pipeline use cases, the typical pattern is a job-dispatch tool that fires a CI run and returns <code>running</code>, then a webhook-triggered completion handler that sends the final result. See the changelog for the full code walkthrough.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://claude.com/changelog" class="source-link" target="_blank" rel="noopener">claude.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">async tools</span>
+    <span class="tag">Messages API</span>
+    <span class="tag">SDK</span>
+    <span class="tag">Python</span>
+    <span class="tag">TypeScript</span>
+    <span class="tag">Go</span>
+    <span class="tag">Managed Agents</span>
+    <span class="tag">Bedrock</span>
+    <span class="tag">non-blocking</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Claude Explore Shared Artifacts Beta
+     Source: https://claude.com/changelog
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Explore Launches in Beta — Org-Scoped Gallery for Sharing and Forking Artifacts</h2>
+
+  <p>Anthropic has launched <strong>Claude Explore</strong> in beta across web and desktop. It is an organisation-scoped gallery where coworkers can browse, discover, and fork artifacts that teammates have made public inside the same org. Any Team or Enterprise member can publish an artifact to their company's Explore page; anyone else in the org can click <em>"Make your own"</em> to create a private copy and ask Claude to modify it without affecting the original. Admins can curate a <em>featured</em> section at the top of the page — useful for surfacing official prompt templates, approved analysis notebooks, or standard report formats across large teams.</p>
+
+  <h3>Key details</h3>
+  <ul>
+    <li><strong>Who can publish:</strong> Any Team or Enterprise member (not Free or Pro) can publish an artifact to their org's Explore gallery from the artifact toolbar — toggle is a single click.</li>
+    <li><strong>Admin curation:</strong> Org admins can pin up to 12 artifacts to a Featured row at the top of the page. Pinned items appear for all org members regardless of scroll position and are labelled with the author's display name.</li>
+    <li><strong>"Make your own" fork:</strong> Cloning creates a fully private copy in the user's own account; the original author is not notified and receives no edit access to forks.</li>
+    <li><strong>CMEK limitation:</strong> Orgs using customer-managed encryption keys (CMEK) or zero data retention (ZDR) cannot use Explore's AI-generated labels or Claude's auto-picks feature, as these require Anthropic to process metadata server-side. The gallery is still available; only the AI curation layer is disabled.</li>
+    <li><strong>Availability:</strong> Beta on claude.ai web and Claude Desktop for all Team and Enterprise plans. Mobile rollout noted as "coming soon".</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Practical use: standardise prompt templates across your org</strong>
+    <p>Explore is immediately useful for teams that have invested in well-tuned prompt templates or analysis notebooks. Publish your best prompts once; colleagues across the org can fork and customise without asking you for a copy. Admins should pin the highest-leverage templates — e.g. a standard competitive analysis format, a code review checklist prompt, or a data-to-slide formatter — in the Featured section to drive consistent output quality across the team. If your org uses CMEK, the gallery still works; just note that Claude won't auto-label or surface recommendations about published artifacts.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://claude.com/changelog" class="source-link" target="_blank" rel="noopener">claude.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude Explore</span>
+    <span class="tag">artifacts</span>
+    <span class="tag">Team plan</span>
+    <span class="tag">Enterprise</span>
+    <span class="tag">collaboration</span>
+    <span class="tag">org gallery</span>
+    <span class="tag">CMEK</span>
+    <span class="tag">prompt templates</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 3 — Rivian Announces Claude Integration in Rivian Assistant
+     Source: https://thenextweb.com/news/rivian-point-to-point-d2-uber-robotaxi-claude-autonomy-day
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Rivian Integrates Claude into In-Car Assistant — Announced at Autonomy &amp; AI Day</h2>
+
+  <p>At its <strong>Autonomy &amp; AI Day</strong> event on December 9, Rivian announced that Claude will be integrated into the <strong>Rivian Assistant</strong> — the voice-and-screen AI interface built into R1T, R1S, R2, and Commercial Van vehicles. Claude will handle task-oriented interactions: catching up on work projects, summarising calendar items, drafting messages, and planning multi-stop trips. Rivian is pairing Claude with OpenAI's GPT-4o Live Voice model for natural real-time conversation; the architecture separates fluent spoken dialogue (GPT-Live) from structured task execution across connected apps (Claude). No firm rollout date was given; Rivian expects the integration to reach production vehicles in 2027.</p>
+
+  <h3>What Claude does in the car</h3>
+  <ul>
+    <li><strong>Task execution:</strong> Claude is routed requests that require reading or acting on connected apps — calendars, messages, project management tools — rather than general conversational queries, which stay with the voice model.</li>
+    <li><strong>Trip planning:</strong> Claude can build multi-stop itineraries incorporating charge stop availability, estimated range, Starbucks route integration (a first-party partnership announced at the same event), and calendar commitments.</li>
+    <li><strong>Work catch-up:</strong> Drivers can ask Claude to summarise what happened in a Slack channel, draft a reply to an email, or pull up relevant project context — hands-free while en route.</li>
+    <li><strong>Split-model architecture:</strong> GPT-4o Live Voice manages turn-by-turn conversational flow; when a request requires a tool call or task completion, it is handed off to Claude. Rivian described this as prioritising "best-in-class capability" over single-vendor lock-in.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>Why this architecture matters for automotive AI</strong>
+    <p>Rivian's split-model approach — fast voice model for dialogue, reasoning model for task execution — is a template emerging across automotive AI integrations. The key constraint in a car is latency tolerance: a driver doesn't want a 3-second pause before an answer to "play something relaxing." A lightweight, low-latency voice model handles the conversational surface while a more capable model handles the complex reasoning off the critical path. Developers building voice-first applications for time-sensitive contexts (driving, medical, industrial) should study this pattern: use a streaming voice model for the conversation layer and trigger the reasoning model asynchronously for structured tasks, returning results to the voice model to relay naturally.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Established press — verified journalism">⭐⭐</span>
+    <a href="https://thenextweb.com/news/rivian-point-to-point-d2-uber-robotaxi-claude-autonomy-day" class="source-link" target="_blank" rel="noopener">thenextweb.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Rivian</span>
+    <span class="tag">automotive</span>
+    <span class="tag">Rivian Assistant</span>
+    <span class="tag">voice AI</span>
+    <span class="tag">partnerships</span>
+    <span class="tag">split-model architecture</span>
+    <span class="tag">trip planning</span>
+    <span class="tag">in-car AI</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

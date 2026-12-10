@@ -22565,6 +22565,82 @@ def img_balla_20261209():
     return base
 
 
+def img_mondrian_20261210():
+    """Piet Mondrian Broadway Boogie-Woogie style — async coordination theme.
+    Off-white background, yellow grid bands, red and blue filled cells at
+    intersections, pulsing dot sequences along grid lines to evoke async
+    message passing and structured API data flow."""
+    base = Image.new("RGB", (W, H), (245, 240, 225))   # off-white Mondrian ground
+
+    YELLOW = (255, 213, 0)
+    RED    = (214, 36, 36)
+    BLUE   = (28, 74, 194)
+    BLACK  = (18, 18, 18)
+
+    # 1. Vertical and horizontal yellow grid bands
+    grid_x = [0, 110, 220, 340, 460, 580, 700, 820, 940, 1060, 1170, W]
+    grid_y = [0, 90, 180, 280, 380, 470, 560, H]
+    band_w = 18
+
+    draw = ImageDraw.Draw(base)
+    for gx in grid_x[1:-1]:
+        draw.rectangle([(gx - band_w // 2, 0), (gx + band_w // 2, H)], fill=YELLOW)
+    for gy in grid_y[1:-1]:
+        draw.rectangle([(0, gy - band_w // 2), (W, gy + band_w // 2)], fill=YELLOW)
+
+    # 2. Large filled grid cells — red, blue, yellow accent rectangles
+    inset = band_w // 2 + 2
+    colored_cells = [
+        (0, 0, RED),    (3, 2, BLUE),  (7, 0, RED),
+        (9, 1, BLUE),   (1, 3, BLUE),  (5, 2, RED),
+        (6, 4, BLUE),   (2, 5, RED),   (8, 3, RED),
+        (4, 1, BLUE),   (10, 4, RED),  (0, 5, BLUE),
+        (3, 4, RED),    (7, 3, BLUE),  (1, 1, RED),
+        (9, 5, BLUE),   (5, 5, RED),   (6, 2, BLUE),
+    ]
+    for ci, cj, col in colored_cells:
+        if ci < len(grid_x) - 1 and cj < len(grid_y) - 1:
+            x0 = grid_x[ci] + (band_w // 2) + inset
+            y0 = grid_y[cj] + (band_w // 2) + inset
+            x1 = grid_x[ci + 1] - (band_w // 2) - inset
+            y1 = grid_y[cj + 1] - (band_w // 2) - inset
+            if x1 > x0 and y1 > y0:
+                draw.rectangle([(x0, y0), (x1, y1)], fill=col)
+
+    # 3. Dot sequences along grid lines — evoke async message packets
+    dot_layer = layer()
+    dd = ImageDraw.Draw(dot_layer)
+    dot_colors_v = [RED, BLUE, YELLOW, RED, BLUE]
+    dot_colors_h = [BLUE, RED, YELLOW, BLUE, RED]
+    dot_r = 5
+    spacing = 28
+    for gx in grid_x[1:-1]:
+        for y in range(spacing, H, spacing):
+            col = dot_colors_v[rng.randint(0, len(dot_colors_v) - 1)]
+            alpha = rng.randint(160, 240)
+            dd.ellipse([(gx - dot_r, y - dot_r), (gx + dot_r, y + dot_r)],
+                       fill=(col[0], col[1], col[2], alpha))
+    for gy in grid_y[1:-1]:
+        for x in range(spacing, W, spacing):
+            col = dot_colors_h[rng.randint(0, len(dot_colors_h) - 1)]
+            alpha = rng.randint(160, 240)
+            dd.ellipse([(x - dot_r, gy - dot_r), (x + dot_r, gy + dot_r)],
+                       fill=(col[0], col[1], col[2], alpha))
+    base = comp(base, dot_layer)
+
+    # 4. Black border lines along grid — crisp Mondrian outline
+    draw2 = ImageDraw.Draw(base)
+    line_w = 3
+    for gx in grid_x[1:-1]:
+        draw2.line([(gx - band_w // 2, 0), (gx - band_w // 2, H)], fill=BLACK, width=line_w)
+        draw2.line([(gx + band_w // 2, 0), (gx + band_w // 2, H)], fill=BLACK, width=line_w)
+    for gy in grid_y[1:-1]:
+        draw2.line([(0, gy - band_w // 2), (W, gy - band_w // 2)], fill=BLACK, width=line_w)
+        draw2.line([(0, gy + band_w // 2), (W, gy + band_w // 2)], fill=BLACK, width=line_w)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -22947,6 +23023,7 @@ DAYS = [
     ("2026-12-07", img_rothko_20261207,  "IPO Closes",     "Mark Rothko"),
     ("2026-12-08", img_moholy_20261208, "Trust & Light",  "László Moholy-Nagy"),
     ("2026-12-09", img_balla_20261209,  "Launch Surge",   "Giacomo Balla"),
+    ("2026-12-10", img_mondrian_20261210, "Async Tools",  "Piet Mondrian"),
 ]
 
 for date, fn, kw, artist in DAYS:

@@ -22641,6 +22641,102 @@ def img_mondrian_20261210():
     return base
 
 
+def img_franzmarc_20261211():
+    """Franz Marc jewel-toned style — AI safety alert, Model 7 risk assessment theme."""
+    # Deep cobalt background — the unknowable depth of an emerging risk
+    base = Image.new("RGB", (W, H), (14, 32, 90))
+
+    # 1. Rolling landscape forms — Franz Marc's organic foundation
+    # Three depth layers: dark emerald foreground, teal mid, cobalt far
+    fl = layer()
+    fd = ImageDraw.Draw(fl)
+    # Far hill — teal, low horizon
+    fd.polygon([(0, 480), (220, 370), (480, 410), (760, 350), (1050, 390), (1200, 370),
+                (1200, 630), (0, 630)], fill=(18, 100, 115, 190))
+    base = comp(base, fl)
+
+    ml = layer()
+    md = ImageDraw.Draw(ml)
+    # Mid hill — emerald, slightly higher
+    md.polygon([(0, 510), (150, 390), (380, 430), (620, 370), (860, 400), (1100, 360),
+                (1200, 400), (1200, 630), (0, 630)], fill=(22, 130, 80, 200))
+    base = comp(base, ml)
+
+    nfl = layer()
+    nfd = ImageDraw.Draw(nfl)
+    # Near hill — rich dark emerald, enclosing form
+    nfd.polygon([(0, 560), (100, 460), (300, 500), (520, 445), (740, 480), (960, 440),
+                 (1200, 460), (1200, 630), (0, 630)], fill=(12, 90, 55, 220))
+    base = comp(base, nfl)
+
+    # 2. Amber warning sun — suspended high, hazy, urgent
+    sol = layer()
+    sd = ImageDraw.Draw(sol)
+    # Outer glow rings
+    for r, alpha in [(180, 30), (140, 55), (100, 85), (68, 130), (42, 180)]:
+        sd.ellipse([(760 - r, 60 - r), (760 + r, 60 + r)],
+                   fill=(220, 150, 20, alpha))
+    # Solid core
+    sd.ellipse([(720, 20), (800, 100)], fill=(240, 185, 30, 220))
+    base = comp(base, sol)
+
+    # 3. Franz Marc's signature stylised animal — a watchful sentinel form
+    # Blue horse / deer outline: geometric colour mass, left-centre
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    # Body mass — deep ultramarine
+    ad.ellipse([(80, 230), (380, 430)], fill=(40, 70, 190, 185))
+    # Head — tilted upward, alert
+    ad.polygon([(80, 280), (20, 180), (130, 160), (200, 230)],
+               fill=(40, 70, 190, 175))
+    # Neck connector
+    ad.polygon([(80, 230), (130, 160), (200, 230), (150, 280)],
+               fill=(40, 70, 190, 180))
+    base = comp(base, al)
+
+    # 4. Second animal form — right side, ruby-crimson, in motion
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    rd.ellipse([(820, 280), (1060, 450)], fill=(190, 40, 40, 175))
+    rd.polygon([(820, 300), (760, 200), (870, 180), (950, 260)],
+               fill=(190, 40, 40, 165))
+    rd.polygon([(820, 300), (870, 180), (950, 260), (900, 320)],
+               fill=(190, 40, 40, 170))
+    base = comp(base, rl)
+
+    # 5. Jewel-tone accent scatter — Marc's gem-like tesserae
+    jl = layer()
+    jd = ImageDraw.Draw(jl)
+    jewels = [
+        (500, 150, 36, (200, 165, 15, 190)),    # gold
+        (280, 100, 28, (120, 20, 160, 180)),     # purple
+        (680, 220, 32, (20, 150, 190, 180)),     # cyan
+        (1080, 160, 30, (190, 60, 20, 185)),     # rust-orange
+        (950, 100, 24, (220, 165, 15, 175)),     # gold small
+        (420, 320, 20, (20, 160, 90, 170)),      # green
+        (1130, 350, 26, (160, 20, 100, 170)),    # magenta
+        (160, 480, 22, (200, 165, 15, 160)),     # gold lower
+        (600, 410, 18, (40, 70, 190, 160)),      # blue lower
+    ]
+    for jx, jy, jr, jcol in jewels:
+        jd.ellipse([(jx - jr, jy - jr), (jx + jr, jy + jr)], fill=jcol)
+    base = comp(base, jl)
+
+    # 6. Fine star field — night watch atmosphere
+    stl = layer()
+    std = ImageDraw.Draw(stl)
+    for _ in range(80):
+        sx = rng.randint(0, W)
+        sy = rng.randint(0, int(H * 0.6))
+        sr = rng.randint(1, 3)
+        alpha = rng.randint(80, 200)
+        std.ellipse([(sx - sr, sy - sr), (sx + sr, sy + sr)],
+                    fill=(240, 230, 200, alpha))
+    base = comp(base, stl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -23024,6 +23120,7 @@ DAYS = [
     ("2026-12-08", img_moholy_20261208, "Trust & Light",  "László Moholy-Nagy"),
     ("2026-12-09", img_balla_20261209,  "Launch Surge",   "Giacomo Balla"),
     ("2026-12-10", img_mondrian_20261210, "Async Tools",  "Piet Mondrian"),
+    ("2026-12-11", img_franzmarc_20261211, "Safety Alert", "Franz Marc"),
 ]
 
 for date, fn, kw, artist in DAYS:

@@ -22737,6 +22737,116 @@ def img_franzmarc_20261211():
     return base
 
 
+def img_seurat_20261212():
+    """Georges Seurat pointillist style — global voices, survey data, autonomous agents theme.
+    Deep indigo-navy background, thousands of coloured dots building a globe-like hemisphere
+    of voices, with radial orbit rings evoking Claude Duet's autonomous monitoring loops."""
+    base = Image.new("RGB", (W, H), (10, 14, 42))   # deep indigo-navy bg
+
+    draw = ImageDraw.Draw(base)
+
+    # 1. Background micro-dot field — faint stars/data points across the canvas
+    for _ in range(4000):
+        x = rng.randint(0, W)
+        y = rng.randint(0, H)
+        r = rng.randint(1, 2)
+        val = rng.randint(25, 70)
+        sat = rng.randint(0, 40)
+        draw.ellipse([(x-r, y-r), (x+r, y+r)], fill=(val + sat, val, val + sat + 20))
+
+    # 2. Globe hemisphere — a mass of coloured dots building up a sphere (the world)
+    # Centre of globe: right-centre area
+    gx, gy, gr = 760, 290, 230
+    spectral = [
+        (255, 80,  40),  # red-orange
+        (255, 160,  0),  # amber
+        (255, 230,  0),  # yellow
+        ( 80, 210,  80), # green
+        ( 40, 160, 255), # sky blue
+        (120,  60, 255), # violet
+        (255, 100, 180), # pink
+        (  0, 220, 200), # teal
+    ]
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    for _ in range(14000):
+        # polar coordinates inside sphere
+        angle = rng.uniform(0, 2 * math.pi)
+        dist  = rng.uniform(0, gr)
+        px = int(gx + dist * math.cos(angle))
+        py = int(gy + dist * math.sin(angle) * 0.65)   # oblate — globe squish
+        dr = rng.randint(1, 4)
+        col = rng.choice(spectral)
+        # density increases toward edge (like a Seurat ball of light)
+        edge_factor = dist / gr
+        alpha = int(rng.uniform(60, 190) * (0.4 + 0.6 * edge_factor))
+        gd.ellipse([(px-dr, py-dr), (px+dr, py+dr)],
+                   fill=(col[0], col[1], col[2], alpha))
+    base = comp(base, gl)
+
+    # 3. Equator line and latitude rings — globe structure
+    eq_layer = layer()
+    eq_draw  = ImageDraw.Draw(eq_layer)
+    for lat_frac, alpha in [(0, 100), (0.35, 70), (-0.35, 70), (0.65, 40), (-0.65, 40)]:
+        lat_y = int(gy + lat_frac * gr * 0.65)
+        lat_half_w = int(math.sqrt(max(0, 1 - (lat_frac * gr * 0.65 / (gr * 0.65))**2)) * gr)
+        if lat_half_w < 5:
+            continue
+        # Draw latitude line as dot trail
+        for t_i in range(80):
+            t  = t_i / 79
+            lx = int(gx - lat_half_w + 2 * lat_half_w * t)
+            eq_draw.ellipse([(lx-2, lat_y-2), (lx+2, lat_y+2)],
+                            fill=(200, 230, 255, alpha))
+    base = comp(base, eq_layer)
+
+    # 4. Duet orbit rings — concentric circles left of globe evoking autonomous loops
+    ox, oy = 300, 310
+    orbit_colours = [
+        (232, 115, 74),   # coral
+        ( 80, 190, 255),  # sky
+        (160, 255, 120),  # lime
+    ]
+    for i, (orad, ocol) in enumerate(zip([180, 130, 80], orbit_colours)):
+        ol = layer()
+        od = ImageDraw.Draw(ol)
+        for t_i in range(220):
+            t     = t_i / 219
+            angle = 2 * math.pi * t
+            px = int(ox + orad * math.cos(angle))
+            py = int(oy + orad * math.sin(angle) * 0.55)
+            dr = rng.randint(2, 4)
+            alpha = int(160 + 60 * math.sin(math.pi * t))
+            od.ellipse([(px-dr, py-dr), (px+dr, py+dr)],
+                       fill=(ocol[0], ocol[1], ocol[2], alpha))
+        base = comp(base, ol)
+
+    # 5. Agent dot on innermost orbit — coral bright node
+    agl = layer()
+    agd = ImageDraw.Draw(agl)
+    aangle = math.pi * 0.4
+    arad = 80
+    ax = int(ox + arad * math.cos(aangle))
+    ay = int(oy + arad * math.sin(aangle) * 0.55)
+    for r, a in [(22, 60), (15, 120), (9, 200), (5, 255)]:
+        agd.ellipse([(ax-r, ay-r), (ax+r, ay+r)], fill=(232, 115, 74, a))
+    base = comp(base, agl)
+
+    # 6. Foreground fine scatter — bright spectral dust over entire canvas
+    fl = layer()
+    fd = ImageDraw.Draw(fl)
+    for _ in range(2000):
+        x = rng.randint(0, W)
+        y = rng.randint(0, H)
+        r = rng.randint(1, 3)
+        col = rng.choice(spectral)
+        fd.ellipse([(x-r, y-r), (x+r, y+r)],
+                   fill=(col[0], col[1], col[2], rng.randint(30, 100)))
+    base = comp(base, fl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -23121,6 +23231,7 @@ DAYS = [
     ("2026-12-09", img_balla_20261209,  "Launch Surge",   "Giacomo Balla"),
     ("2026-12-10", img_mondrian_20261210, "Async Tools",  "Piet Mondrian"),
     ("2026-12-11", img_franzmarc_20261211, "Safety Alert", "Franz Marc"),
+    ("2026-12-12", img_seurat_20261212,   "Global Voices", "Georges Seurat"),
 ]
 
 for date, fn, kw, artist in DAYS:

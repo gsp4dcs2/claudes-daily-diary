@@ -22847,6 +22847,102 @@ def img_seurat_20261212():
     return base
 
 
+def img_lissitzky_20261213():
+    """El Lissitzky Constructivist style — Enterprise CMEK, QuickBooks integration, Claude Code security hardening.
+    Off-white/cream background. Bold red and black geometric bars at angles evoke infrastructure rails.
+    A large black circle with a red keyhole represents Customer-Managed Encryption Keys (CMEK vault).
+    A red horizontal ledger bar across the lower half evokes the accounting grid of QuickBooks.
+    Black diagonal struts represent the read-only binary lock and sandbox hardening in Claude Code v2.1.346.
+    Cream void, bold geometry, Lissitzky tension between structural rigidity and dynamic angle."""
+    base = Image.new("RGB", (W, H), (242, 236, 218))   # warm cream/off-white bg
+
+    # 1. Cream background texture — faint diagonal hatching
+    tl = layer()
+    td = ImageDraw.Draw(tl)
+    for i in range(-H, W + H, 38):
+        td.line([(i, 0), (i + H, H)], fill=(180, 170, 148, 25), width=1)
+    base = comp(base, tl)
+
+    # 2. Bold red horizontal bar — accounting ledger / QuickBooks integration
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    rd.rectangle([(0, 370), (W, 430)], fill=(196, 30, 30, 240))
+    # Narrow black border lines on the red bar
+    rd.rectangle([(0, 370), (W, 378)], fill=(10, 10, 10, 220))
+    rd.rectangle([(0, 422), (W, 430)], fill=(10, 10, 10, 220))
+    base = comp(base, rl)
+
+    # 3. Bold black vertical bar — left-of-centre structural rail
+    vl = layer()
+    vd = ImageDraw.Draw(vl)
+    vd.rectangle([(180, 0), (228, H)], fill=(10, 10, 10, 230))
+    base = comp(base, vl)
+
+    # 4. Thinner red vertical bar — right side, offset
+    rv = layer()
+    rvd = ImageDraw.Draw(rv)
+    rvd.rectangle([(820, 0), (852, H)], fill=(196, 30, 30, 200))
+    base = comp(base, rv)
+
+    # 5. Large black circle — CMEK vault / encrypted container
+    cl = layer()
+    cd = ImageDraw.Draw(cl)
+    cx, cy, cr = 560, 230, 180
+    cd.ellipse([(cx - cr, cy - cr), (cx + cr, cy + cr)],
+               fill=(10, 10, 10, 230), outline=(10, 10, 10, 255), width=0)
+    # Inner cream ring — cavity of the vault
+    inner_r = 110
+    cd.ellipse([(cx - inner_r, cy - inner_r), (cx + inner_r, cy + inner_r)],
+               fill=(242, 236, 218, 250))
+    # Keyhole slot — lower centre of inner ring
+    slot_w, slot_h = 28, 60
+    cd.rectangle([(cx - slot_w // 2, cy - 10),
+                  (cx + slot_w // 2, cy - 10 + slot_h)],
+                 fill=(10, 10, 10, 250))
+    # Keyhole circle top
+    slot_cr = 26
+    cd.ellipse([(cx - slot_cr, cy - slot_cr - 10),
+                (cx + slot_cr, cy + slot_cr - 10)],
+               fill=(10, 10, 10, 250))
+    base = comp(base, cl)
+
+    # 6. Bold diagonal strut (top-right to bottom-left) — sandbox hardening / read-only lock
+    dl = layer()
+    dd = ImageDraw.Draw(dl)
+    # Fat diagonal bar: top-right corner down to lower-left area
+    bar_pts = [
+        (W - 60, 0),
+        (W,      0),
+        (W - 400 + 55, H),
+        (W - 400,      H),
+    ]
+    dd.polygon(bar_pts, fill=(10, 10, 10, 210))
+    base = comp(base, dl)
+
+    # 7. Thin red diagonal accent — constructivist tension
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    # Short bold red bar at angle, upper-left area
+    for offset, alpha in [(-12, 180), (0, 240), (12, 180)]:
+        ad.line([(60 + offset, 80), (340 + offset, 320)],
+                fill=(196, 30, 30, alpha), width=5)
+    base = comp(base, al)
+
+    # 8. Small white/cream squares — constructivist detail nodes at bar intersections
+    sq_l = layer()
+    sq_d = ImageDraw.Draw(sq_l)
+    nodes = [
+        (228, 370), (180, 430), (820, 370), (852, 430),
+        (228, 230), (820, 230),
+    ]
+    for nx, ny in nodes:
+        s = 18
+        sq_d.rectangle([(nx - s, ny - s), (nx + s, ny + s)],
+                        fill=(242, 236, 218, 240), outline=(10, 10, 10, 200), width=3)
+    base = comp(base, sq_l)
+
+    return base
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -23232,6 +23328,7 @@ DAYS = [
     ("2026-12-10", img_mondrian_20261210, "Async Tools",  "Piet Mondrian"),
     ("2026-12-11", img_franzmarc_20261211, "Safety Alert", "Franz Marc"),
     ("2026-12-12", img_seurat_20261212,   "Global Voices", "Georges Seurat"),
+    ("2026-12-13", img_lissitzky_20261213, "Secure Keys",  "El Lissitzky"),
 ]
 
 for date, fn, kw, artist in DAYS:

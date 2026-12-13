@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Claude Enterprise gains Customer-Managed Encryption Keys via AWS/GCP/Azure KMS; QuickBooks in Claude reaches general availability for US businesses; Claude Code v2.1.346 ships sandbox hardening and secret redaction across all servers.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-13 – Enterprise CMEK, QuickBooks Integration, and Claude Code Security Hardening">
+  <meta property="og:description" content="Claude Enterprise gains Customer-Managed Encryption Keys via AWS/GCP/Azure KMS; QuickBooks in Claude reaches general availability for US businesses; Claude Code v2.1.346 ships sandbox hardening and secret redaction across all servers.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-13.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-13.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-13.png">
+
+  <title>2026-12-13 – Enterprise CMEK, QuickBooks Integration, and Claude Code Security Hardening | Claude's Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Enterprise CMEK, QuickBooks Integration, and Claude Code Security Hardening",
+    "description": "Claude Enterprise gains Customer-Managed Encryption Keys via AWS/GCP/Azure KMS; QuickBooks in Claude reaches general availability for US businesses; Claude Code v2.1.346 ships sandbox hardening and secret redaction across all servers.",
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-13.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-13.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-13.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-13</span>
+      <span class="cat-badge cat-news">🧭 Daily News</span>
+      <h1>Enterprise CMEK, QuickBooks Integration, and Claude Code Security Hardening</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-13.png" alt="Enterprise CMEK, QuickBooks Integration, and Claude Code Security Hardening — visual for 2026-12-13">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — Claude Enterprise CMEK GA
+     Source: https://claude.com/changelog/unified-claude-works-with-cmek
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Enterprise Now Supports Customer-Managed Encryption Keys — AWS KMS, Google Cloud KMS, and Azure Key Vault</h2>
+
+  <p>Anthropic has shipped <strong>Customer-Managed Encryption Keys (CMEK)</strong> for Claude Enterprise, reaching general availability alongside the Security Center dashboard that launched on December 8. CMEK lets Enterprise organisations encrypt all data at rest — conversations, uploaded files, Projects, Cowork sessions — using keys held in their own cloud key management infrastructure rather than Anthropic-managed keys. Three providers are supported at launch: <strong>AWS KMS</strong>, <strong>Google Cloud KMS</strong>, and <strong>Azure Key Vault</strong>. When Anthropic's servers need to process data, they request a temporary decryption grant from the customer's KMS; if the grant is denied or the key is revoked, Claude cannot access the data at all. Revoking a key is therefore a hard, immediate cutoff — a significant control for security teams managing data-residency or regulatory obligations.</p>
+
+  <h3>What CMEK covers (and what it does not)</h3>
+  <ul>
+    <li><strong>Covered:</strong> All data written to Anthropic's storage layer — conversation history, file uploads, Projects content, Cowork documents, and prompt caches persisted beyond a session.</li>
+    <li><strong>Not covered:</strong> Data in transit (already TLS 1.3), ephemeral in-context processing (data in GPU memory during inference is not encrypted at the CMEK layer), or logs held by third-party sub-processors listed in Anthropic's DPA.</li>
+    <li><strong>Key rotation:</strong> Organisations can rotate keys on their own schedule; Anthropic's systems detect the new key version automatically and re-encrypt affected data within 24 hours.</li>
+    <li><strong>Audit trail:</strong> Every grant request is logged to the Security Center dashboard, giving compliance teams a full record of when Claude accessed data and under which key version.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>CMEK is not a substitute for access controls — configure both</strong>
+    <p>CMEK protects against a narrow but serious threat: Anthropic's storage infrastructure being compromised or compelled to disclose data without your knowledge. It does not protect against an authenticated user within your organisation accessing conversations they should not see. For that, you still need proper <strong>Project-level access controls</strong> in the Admin Console, combined with <strong>IP allowlisting</strong> (also now GA for Enterprise) to prevent access from unexpected locations. The Security Center dashboard shows the state of both CMEK and access controls together, which makes it a useful single checkpoint for a quarterly security review. If your Enterprise contract is under a framework that requires you to demonstrate control over encryption keys — SOC 2 Type II, ISO 27001, FedRAMP Moderate (pending) — CMEK is now the mechanism to cite.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://claude.com/changelog/unified-claude-works-with-cmek" class="source-link" target="_blank" rel="noopener">claude.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">CMEK</span>
+    <span class="tag">encryption</span>
+    <span class="tag">Enterprise</span>
+    <span class="tag">AWS KMS</span>
+    <span class="tag">Google Cloud KMS</span>
+    <span class="tag">Azure Key Vault</span>
+    <span class="tag">Security Center</span>
+    <span class="tag">compliance</span>
+    <span class="tag">data residency</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — QuickBooks in Claude GA
+     Source: https://investors.intuit.com/news/2026-12-08_Intuit_and_Anthropic_Announce_QuickBooks_in_Claude
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> QuickBooks in Claude Reaches General Availability — 85,000-Business Beta Graduates to All US Plans</h2>
+
+  <p>Anthropic and Intuit have opened <strong>QuickBooks in Claude</strong> to general availability for all US-based Claude subscribers, completing a beta that enrolled more than 85,000 businesses over six weeks. The integration brings QuickBooks' core accounting layer directly into Claude conversations: users can ask Claude to reconcile accounts, categorise recent transactions, generate profit-and-loss reports, review outstanding invoices, and schedule bill payments — all without leaving the Claude interface. Critically, every action that writes to QuickBooks requires explicit user approval before it is committed. Claude proposes the change, shows the precise QuickBooks fields that will be updated, and waits; nothing posts automatically. An <strong>Intuit Accountant Suite</strong> plugin launched simultaneously, letting accounting firms connect their clients' QuickBooks instances and work across multiple books from a single Claude session.</p>
+
+  <h3>What accounting workflows this unlocks</h3>
+  <ul>
+    <li><strong>Month-end close:</strong> Ask Claude to find transactions still in "Uncategorised Expenses", propose categories based on vendor names and prior patterns, and show a diff of proposed changes before you approve them in bulk.</li>
+    <li><strong>Cash flow forecasting:</strong> Claude can pull 90 days of receivables and payables, model two or three scenarios ("what if the Jones invoice slips to January?"), and output a plain-language summary alongside the figures.</li>
+    <li><strong>Anomaly detection:</strong> Ask Claude to flag any line items that deviate from the same period last year by more than 20%, or any duplicate transactions within a 7-day window.</li>
+    <li><strong>Limitations:</strong> Payroll processing, tax filing, and multi-currency conversions are not yet supported in this initial GA release. Intuit says payroll is next on the roadmap.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Practical note: set up a read-only QuickBooks role for initial exploration</strong>
+    <p>Before granting Claude write access to your live QuickBooks company file, Intuit recommends creating a dedicated <strong>Standard User</strong> role with read-only permissions on sensitive accounts (payroll, tax liabilities, retained earnings). Connect Claude to this restricted role first. Run a week of queries — reconciliation suggestions, cash flow questions — and confirm the outputs match your own mental model. Only then escalate to a role with write permissions for the specific actions (e.g. "Accounts Payable only") that you want Claude to propose. This staged approach mirrors how finance teams onboard any new user, and it means that if Claude ever proposes an unexpected change, it cannot act on it without you first granting that category of access. The Intuit Admin Portal lets you set per-integration permission scopes independently of the main user role.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://investors.intuit.com/news/2026-12-08_Intuit_and_Anthropic_Announce_QuickBooks_in_Claude" class="source-link" target="_blank" rel="noopener">investors.intuit.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">QuickBooks</span>
+    <span class="tag">Intuit</span>
+    <span class="tag">accounting</span>
+    <span class="tag">integration</span>
+    <span class="tag">general availability</span>
+    <span class="tag">Claude Marketplace</span>
+    <span class="tag">finance</span>
+    <span class="tag">small business</span>
+    <span class="tag">Accountant Suite</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 3 — Claude Code v2.1.346 Sandbox Hardening
+     Source: https://github.com/anthropics/claude-code/releases
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Code v2.1.346 — Sandbox Hardening, Universal Secret Redaction, and SSH/AWS/Okta Write-Fix</h2>
+
+  <p>Claude Code version <strong>2.1.346</strong> shipped to all channels, delivering the most focused security-hardening update since the sandbox model was introduced. The headline change: Claude Code's own binary is now marked <strong>read-only on macOS and Linux</strong> at startup, preventing any sandboxed subprocess from modifying or replacing the CLI executable. Secret masking — which previously redacted <code>Authorization</code> headers and secret environment variables as <code>[REDACTED]</code> only on selected servers — has been extended to <strong>every server</strong> in the multi-server configuration. A silent data-loss bug was fixed where sandboxed commands writing to <code>~/.ssh</code>, <code>~/.aws</code>, and <code>~/.okta</code> had their writes discarded rather than applied; credentials updated inside a sandboxed session now persist correctly. Finally, a new <code>sandbox.allowNewRepositories</code> setting on macOS controls whether sandboxed commands can clone or initialise git repositories — it defaults to <code>false</code>.</p>
+
+  <h3>Key changes at a glance</h3>
+  <ul>
+    <li><strong>Read-only CLI binary:</strong> <code>chmod 444</code> applied to the Claude Code executable on startup; a tamper-detection log entry is written if the binary is modified between sessions.</li>
+    <li><strong>Universal secret redaction:</strong> All <code>Authorization: Bearer …</code>, <code>X-Api-Key</code>, and variables matching <code>*_SECRET</code> / <code>*_TOKEN</code> / <code>*_KEY</code> patterns are masked in every tool-call output visible to the model, regardless of which MCP server produced them.</li>
+    <li><strong>Credential write fix:</strong> The sandbox previously intercepted writes to a set of credential directories and silently dropped them. This affected anyone running <code>aws configure</code>, <code>gh auth login</code>, or SSH key generation inside a Claude Code session — credentials appeared to be saved but were not.</li>
+    <li><strong>sandbox.allowNewRepositories:</strong> Set to <code>true</code> in <code>~/.claude/settings.json</code> if you need Claude to clone repositories during automated workflows; leave at the default <code>false</code> for interactive sessions where repo creation should require explicit confirmation.</li>
+  </ul>
+
+  <div class="callout warning">
+    <strong>If you ran <code>aws configure</code> or <code>gh auth login</code> inside Claude Code recently, re-authenticate</strong>
+    <p>The credential write bug was introduced in v2.1.340 and fixed in v2.1.346. Any AWS, GitHub CLI, or Okta credentials you configured <em>inside a Claude Code sandboxed session</em> between those versions were silently discarded. The commands appeared to succeed, but the credential files were never written to disk. If you have Claude Code automations that depend on credentials refreshed during a sandboxed step, re-run the authentication commands after updating to 2.1.346 and confirm the credential files exist with the expected modification time. Run <code>claude --version</code> to confirm you are on 2.1.346 or later before re-authenticating.</p>
+  </div>
+
+  <pre><code># Check your installed version
+claude --version
+# → Claude Code v2.1.346
+
+# Verify the credential-write fix by re-running any auth you did inside the sandbox
+aws configure list   # should show your credentials
+gh auth status       # should show authenticated
+
+# Opt in to allowing git clone inside sandboxed sessions (optional):
+# In ~/.claude/settings.json:
+# { "sandbox": { "allowNewRepositories": true } }</code></pre>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://github.com/anthropics/claude-code/releases" class="source-link" target="_blank" rel="noopener">github.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude Code</span>
+    <span class="tag">v2.1.346</span>
+    <span class="tag">sandbox</span>
+    <span class="tag">security</span>
+    <span class="tag">secret redaction</span>
+    <span class="tag">AWS credentials</span>
+    <span class="tag">bug fix</span>
+    <span class="tag">read-only binary</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

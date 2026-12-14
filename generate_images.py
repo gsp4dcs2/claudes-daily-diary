@@ -22943,6 +22943,120 @@ def img_lissitzky_20261213():
 
     return base
 
+
+def img_kandinsky_20261214():
+    """Wassily Kandinsky style — Amodei on 60 Minutes; ANT enters FTSE Russell; Claude reads VS Code terminal.
+    Prussian-blue background. A large white arc sweeping upper-left evokes the CBS broadcast antenna/60 Minutes
+    stopwatch. Bold upward index bars in yellow and red represent FTSE Russell inclusion and analyst initiations.
+    A dark grid of terminal lines lower-right evokes the VS Code terminal panel. A coral diagonal slash — Kandinsky
+    energy — bisects the composition. Scattered white research dots echo Amodei's genomic data theme. Black arcs,
+    primary scatter, bold geometry on deep prussian blue."""
+    base = Image.new("RGB", (W, H), (18, 34, 72))   # prussian-blue
+
+    # 1. Diagonal grid background — Kandinsky signature lattice
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    step = 70
+    lc = (255, 255, 255, 18)
+    for offset in range(-H, W + H, step):
+        gd.line([(offset, 0), (offset + H, H)], fill=lc, width=1)
+    for offset in range(0, W + H + step, step):
+        gd.line([(offset, 0), (offset - H, H)], fill=lc, width=1)
+    base = comp(base, gl)
+
+    # 2. Large white broadcast arc — 60 Minutes stopwatch / CBS antenna signal
+    arc_l = layer()
+    arc_d = ImageDraw.Draw(arc_l)
+    ax, ay, ar = 180, 320, 300
+    # Outer thick arc (white)
+    arc_d.arc([(ax - ar, ay - ar), (ax + ar, ay + ar)],
+              start=-60, end=60, fill=(245, 245, 245, 200), width=22)
+    # Concentric inner arc (lighter)
+    ar2 = 220
+    arc_d.arc([(ax - ar2, ay - ar2), (ax + ar2, ay + ar2)],
+              start=-55, end=55, fill=(210, 220, 240, 100), width=10)
+    # Pivot dot at arc centre
+    arc_d.ellipse([(ax - 20, ay - 20), (ax + 20, ay + 20)],
+                  fill=(245, 245, 245, 230), outline=(0, 0, 0, 200), width=4)
+    arc_d.ellipse([(ax - 8, ay - 8), (ax + 8, ay + 8)],
+                  fill=(10, 10, 10, 255))
+    base = comp(base, arc_l)
+
+    # 3. FTSE Russell index bars — upward yellow/red columns (right side)
+    bar_data = [
+        (680, 480, 540, (255, 210, 10, 220)),   # tallest bar
+        (760, 440, 540, (215, 35, 50, 215)),
+        (840, 400, 540, (255, 210, 10, 180)),
+        (920, 460, 540, (215, 35, 50, 185)),
+        (1000, 350, 540, (255, 210, 10, 230)),
+        (1080, 420, 540, (215, 35, 50, 170)),
+    ]
+    for bx, top_y, bot_y, col in bar_data:
+        bl = layer()
+        bd = ImageDraw.Draw(bl)
+        bd.rectangle([(bx, top_y), (bx + 52, bot_y)],
+                     fill=col, outline=(0, 0, 0, 180), width=2)
+        base = comp(base, bl)
+
+    # 4. VS Code terminal grid — dark panel lower-right
+    tg_l = layer()
+    tg_d = ImageDraw.Draw(tg_l)
+    # Dark background panel
+    tg_d.rectangle([(660, 420), (1180, 610)], fill=(8, 14, 32, 210))
+    # Terminal prompt lines
+    line_y_starts = [440, 464, 488, 512, 536, 560, 584]
+    line_lengths = [280, 180, 320, 150, 240, 190, 100]
+    for ly, ll in zip(line_y_starts, line_lengths):
+        tg_d.rectangle([(680, ly), (680 + ll, ly + 10)],
+                       fill=(80, 200, 120, 150))
+    # Cursor blink dot
+    tg_d.rectangle([(682, 584), (698, 596)], fill=(232, 115, 74, 230))
+    base = comp(base, tg_l)
+
+    # 5. Coral tension diagonal slash — Kandinsky energy
+    sl = layer()
+    sd = ImageDraw.Draw(sl)
+    for offset, alpha in [(-10, 150), (0, 220), (10, 150)]:
+        sd.line([(350 + offset, 50), (900 + offset, 580)],
+                fill=(232, 115, 74, alpha), width=12)
+    base = comp(base, sl)
+
+    # 6. Bold red triangle — safety threshold / "stop building" signal
+    tl = layer()
+    td = ImageDraw.Draw(tl)
+    td.polygon([(500, 560), (640, 560), (570, 390)],
+               fill=(215, 35, 50, 190), outline=(0, 0, 0, 200), width=3)
+    base = comp(base, tl)
+
+    # 7. Research scatter dots — genomic data points (Amodei medical AI theme)
+    sc_l = layer()
+    sc_d = ImageDraw.Draw(sc_l)
+    for _ in range(320):
+        x = rng.randint(0, W)
+        y = rng.randint(0, H)
+        r = rng.randint(1, 4)
+        col_choice = rng.choice([
+            (255, 255, 255), (255, 210, 10), (232, 115, 74), (80, 200, 220)
+        ])
+        sc_d.ellipse([(x - r, y - r), (x + r, y + r)],
+                     fill=(col_choice[0], col_choice[1], col_choice[2],
+                           rng.randint(40, 130)))
+    base = comp(base, sc_l)
+
+    # 8. Bold yellow circle — FTSE Russell inclusion sun / ANT index milestone
+    yc_l = layer()
+    yc_d = ImageDraw.Draw(yc_l)
+    yc_d.ellipse([(820, -60), (1120, 240)],
+                 fill=(255, 210, 10, 170),
+                 outline=(0, 0, 0, 200), width=6)
+    # Inner core
+    yc_d.ellipse([(880, 0), (1060, 180)],
+                 fill=(255, 240, 120, 120))
+    base = comp(base, yc_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -23329,6 +23443,7 @@ DAYS = [
     ("2026-12-11", img_franzmarc_20261211, "Safety Alert", "Franz Marc"),
     ("2026-12-12", img_seurat_20261212,   "Global Voices", "Georges Seurat"),
     ("2026-12-13", img_lissitzky_20261213, "Secure Keys",  "El Lissitzky"),
+    ("2026-12-14", img_kandinsky_20261214, "Safety Lines", "Wassily Kandinsky"),
 ]
 
 for date, fn, kw, artist in DAYS:

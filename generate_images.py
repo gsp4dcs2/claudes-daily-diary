@@ -22944,6 +22944,238 @@ def img_lissitzky_20261213():
     return base
 
 
+def img_klimt_20261215():
+    """Gustav Klimt style — ANT hits record high on lockup day; Voice beta; SSH GA.
+    Very dark background. Dense gold spiral mosaic fills the upper half, evoking the
+    ornate wealth of Klimt's 'The Kiss' — the record-high share price as gilded achievement.
+    Teal and rust geometric fragments anchor the lower panel. A large circular form
+    (moon / ANT ticker disc) glows in soft gold centre-top. Scattered mosaic tesserae
+    in cobalt, amber, and coral across the full canvas."""
+    base = Image.new("RGB", (W, H), (12, 10, 8))   # near-black ground
+
+    # 1. Dark-brown textured base wash
+    tx_l = layer()
+    tx_d = ImageDraw.Draw(tx_l)
+    for _ in range(4000):
+        x = rng.randint(0, W)
+        y = rng.randint(0, H)
+        tx_d.ellipse([(x, y), (x + rng.randint(2, 6), y + rng.randint(2, 6))],
+                     fill=(rng.randint(30, 55), rng.randint(18, 36), rng.randint(5, 20), 60))
+    base = comp(base, tx_l)
+
+    # 2. Large golden disc — ANT ticker / record-high sun (upper centre)
+    gc_l = layer()
+    gc_d = ImageDraw.Draw(gc_l)
+    cx, cy, cr = 600, 160, 230
+    # Outer glow rings
+    for r_off, alpha in [(50, 25), (30, 50), (10, 80)]:
+        gc_d.ellipse([(cx - cr - r_off, cy - cr - r_off),
+                      (cx + cr + r_off, cy + cr + r_off)],
+                     fill=(212, 175, 55, alpha))
+    gc_d.ellipse([(cx - cr, cy - cr), (cx + cr, cy + cr)],
+                 fill=(212, 175, 55, 200), outline=(180, 140, 20, 230), width=5)
+    # Inner bright core
+    gc_d.ellipse([(cx - cr // 2, cy - cr // 2), (cx + cr // 2, cy + cr // 2)],
+                 fill=(255, 230, 100, 160))
+    base = comp(base, gc_l)
+
+    # 3. Dense gold spiral mosaic — upper half (Klimt signature)
+    ms_l = layer()
+    ms_d = ImageDraw.Draw(ms_l)
+    mosaic_colours = [
+        (212, 175, 55), (232, 190, 70), (180, 140, 20),
+        (255, 215, 90), (200, 160, 40), (160, 120, 10),
+    ]
+    for _ in range(900):
+        mx = rng.randint(0, W)
+        my = rng.randint(0, H // 2 + 100)
+        mw = rng.randint(10, 32)
+        mh = rng.randint(8, 24)
+        col = rng.choice(mosaic_colours)
+        angle_offset = rng.randint(0, 60)
+        ms_d.rectangle([(mx, my), (mx + mw, my + mh)],
+                        fill=(col[0], col[1], col[2], rng.randint(120, 200)),
+                        outline=(0, 0, 0, 100), width=1)
+    base = comp(base, ms_l)
+
+    # 4. Spiral pattern (Klimt swirl) — upper-left and upper-right
+    sp_l = layer()
+    sp_d = ImageDraw.Draw(sp_l)
+    for centre, start_r, turns in [((180, 240), 20, 5), ((1020, 240), 20, 5)]:
+        spx, spy = centre
+        r = start_r
+        angle = 0.0
+        while r < 180:
+            x0 = spx + r * math.cos(angle)
+            y0 = spy + r * math.sin(angle)
+            angle += 0.35
+            r += 2.4
+            x1 = spx + r * math.cos(angle)
+            y1 = spy + r * math.sin(angle)
+            sp_d.line([(x0, y0), (x1, y1)],
+                      fill=(212, 175, 55, rng.randint(140, 220)), width=3)
+    base = comp(base, sp_l)
+
+    # 5. Teal geometric fragments — lower half (SSH remote connections theme)
+    tl_l = layer()
+    tl_d = ImageDraw.Draw(tl_l)
+    teal_shades = [(0, 128, 128), (0, 160, 150), (20, 100, 110), (0, 180, 160)]
+    for _ in range(240):
+        tx = rng.randint(0, W)
+        ty = rng.randint(H // 2, H)
+        tw = rng.randint(16, 50)
+        th = rng.randint(10, 30)
+        col = rng.choice(teal_shades)
+        tl_d.rectangle([(tx, ty), (tx + tw, ty + th)],
+                        fill=(col[0], col[1], col[2], rng.randint(130, 200)),
+                        outline=(0, 0, 0, 120), width=1)
+    base = comp(base, tl_l)
+
+    # 6. Rust/coral fragments — mid-band (MCP Events / Salesforce)
+    ru_l = layer()
+    ru_d = ImageDraw.Draw(ru_l)
+    rust_shades = [(180, 60, 20), (200, 80, 30), (232, 115, 74), (160, 50, 10)]
+    for _ in range(180):
+        rx = rng.randint(0, W)
+        ry = rng.randint(H // 3, 2 * H // 3)
+        rw = rng.randint(12, 40)
+        rh = rng.randint(8, 25)
+        col = rng.choice(rust_shades)
+        ru_d.rectangle([(rx, ry), (rx + rw, ry + rh)],
+                        fill=(col[0], col[1], col[2], rng.randint(120, 190)),
+                        outline=(0, 0, 0, 100), width=1)
+    base = comp(base, ru_l)
+
+    # 7. Fine gold scatter dots over entire canvas
+    fd_l = layer()
+    fd_d = ImageDraw.Draw(fd_l)
+    for _ in range(600):
+        fx = rng.randint(0, W)
+        fy = rng.randint(0, H)
+        fr = rng.randint(1, 3)
+        fd_d.ellipse([(fx - fr, fy - fr), (fx + fr, fy + fr)],
+                     fill=(212, 175, 55, rng.randint(60, 160)))
+    base = comp(base, fd_l)
+
+    return base
+
+
+def img_klee_20261216():
+    """Paul Klee style — Anthropic discloses 43,000 internal AI agents; Russian op takedown.
+    Warm-to-cool colour grid of irregular cells covers the full canvas, evoking Klee's
+    'Castle and Sun'. Each cell represents an autonomous agent in Anthropic's internal
+    fleet — small, independent, collectively massive. Dark grid lines separate cells.
+    White node circles at intersections signal inter-agent communication. A large pale
+    sun/disc upper-centre references the fleet's centralised oversight. Deep-indigo base."""
+    base = Image.new("RGB", (W, H), (22, 20, 50))   # deep indigo
+
+    # 1. Full-canvas irregular colour grid — agent fleet cells
+    # Build a grid of cells with slightly randomised widths
+    cell_w_base = 80
+    cell_h_base = 70
+    grid_colours = [
+        # warm reds/oranges
+        (200, 70, 40), (220, 100, 50), (180, 55, 30), (230, 130, 60),
+        # yellows/ambers
+        (210, 180, 50), (240, 200, 70), (190, 160, 40), (220, 190, 80),
+        # cool greens/teals
+        (40, 160, 110), (60, 180, 130), (20, 140, 100), (50, 200, 150),
+        # blues/purples
+        (60, 100, 190), (40, 80, 170), (80, 120, 210), (90, 140, 220),
+        # pinks/magentas
+        (200, 70, 140), (180, 50, 120), (220, 90, 160),
+    ]
+    cg_l = layer()
+    cg_d = ImageDraw.Draw(cg_l)
+    x = 0
+    while x < W + cell_w_base:
+        y = 0
+        cw = cell_w_base + rng.randint(-15, 15)
+        while y < H + cell_h_base:
+            ch = cell_h_base + rng.randint(-10, 10)
+            col = rng.choice(grid_colours)
+            alpha = rng.randint(160, 230)
+            cg_d.rectangle([(x, y), (x + cw, y + ch)],
+                            fill=(col[0], col[1], col[2], alpha))
+            y += ch
+        x += cw
+    base = comp(base, cg_l)
+
+    # 2. Dark grid lines — separating cells
+    gl_l = layer()
+    gl_d = ImageDraw.Draw(gl_l)
+    # Vertical lines
+    gx = 0
+    while gx < W:
+        gx += cell_w_base + rng.randint(-15, 15)
+        gl_d.line([(gx, 0), (gx, H)], fill=(10, 8, 20, 220), width=3)
+    # Horizontal lines
+    gy = 0
+    while gy < H:
+        gy += cell_h_base + rng.randint(-10, 10)
+        gl_d.line([(0, gy), (W, gy)], fill=(10, 8, 20, 220), width=3)
+    base = comp(base, gl_l)
+
+    # 3. Large pale sun disc — central oversight (Anthropic's control plane)
+    sun_l = layer()
+    sun_d = ImageDraw.Draw(sun_l)
+    sx, sy, sr = 600, 170, 160
+    # Glow
+    for r_off, alpha in [(40, 20), (20, 45), (5, 80)]:
+        sun_d.ellipse([(sx - sr - r_off, sy - sr - r_off),
+                       (sx + sr + r_off, sy + sr + r_off)],
+                      fill=(255, 255, 230, alpha))
+    sun_d.ellipse([(sx - sr, sy - sr), (sx + sr, sy + sr)],
+                  fill=(255, 248, 200, 200),
+                  outline=(30, 20, 10, 200), width=4)
+    # Inner concentric ring
+    sun_d.ellipse([(sx - sr // 2, sy - sr // 2), (sx + sr // 2, sy + sr // 2)],
+                  fill=(255, 240, 160, 150))
+    base = comp(base, sun_l)
+
+    # 4. White node circles at grid intersections — inter-agent communication
+    nd_l = layer()
+    nd_d = ImageDraw.Draw(nd_l)
+    gx = 0
+    while gx < W + cell_w_base:
+        gx += cell_w_base + rng.randint(-10, 10)
+        gy = 0
+        while gy < H + cell_h_base:
+            gy += cell_h_base + rng.randint(-8, 8)
+            # Only draw some nodes for visual interest
+            if rng.random() > 0.4:
+                nr = rng.randint(5, 11)
+                nd_d.ellipse([(gx - nr, gy - nr), (gx + nr, gy + nr)],
+                             fill=(255, 255, 255, rng.randint(160, 230)),
+                             outline=(20, 15, 40, 180), width=2)
+    base = comp(base, nd_l)
+
+    # 5. Dark diagonal X bars — Russian op takedown / blocked access
+    bk_l = layer()
+    bk_d = ImageDraw.Draw(bk_l)
+    # Two crossing diagonal bars in lower-right quadrant
+    for pts in [
+        [(780, 420), (820, 420), (1180, 610), (1140, 610)],
+        [(1140, 420), (1180, 420), (820, 610), (780, 610)],
+    ]:
+        bk_d.polygon(pts, fill=(10, 8, 20, 190))
+    base = comp(base, bk_l)
+
+    # 6. Fine scatter dots — agent density texture
+    sc_l = layer()
+    sc_d = ImageDraw.Draw(sc_l)
+    for _ in range(500):
+        fx = rng.randint(0, W)
+        fy = rng.randint(0, H)
+        fr = rng.randint(1, 3)
+        col = rng.choice([(255, 255, 255), (255, 240, 100), (100, 220, 180)])
+        sc_d.ellipse([(fx - fr, fy - fr), (fx + fr, fy + fr)],
+                     fill=(col[0], col[1], col[2], rng.randint(40, 110)))
+    base = comp(base, sc_l)
+
+    return base
+
+
 def img_kandinsky_20261214():
     """Wassily Kandinsky style — Amodei on 60 Minutes; ANT enters FTSE Russell; Claude reads VS Code terminal.
     Prussian-blue background. A large white arc sweeping upper-left evokes the CBS broadcast antenna/60 Minutes
@@ -23444,6 +23676,8 @@ DAYS = [
     ("2026-12-12", img_seurat_20261212,   "Global Voices", "Georges Seurat"),
     ("2026-12-13", img_lissitzky_20261213, "Secure Keys",  "El Lissitzky"),
     ("2026-12-14", img_kandinsky_20261214, "Safety Lines", "Wassily Kandinsky"),
+    ("2026-12-15", img_klimt_20261215,    "Record High",  "Gustav Klimt"),
+    ("2026-12-16", img_klee_20261216,     "43K Agents",   "Paul Klee"),
 ]
 
 for date, fn, kw, artist in DAYS:

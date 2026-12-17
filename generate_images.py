@@ -23289,6 +23289,105 @@ def img_kandinsky_20261214():
     return base
 
 
+def img_delaunay_20261217():
+    """Robert Delaunay Orphism style — Duet Teams activation, ANT passive buying surge.
+    Deep near-black bg. Six large spectral-ring disc stacks arranged in two arcing rows
+    represent the two trading sessions (Dec 17 & 18) and the four largest passive fund
+    flows converging into the Nasdaq-100 inclusion date. Arc sweep connectors between
+    focal nodes echo index-fund execution timing. A dense dot scatter across the lower
+    band evokes the billions of algorithmic buy orders entering the market. Corner accent
+    discs in warm rose and cool teal signal the Team + Market duality of the day."""
+    base = Image.new("RGB", (W, H), (8, 6, 24))   # very deep near-black bg
+
+    # 1. Six large spectral disc stacks — two trading sessions × three fund-flow bands
+    disc_defs = [
+        (160,  170, 190,  10),   # A — red→orange  (Dec 17 session open)
+        (540,  110, 175,  65),   # B — yellow→green (Vanguard flow)
+        (960,  180, 185, 155),   # C — teal→blue   (BlackRock iShares)
+        (280,  430, 165, 230),   # D — violet→red  (State Street flow)
+        (700,  470, 195,  40),   # E — orange→cyan (Dec 18 close auction)
+        (1080, 400, 160, 285),   # F — magenta→red (smaller fund completion)
+    ]
+    for cx, cy, max_r, h0 in disc_defs:
+        dl = layer()
+        dd = ImageDraw.Draw(dl)
+        n_rings = 14
+        for i in range(n_rings, 0, -1):
+            r = int(max_r * i / n_rings)
+            hue = (h0 + (n_rings - i) * 22) % 360
+            h_i = hue / 60.0
+            f   = h_i - int(h_i)
+            v, s = 220, 0.90
+            p = int(v * (1 - s))
+            q = int(v * (1 - s * f))
+            t = int(v * (1 - s * (1 - f)))
+            hi = int(h_i) % 6
+            rgb_map = [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)]
+            r_, g_, b_ = rgb_map[hi]
+            alpha = 38 + int(55 * (1 - i / n_rings))
+            dd.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(r_, g_, b_, alpha))
+        base = comp(base, dl)
+
+    # 2. Luminous focal nodes — session / fund centres
+    nl = layer()
+    nd = ImageDraw.Draw(nl)
+    for cx, cy, _, _ in disc_defs:
+        nd.ellipse([(cx - 22, cy - 22), (cx + 22, cy + 22)], fill=(255, 255, 255, 220))
+        nd.ellipse([(cx - 9,  cy - 9),  (cx + 9,  cy + 9)],  fill=(8, 6, 24, 255))
+    base = comp(base, nl)
+
+    # 3. Sweep arcs — index-fund execution timing across sessions
+    acl = layer()
+    acd = ImageDraw.Draw(acl)
+    acd.arc([(60,  40),  (1080, 530)], start=200, end=340, fill=(255, 230, 110, 60), width=3)
+    acd.arc([(180, 20),  (920,  490)], start=320, end=  8, fill=(130, 240, 255, 50), width=2)
+    acd.arc([(40,  160), (680,  510)], start=  8, end=145, fill=(210, 255, 170, 48), width=2)
+    acd.arc([(500, 80),  (1160, 500)], start=165, end=275, fill=(255, 175, 215, 44), width=2)
+    acd.arc([(250, 310), (950,  600)], start=190, end=360, fill=(180, 220, 255, 42), width=2)
+    base = comp(base, acl)
+
+    # 4. Buy-order dot scatter — billions of algorithmic orders across lower band
+    dotl = layer()
+    dotd = ImageDraw.Draw(dotl)
+    dot_cols = [(255, 215, 60), (55, 215, 190), (230, 90, 175), (140, 210, 255), (250, 150, 35)]
+    for _ in range(280):
+        dx = rng.randint(0, W)
+        dy = rng.randint(H // 3, H)
+        dr = rng.randint(2, 6)
+        dc = dot_cols[rng.randint(0, len(dot_cols) - 1)]
+        dotd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)], fill=(*dc, 85))
+    base = comp(base, dotl)
+
+    # 5. Corner accent discs — Team warm-rose (top-left) + Market cool-teal (top-right)
+    sal = layer()
+    sad = ImageDraw.Draw(sal)
+    accents = [
+        (85,  55,  60,  350),   # top-left — warm rose  (Teams activation)
+        (1115, 65, 65,  185),   # top-right — teal      (index-market)
+        (120, 570, 48,   30),   # bottom-left — orange
+        (1070, 540, 55, 200),   # bottom-right — cyan-blue
+        (600,  555, 42, 120),   # bottom-centre — yellow-green
+        (990, 330,  36, 265),   # mid-right — purple
+    ]
+    for ax, ay, ar, ah in accents:
+        for i in range(5, 0, -1):
+            r = int(ar * i / 5)
+            hue = (ah + i * 28) % 360
+            h_i = hue / 60.0
+            f = h_i - int(h_i)
+            v, s = 205, 0.82
+            p = int(v * (1 - s))
+            q = int(v * (1 - s * f))
+            t = int(v * (1 - s * (1 - f)))
+            hi = int(h_i) % 6
+            rgb_map = [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)]
+            r_, g_, b_ = rgb_map[hi]
+            sad.ellipse([(ax - r, ay - r), (ax + r, ay + r)], fill=(r_, g_, b_, 42))
+    base = comp(base, sal)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -23678,6 +23777,7 @@ DAYS = [
     ("2026-12-14", img_kandinsky_20261214, "Safety Lines", "Wassily Kandinsky"),
     ("2026-12-15", img_klimt_20261215,    "Record High",  "Gustav Klimt"),
     ("2026-12-16", img_klee_20261216,     "43K Agents",   "Paul Klee"),
+    ("2026-12-17", img_delaunay_20261217, "Team Surge",   "Robert Delaunay"),
 ]
 
 for date, fn, kw, artist in DAYS:

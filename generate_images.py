@@ -23388,6 +23388,114 @@ def img_delaunay_20261217():
     return base
 
 
+def img_miro_20261218():
+    """Joan Miró biomorphic style — Claude Conjectures biology grants, voice 50 languages.
+    Deep indigo background. Three large primary biomorphic blobs represent the day's three
+    stories: yellow = Claude Conjectures biology catalog; red = voice mode 50-language
+    expansion; blue = Claude Code v2.1.352 stacked branch reviews. Organic blob shapes
+    echo cellular biology and DNA motifs — irregular contours, Miró's bold black outlines.
+    DNA-helix connector lines weave between the blobs. Six-pointed star nodes float across
+    the canvas like protein structure markers. A scatter of coloured dots across the upper
+    band evokes the 2.3 million scientific leads Claude agents generated in two months.
+    Corner accent blobs in green and coral add biological warmth."""
+    base = Image.new("RGB", (W, H), (12, 10, 48))  # deep indigo bg
+
+    # 1. Three primary biomorphic blobs — the day's three stories
+    bl = layer()
+    bd = ImageDraw.Draw(bl)
+    # Yellow blob — upper-left: Claude Conjectures biology
+    bd.ellipse([(30, 20), (450, 320)],
+               fill=(238, 198, 22, 232), outline=(0, 0, 0, 255), width=7)
+    bd.ellipse([(300, 220), (500, 380)],
+               fill=(238, 198, 22, 130))   # organic tail extending downward
+    # Red blob — right side: voice 50 languages
+    bd.ellipse([(780, 30), (1170, 300)],
+               fill=(210, 32, 54, 230), outline=(0, 0, 0, 255), width=7)
+    # Blue blob — lower-centre: Claude Code v2.1.352
+    bd.ellipse([(320, 390), (760, 610)],
+               fill=(22, 96, 212, 228), outline=(0, 0, 0, 255), width=6)
+    base = comp(base, bl)
+
+    # 2. Two smaller accent blobs — biology warmth
+    ab = layer()
+    abd = ImageDraw.Draw(ab)
+    # Green accent — lower-left: open science / academic grants
+    abd.ellipse([(40, 440), (290, 615)],
+                fill=(36, 168, 72, 212), outline=(0, 0, 0, 255), width=5)
+    # Coral accent — lower-right: Anthropic brand / Live Translation
+    abd.ellipse([(860, 420), (1140, 615)],
+                fill=(232, 115, 74, 212), outline=(0, 0, 0, 255), width=5)
+    base = comp(base, ab)
+
+    # 3. DNA-helix connector lines — biological + data connectivity
+    ll = layer()
+    ld = ImageDraw.Draw(ll)
+    # Helix strand 1 — yellow blob to blue blob
+    for i in range(0, 10):
+        t = i / 9.0
+        x = int(240 + t * 280)
+        y = int(300 + t * 200 + 20 * math.sin(t * math.pi * 3))
+        ld.ellipse([(x - 5, y - 5), (x + 5, y + 5)], fill=(255, 240, 100, 140))
+    # Helix strand 2 — red blob to blue blob
+    for i in range(0, 10):
+        t = i / 9.0
+        x = int(980 + t * (-380))
+        y = int(165 + t * 300 + 18 * math.sin(t * math.pi * 3 + 1.2))
+        ld.ellipse([(x - 5, y - 5), (x + 5, y + 5)], fill=(255, 100, 130, 130))
+    # Thin white thread lines
+    ld.line([(240, 300), (520, 500)], fill=(255, 255, 255, 90), width=2)
+    ld.line([(980, 165), (640, 495)], fill=(255, 255, 255, 80), width=2)
+    ld.line([(165, 528), (320, 500)], fill=(255, 255, 255, 70), width=2)
+    ld.line([(1000, 517), (760, 500)], fill=(255, 255, 255, 70), width=2)
+    base = comp(base, ll)
+
+    # 4. Protein-node stars — scientific discovery markers
+    stl = layer()
+    std = ImageDraw.Draw(stl)
+    star_positions = [
+        (580, 70), (690, 190), (1030, 400), (180, 380),
+        (460, 155), (860, 185), (330, 555), (1065, 120),
+        (120, 230), (790, 360), (500, 310),
+    ]
+    for sx, sy in star_positions:
+        for ang in range(0, 360, 60):
+            rad = math.radians(ang)
+            ex = int(sx + 22 * math.cos(rad))
+            ey = int(sy + 22 * math.sin(rad))
+            std.ellipse([(ex - 5, ey - 5), (ex + 5, ey + 5)],
+                        fill=(255, 255, 255, 210))
+        std.ellipse([(sx - 7, sy - 7), (sx + 7, sy + 7)],
+                    fill=(255, 255, 255, 230))
+    base = comp(base, stl)
+
+    # 5. Upper-band dot scatter — 2.3M scientific leads from Claude agents
+    pl = layer()
+    pd = ImageDraw.Draw(pl)
+    dot_colours = [
+        (238, 198, 22), (210, 32, 54), (22, 96, 212),
+        (36, 168, 72), (232, 115, 74), (200, 200, 255),
+        (255, 180, 60), (140, 255, 200),
+    ]
+    for i in range(320):
+        dx = rng.randint(0, W)
+        dy = rng.randint(0, H // 2)
+        dr = rng.randint(2, 5)
+        dc = dot_colours[rng.randint(0, len(dot_colours) - 1)]
+        pd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)], fill=(*dc, 72))
+    base = comp(base, pl)
+
+    # 6. Sweeping arc — genome scan arc (top to bottom, yellow-green)
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    ad.arc([(100, 60), (1100, 560)], start=10, end=160,
+           fill=(160, 240, 80, 100), width=3)
+    ad.arc([(180, 90), (880, 480)], start=200, end=350,
+           fill=(240, 180, 60, 80), width=2)
+    base = comp(base, al)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -23778,6 +23886,7 @@ DAYS = [
     ("2026-12-15", img_klimt_20261215,    "Record High",  "Gustav Klimt"),
     ("2026-12-16", img_klee_20261216,     "43K Agents",   "Paul Klee"),
     ("2026-12-17", img_delaunay_20261217, "Team Surge",   "Robert Delaunay"),
+    ("2026-12-18", img_miro_20261218,    "Bio Grants",   "Joan Miró"),
 ]
 
 for date, fn, kw, artist in DAYS:

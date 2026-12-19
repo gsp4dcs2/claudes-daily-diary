@@ -23496,6 +23496,102 @@ def img_miro_20261218():
     return base
 
 
+def img_mondrian_20261219():
+    """Piet Mondrian De Stijl style — Claude Sheets, Whiteboards & Motion GA theme.
+    Spreadsheet-grid composition: bold yellow bands partition the canvas into
+    coloured rectangular cells, evoking spreadsheet columns and rows.
+    Animated dot pulses along grid lines suggest live co-editing and Motion.
+    Off-white ground, primary red/blue/yellow fills, crisp black outlines."""
+    base = Image.new("RGB", (W, H), (248, 243, 230))   # warm off-white De Stijl ground
+
+    YELLOW = (255, 210, 0)
+    RED    = (210, 32, 32)
+    BLUE   = (22, 68, 196)
+    BLACK  = (14, 14, 14)
+
+    # 1. Vertical grid bands — evoke spreadsheet columns
+    col_x = [0, 130, 270, 420, 570, 720, 870, 1020, 1160, W]
+    # 2. Horizontal grid bands — evoke spreadsheet rows
+    row_y = [0, 100, 200, 310, 430, 520, H]
+    band_w = 20
+
+    draw = ImageDraw.Draw(base)
+    for gx in col_x[1:-1]:
+        draw.rectangle([(gx - band_w // 2, 0), (gx + band_w // 2, H)], fill=YELLOW)
+    for gy in row_y[1:-1]:
+        draw.rectangle([(0, gy - band_w // 2), (W, gy + band_w // 2)], fill=YELLOW)
+
+    # 3. Large coloured cell fills — Mondrian primary rectangles
+    half = band_w // 2
+    inset = half + 2
+    colored_cells = [
+        # (col_index, row_index, colour)
+        (0, 0, RED),    (3, 1, BLUE),   (6, 0, RED),
+        (1, 2, BLUE),   (5, 3, RED),    (7, 1, BLUE),
+        (2, 4, RED),    (4, 0, BLUE),   (8, 2, RED),
+        (0, 3, BLUE),   (3, 4, RED),    (6, 3, BLUE),
+        (1, 0, RED),    (7, 4, BLUE),   (5, 1, RED),
+        (2, 2, BLUE),   (4, 3, RED),    (8, 4, BLUE),
+    ]
+    for ci, ri, col in colored_cells:
+        if ci < len(col_x) - 1 and ri < len(row_y) - 1:
+            x0 = col_x[ci] + half + inset
+            y0 = row_y[ri] + half + inset
+            x1 = col_x[ci + 1] - half - inset
+            y1 = row_y[ri + 1] - half - inset
+            if x1 > x0 and y1 > y0:
+                draw.rectangle([(x0, y0), (x1, y1)], fill=col)
+
+    # 4. Dot pulse sequences along grid lines — live co-editing / Motion animation feel
+    pulse_layer = layer()
+    pd = ImageDraw.Draw(pulse_layer)
+    v_colours = [RED, BLUE, YELLOW, RED, BLUE, YELLOW]
+    h_colours = [BLUE, RED, YELLOW, BLUE, RED, YELLOW]
+    dot_r = 5
+    spacing = 26
+    for gx in col_x[1:-1]:
+        for y in range(spacing, H, spacing):
+            c = v_colours[rng.randint(0, len(v_colours) - 1)]
+            a = rng.randint(150, 240)
+            pd.ellipse([(gx - dot_r, y - dot_r), (gx + dot_r, y + dot_r)],
+                       fill=(c[0], c[1], c[2], a))
+    for gy in row_y[1:-1]:
+        for x in range(spacing, W, spacing):
+            c = h_colours[rng.randint(0, len(h_colours) - 1)]
+            a = rng.randint(150, 240)
+            pd.ellipse([(x - dot_r, gy - dot_r), (x + dot_r, gy + dot_r)],
+                       fill=(c[0], c[1], c[2], a))
+    base = comp(base, pulse_layer)
+
+    # 5. Black crisp outline lines along grid bands
+    draw2 = ImageDraw.Draw(base)
+    lw = 3
+    for gx in col_x[1:-1]:
+        draw2.line([(gx - half, 0), (gx - half, H)], fill=BLACK, width=lw)
+        draw2.line([(gx + half, 0), (gx + half, H)], fill=BLACK, width=lw)
+    for gy in row_y[1:-1]:
+        draw2.line([(0, gy - half), (W, gy - half)], fill=BLACK, width=lw)
+        draw2.line([(0, gy + half), (W, gy + half)], fill=BLACK, width=lw)
+
+    # 6. Small accent squares at selected intersections — pivot-table highlight
+    accent_layer = layer()
+    ad = ImageDraw.Draw(accent_layer)
+    accent_pts = [
+        (col_x[2], row_y[2]), (col_x[5], row_y[1]),
+        (col_x[7], row_y[3]), (col_x[4], row_y[4]),
+        (col_x[1], row_y[3]), (col_x[6], row_y[2]),
+    ]
+    for ax, ay in accent_pts:
+        sz = 14
+        ad.rectangle([(ax - sz, ay - sz), (ax + sz, ay + sz)],
+                     fill=(255, 255, 255, 200))
+        ad.rectangle([(ax - 6, ay - 6), (ax + 6, ay + 6)],
+                     fill=(255, 210, 0, 230))
+    base = comp(base, accent_layer)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -23887,6 +23983,7 @@ DAYS = [
     ("2026-12-16", img_klee_20261216,     "43K Agents",   "Paul Klee"),
     ("2026-12-17", img_delaunay_20261217, "Team Surge",   "Robert Delaunay"),
     ("2026-12-18", img_miro_20261218,    "Bio Grants",   "Joan Miró"),
+    ("2026-12-19", img_mondrian_20261219, "Sheets & Grids", "Piet Mondrian"),
 ]
 
 for date, fn, kw, artist in DAYS:

@@ -23592,6 +23592,89 @@ def img_mondrian_20261219():
     return base
 
 
+def img_moholy_20261220():
+    """László Moholy-Nagy Bauhaus — open licence, transparency, and developer autonomy.
+    Warm near-white canvas, large semi-transparent primary circles overlapping,
+    bold black structural grid, solid primary anchors, and a dense photogram scatter.
+    Evokes the MITNC open-source licence backlash (transparency, openness vs. restriction),
+    MCP server skills reaching general availability, and async tool dispatch."""
+    base = Image.new("RGB", (W, H), (246, 244, 238))   # warm near-white Bauhaus canvas
+
+    # 1. Large overlapping translucent circles — Moholy photogram core motif
+    circles = [
+        (200, 220, 240, (200, 30, 30, 75)),       # red left — developer pushback
+        (480, 180, 210, (20, 70, 200, 68)),        # blue centre — platform/API
+        (340, 310, 180, (200, 170, 0, 62)),        # yellow mid — open licence / transparency
+        (680, 250, 170, (20, 70, 200, 58)),        # blue right — async tools
+        (860, 160, 140, (200, 30, 30, 50)),        # red far-right accent
+        (560, 420, 155, (200, 170, 0, 52)),        # yellow lower — MCP skills
+        (160, 420, 130, (40, 155, 75, 48)),        # green lower-left — open source growth
+        (980, 380, 125, (20, 70, 200, 42)),        # blue far-right lower
+        (730, 460, 110, (200, 30, 30, 40)),        # red lower-right accent
+    ]
+    for cx, cy, r, col in circles:
+        cl = layer()
+        cd = ImageDraw.Draw(cl)
+        cd.ellipse([(cx - r, cy - r), (cx + r, cy + r)],
+                   fill=col, outline=(0, 0, 0, 90), width=3)
+        base = comp(base, cl)
+
+    # 2. Semi-transparent rectangular overlays — Bauhaus constructive geometry
+    rects = [
+        (600,  40, 1160, 380, (20, 70, 200, 40)),    # large blue right block
+        (780, 200, 1180, 540, (200, 30, 30, 34)),     # red far-right vertical
+        (700, 360, 1060, 610, (200, 170, 0, 44)),     # yellow lower-right
+        (840,  30, 1150, 190, (0, 0, 0, 18)),         # dark accent top-right corner
+        ( 60, 450, 420, 600, (20, 70, 200, 28)),      # blue lower-left tint
+    ]
+    for x0, y0, x1, y1, col in rects:
+        rl = layer()
+        rd = ImageDraw.Draw(rl)
+        rd.rectangle([(x0, y0), (x1, y1)], fill=col, outline=(0, 0, 0, 72), width=2)
+        base = comp(base, rl)
+
+    # 3. Thin black structural grid — Bauhaus engineering precision
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    for y in [160, 320, 480]:
+        gd.line([(0, y), (W, y)], fill=(18, 18, 18, 155), width=2)
+    for x in [380, 660, 950]:
+        gd.line([(x, 0), (x, H)], fill=(18, 18, 18, 155), width=2)
+    base = comp(base, gl)
+
+    # 4. Solid primary anchors — bold shapes that ground the composition
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    # Black filled circle — upper-right (clarity, finality of open-licence decision)
+    ad.ellipse([(1050, 20), (1155, 125)], fill=(10, 10, 10, 255))
+    # Red square — lower-left (developer pushback weight)
+    ad.rectangle([(30, 500), (140, 610)], fill=(205, 15, 15, 255))
+    # Yellow triangle — lower-centre (open science pointing forward)
+    ad.polygon([(540, 610), (620, 445), (700, 610)], fill=(205, 172, 0, 215))
+    # Blue horizontal bar — left mid (transparency axis)
+    ad.rectangle([(0, 318), (370, 326)], fill=(20, 70, 200, 210))
+    # Green small circle — upper-left accent (OSS growth)
+    ad.ellipse([(62, 42), (118, 98)], fill=(40, 155, 75, 225))
+    base = comp(base, al)
+
+    # 5. Photogram scatter — tiny primary dots suggesting licence fragments / data signals
+    dl = layer()
+    dd = ImageDraw.Draw(dl)
+    dot_cols = [
+        (200, 15, 15, 135), (20, 70, 200, 135),
+        (200, 172, 0, 135), (10, 10, 10, 115), (40, 155, 75, 125),
+    ]
+    for _ in range(160):
+        dx = rng.randint(0, W)
+        dy = rng.randint(0, H)
+        dr = rng.randint(2, 7)
+        dc = dot_cols[rng.randint(0, len(dot_cols) - 1)]
+        dd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)], fill=dc)
+    base = comp(base, dl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -23984,6 +24067,7 @@ DAYS = [
     ("2026-12-17", img_delaunay_20261217, "Team Surge",   "Robert Delaunay"),
     ("2026-12-18", img_miro_20261218,    "Bio Grants",   "Joan Miró"),
     ("2026-12-19", img_mondrian_20261219, "Sheets & Grids", "Piet Mondrian"),
+    ("2026-12-20", img_moholy_20261220,  "Open Licence",   "László Moholy-Nagy"),
 ]
 
 for date, fn, kw, artist in DAYS:

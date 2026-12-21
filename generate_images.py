@@ -23675,6 +23675,124 @@ def img_moholy_20261220():
     return base
 
 
+def img_seurat_20261221():
+    """Georges Seurat pointillist style — Nasdaq-100 index inclusion, financial analytics, passive buying wave.
+    Deep navy background. Thousands of tiny coloured dots build up a candlestick chart shape on the right,
+    with a large spectral disc representing the index weighting, and a dense dot-river flowing left to right
+    evoking $18.7 billion in passive fund flows. Secure-form padlock evoked by a black circle with a white
+    dot centre in the lower-left. Full Seurat colour spectrum throughout."""
+    base = Image.new("RGB", (W, H), (8, 12, 38))   # deep navy bg
+
+    draw = ImageDraw.Draw(base)
+
+    # 1. Background micro-dot starfield — data noise across the full canvas
+    for _ in range(3500):
+        x = rng.randint(0, W)
+        y = rng.randint(0, H)
+        r = rng.randint(1, 2)
+        val = rng.randint(20, 60)
+        draw.ellipse([(x-r, y-r), (x+r, y+r)], fill=(val, val, val + 30))
+
+    spectral = [
+        (255,  70,  30),   # red-orange
+        (255, 155,   0),   # amber
+        (255, 230,   0),   # yellow
+        ( 60, 210,  70),   # green
+        ( 30, 155, 255),   # sky blue
+        (110,  50, 255),   # violet
+        (255,  90, 170),   # pink
+        (  0, 215, 190),   # teal
+    ]
+
+    # 2. Large spectral index-weight disc (right side) — the Nasdaq-100 component
+    dx, dy, dr = 820, 290, 220
+    disc_l = layer()
+    disc_d = ImageDraw.Draw(disc_l)
+    for _ in range(18000):
+        angle = rng.uniform(0, 2 * math.pi)
+        dist  = rng.uniform(0, dr)
+        px = int(dx + dist * math.cos(angle))
+        py = int(dy + dist * math.sin(angle) * 0.72)
+        pr = rng.randint(1, 5)
+        col = rng.choice(spectral)
+        # brighter toward centre — index weight concentration
+        density = 1.0 - dist / dr
+        alpha = int(rng.uniform(50, 180) * (0.3 + 0.7 * density))
+        disc_d.ellipse([(px-pr, py-pr), (px+pr, py+pr)],
+                       fill=(col[0], col[1], col[2], alpha))
+    base = comp(base, disc_l)
+
+    # 3. Candlestick bars (centre) — financial chart built from vertical dot columns
+    bar_specs = [
+        # (x_centre, y_open, y_close, y_low, y_high, up_col, down_col)
+        (340, 400, 320, 420, 290, (80, 210, 80), None),     # up bar
+        (390, 320, 350, 340, 300, (80, 210, 80), None),     # up bar
+        (440, 350, 380, 360, 320, None, (255, 70, 50)),     # down bar
+        (490, 380, 310, 390, 290, (80, 210, 80), None),     # up bar (big)
+        (540, 310, 340, 300, 270, None, (255, 70, 50)),     # down bar
+        (590, 340, 260, 350, 240, (80, 210, 80), None),     # up bar (breakout)
+    ]
+    for bx, bo, bc, bl, bh, up_c, dn_c in bar_specs:
+        col = up_c if up_c else dn_c
+        y_body_top = min(bo, bc)
+        y_body_bot = max(bo, bc)
+        bl_l = layer()
+        bl_d = ImageDraw.Draw(bl_l)
+        # wick (thin dot column)
+        for wy in range(bh, bl + 1, 3):
+            bl_d.ellipse([(bx-2, wy-2), (bx+2, wy+2)], fill=(col[0], col[1], col[2], 130))
+        # body (wider dot column)
+        for by in range(y_body_top, y_body_bot + 1, 2):
+            wr = rng.randint(3, 7)
+            bl_d.ellipse([(bx-wr, by-wr), (bx+wr, by+wr)], fill=(col[0], col[1], col[2], 190))
+        base = comp(base, bl_l)
+
+    # 4. Passive fund flow river — a dense diagonal stream of dots flowing left→right
+    river_l = layer()
+    river_d = ImageDraw.Draw(river_l)
+    river_colours = [(30, 155, 255), (0, 215, 190), (110, 50, 255), (255, 230, 0)]
+    for i in range(2200):
+        t  = i / 2199
+        rx = int(50 + t * 1150)
+        ry = int(540 - 60 * math.sin(math.pi * t * 2.5) + rng.uniform(-18, 18))
+        rr = rng.randint(1, 4)
+        rc = rng.choice(river_colours)
+        alpha = int(80 + 100 * math.sin(math.pi * t))
+        river_d.ellipse([(rx-rr, ry-rr), (rx+rr, ry+rr)],
+                        fill=(rc[0], rc[1], rc[2], alpha))
+    base = comp(base, river_l)
+
+    # 5. Secure-form padlock symbol (lower-left) — black circle, coral keyhole dot
+    lock_l = layer()
+    lock_d = ImageDraw.Draw(lock_l)
+    lx, ly, lr = 165, 500, 70
+    lock_d.ellipse([(lx-lr, ly-lr), (lx+lr, ly+lr)], fill=(10, 10, 10, 220))
+    # shackle arc above
+    for ang in range(200, 340, 6):
+        a = math.radians(ang)
+        sx = int(lx + 48 * math.cos(a))
+        sy = int(ly - 60 + 32 * math.sin(a))
+        lock_d.ellipse([(sx-4, sy-4), (sx+4, sy+4)], fill=(232, 115, 74, 200))
+    # keyhole (coral dot cluster)
+    for r, a in [(18, 60), (12, 130), (7, 200), (4, 255)]:
+        lock_d.ellipse([(lx-r, ly-r), (lx+r, ly+r)], fill=(232, 115, 74, a))
+    base = comp(base, lock_l)
+
+    # 6. Fine spectral scatter over full canvas — Seurat atmospheric shimmer
+    scatter_l = layer()
+    scatter_d = ImageDraw.Draw(scatter_l)
+    for _ in range(2500):
+        sx = rng.randint(0, W)
+        sy = rng.randint(0, H)
+        sr = rng.randint(1, 3)
+        sc = rng.choice(spectral)
+        scatter_d.ellipse([(sx-sr, sy-sr), (sx+sr, sy+sr)],
+                          fill=(sc[0], sc[1], sc[2], rng.randint(25, 90)))
+    base = comp(base, scatter_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24068,6 +24186,7 @@ DAYS = [
     ("2026-12-18", img_miro_20261218,    "Bio Grants",   "Joan Miró"),
     ("2026-12-19", img_mondrian_20261219, "Sheets & Grids", "Piet Mondrian"),
     ("2026-12-20", img_moholy_20261220,  "Open Licence",   "László Moholy-Nagy"),
+    ("2026-12-21", img_seurat_20261221,  "Index Entry",    "Georges Seurat"),
 ]
 
 for date, fn, kw, artist in DAYS:

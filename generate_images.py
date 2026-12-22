@@ -23793,6 +23793,111 @@ def img_seurat_20261221():
     return base
 
 
+def img_leger_20261222():
+    """Fernand Léger style — Opus 5.6 launch with 3D Builds; Constitution v2 multi-agent rules; AI speed-limit pilot.
+    Dark charcoal background. Bold 3D-geometry shapes (sphere, cylinder, cube outlines) in primary red, blue,
+    yellow evoke the new 3D Builds feature. Flat mechanical bands crossing the canvas represent the safety
+    'speed limit' guardrail. A large circular gear (clock-face) in white sits upper-right for the 14-day hold.
+    Black outlines throughout; coral accent for the constitutional update layer. Industrial Léger energy.
+    """
+    import math as _math
+    base = Image.new("RGB", (W, H), (20, 20, 26))   # near-black charcoal
+
+    # 1. Background faint vertical rules — industrial rhythm
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    for x in range(0, W, 32):
+        gd.line([(x, 0), (x, H)], fill=(255, 255, 255, 10), width=1)
+    base = comp(base, gl)
+
+    # 2. Large white gear/clock face — 14-day speed-limit hold (upper-right)
+    gear_l = layer()
+    grd = ImageDraw.Draw(gear_l)
+    cx, cy, r = 980, 160, 200
+    grd.ellipse([(cx-r, cy-r), (cx+r, cy+r)], fill=(235, 235, 220, 220),
+                outline=(0, 0, 0, 255), width=10)
+    # Inner hole
+    grd.ellipse([(cx-60, cy-60), (cx+60, cy+60)], fill=(20, 20, 26, 255),
+                outline=(0, 0, 0, 255), width=5)
+    # Gear teeth (12 rectangles radiating outward)
+    for i in range(12):
+        angle = _math.radians(i * 30)
+        tx0 = cx + int((r - 10) * _math.cos(angle)) - 10
+        ty0 = cy + int((r - 10) * _math.sin(angle)) - 10
+        tx1 = cx + int((r + 28) * _math.cos(angle)) + 10
+        ty1 = cy + int((r + 28) * _math.sin(angle)) + 10
+        grd.rectangle([(min(tx0, tx1), min(ty0, ty1)),
+                       (max(tx0, tx1), max(ty0, ty1))],
+                      fill=(235, 235, 220, 200), outline=(0, 0, 0, 255), width=3)
+    # Clock hand pointing to 14 (2 o'clock position)
+    hand_angle = _math.radians(-60)
+    grd.line([(cx, cy),
+              (cx + int(130 * _math.cos(hand_angle)),
+               cy + int(130 * _math.sin(hand_angle)))],
+             fill=(210, 30, 30, 240), width=8)
+    base = comp(base, gear_l)
+
+    # 3. Bold red horizontal tube — model pipeline / 3D Builds launch
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    rd.rectangle([(0, 240), (720, 320)], fill=(210, 30, 30, 240))
+    rd.ellipse([(680, 225), (750, 335)], fill=(180, 20, 20, 240))
+    rd.ellipse([(-35, 225), (35, 335)], fill=(245, 70, 70, 220))
+    rd.rectangle([(0, 241), (720, 261)], fill=(255, 100, 100, 90))
+    base = comp(base, rl)
+
+    # 4. Blue vertical cylinder — Constitution v2 pillar
+    bl = layer()
+    bd = ImageDraw.Draw(bl)
+    bd.rectangle([(110, 0), (190, 630)], fill=(30, 75, 200, 230))
+    bd.ellipse([(88, -18), (212, 60)], fill=(55, 110, 230, 215))
+    bd.ellipse([(88, 570), (212, 648)], fill=(22, 55, 175, 215))
+    bd.rectangle([(111, 0), (135, 630)], fill=(110, 160, 255, 90))
+    base = comp(base, bl)
+
+    # 5. Yellow 3D cube outlines — Léger flat-mechanical geometry / 3D Builds
+    yl = layer()
+    yd = ImageDraw.Draw(yl)
+    # Front face
+    yd.rectangle([(300, 360), (560, 570)],
+                 fill=(215, 185, 0, 220), outline=(0, 0, 0, 255), width=5)
+    # Top face (parallelogram)
+    yd.polygon([(300, 360), (560, 360), (620, 300), (360, 300)],
+               fill=(255, 220, 0, 200), outline=(0, 0, 0, 255))
+    # Right face
+    yd.polygon([(560, 360), (560, 570), (620, 510), (620, 300)],
+               fill=(175, 150, 0, 220), outline=(0, 0, 0, 255))
+    base = comp(base, yl)
+
+    # 6. Coral horizontal safety-guardrail band — speed limit / expanded safeguards
+    sl = layer()
+    sd = ImageDraw.Draw(sl)
+    sd.rectangle([(0, 155), (W, 195)], fill=(232, 115, 74, 180))
+    sd.rectangle([(0, 156), (W, 168)], fill=(255, 165, 110, 110))
+    base = comp(base, sl)
+
+    # 7. Small scattered mechanical circles — Léger's rivet/bolt motif
+    mc_l = layer()
+    mc_d = ImageDraw.Draw(mc_l)
+    positions = [(60, 400), (240, 480), (680, 420), (760, 300), (870, 490),
+                 (420, 100), (530, 50), (200, 130), (700, 80)]
+    for (px, py) in positions:
+        r2 = rng.randint(14, 30)
+        col = rng.choice([(210, 30, 30), (30, 75, 200), (215, 185, 0), (232, 115, 74)])
+        mc_d.ellipse([(px-r2, py-r2), (px+r2, py+r2)],
+                     fill=(col[0], col[1], col[2], 200),
+                     outline=(0, 0, 0, 255), width=4)
+    base = comp(base, mc_l)
+
+    # 8. Bold black outlines on major shapes — Léger signature
+    ol = layer()
+    od = ImageDraw.Draw(ol)
+    od.rectangle([(0, 240), (720, 320)], fill=None, outline=(0, 0, 0, 255), width=5)
+    od.rectangle([(110, 0), (190, 630)], fill=None, outline=(0, 0, 0, 255), width=5)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24187,6 +24292,7 @@ DAYS = [
     ("2026-12-19", img_mondrian_20261219, "Sheets & Grids", "Piet Mondrian"),
     ("2026-12-20", img_moholy_20261220,  "Open Licence",   "László Moholy-Nagy"),
     ("2026-12-21", img_seurat_20261221,  "Index Entry",    "Georges Seurat"),
+    ("2026-12-22", img_leger_20261222,   "3D & Speed",     "Fernand Léger"),
 ]
 
 for date, fn, kw, artist in DAYS:

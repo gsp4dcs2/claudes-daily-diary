@@ -23898,6 +23898,117 @@ def img_leger_20261222():
     return base
 
 
+def img_franzmarc_20261223():
+    """Franz Marc jewel-toned style — year-end review, Constitution v2 migration, Claude Code digest.
+    Deep wine-red evening sky evokes the last sunset of the year. Three layered hills in
+    cobalt, emerald, and teal build toward a warm amber horizon. A golden sun disc sinks
+    behind the far hills. Two stylised animal forms — an ultramarine horse (year's work
+    running forward) and a rust-crimson deer (pausing to look back) — occupy opposite
+    halves. Jewel accents in violet, gold, and cyan scattered throughout; no outlines,
+    pure colour-mass in Marc's organic tradition.
+    """
+    import math as _math
+
+    # Deep wine-red sky — the last evening of the year
+    base = Image.new("RGB", (W, H), (90, 18, 38))
+
+    # 1. Warm amber horizon glow — golden hour at year's end
+    hl = layer()
+    hd = ImageDraw.Draw(hl)
+    # Gradient horizon band: warm amber fading upward
+    for y_off in range(220):
+        alpha = int(170 * (1.0 - y_off / 220))
+        hd.rectangle([(0, 320 + y_off), (W, 322 + y_off)],
+                     fill=(220, 160, 30, alpha))
+    base = comp(base, hl)
+
+    # 2. Setting sun disc — large, warm, year-completion symbol
+    sol = layer()
+    sd = ImageDraw.Draw(sol)
+    # Outer glow rings fading outward
+    for r, a in [(160, 20), (120, 40), (88, 70), (60, 115), (38, 175)]:
+        sd.ellipse([(580 - r, 310 - r), (580 + r, 310 + r)],
+                   fill=(230, 170, 20, a))
+    # Solid core
+    sd.ellipse([(542, 272), (618, 348)], fill=(245, 195, 35, 230))
+    base = comp(base, sol)
+
+    # 3. Far hill — teal, low horizon band
+    fl = layer()
+    fd = ImageDraw.Draw(fl)
+    fd.polygon([(0, 440), (160, 330), (380, 360), (620, 310), (860, 345),
+                (1100, 315), (1200, 335), (1200, 630), (0, 630)],
+               fill=(18, 105, 120, 195))
+    base = comp(base, fl)
+
+    # 4. Mid hill — cobalt blue, climbing slightly higher
+    ml = layer()
+    md = ImageDraw.Draw(ml)
+    md.polygon([(0, 500), (120, 390), (340, 430), (580, 370), (800, 405),
+                (1050, 365), (1200, 395), (1200, 630), (0, 630)],
+               fill=(22, 48, 165, 210))
+    base = comp(base, ml)
+
+    # 5. Near hill — rich emerald, enclosing foreground
+    nfl = layer()
+    nfd = ImageDraw.Draw(nfl)
+    nfd.polygon([(0, 560), (90, 465), (270, 505), (490, 455), (710, 490),
+                 (950, 450), (1200, 470), (1200, 630), (0, 630)],
+                fill=(14, 92, 58, 220))
+    base = comp(base, nfl)
+
+    # 6. Ultramarine horse — year's work running forward (left side)
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    # Body mass — deep ultramarine
+    ad.ellipse([(60, 200), (340, 410)], fill=(32, 60, 190, 190))
+    # Neck + head tilted upward — looking toward the horizon
+    ad.polygon([(60, 240), (10, 130), (120, 110), (200, 200)],
+               fill=(32, 60, 190, 182))
+    ad.polygon([(60, 240), (120, 110), (200, 200), (155, 258)],
+               fill=(32, 60, 190, 186))
+    # Rear haunch suggestion
+    ad.ellipse([(270, 340), (400, 460)], fill=(22, 44, 160, 165))
+    base = comp(base, al)
+
+    # 7. Rust-crimson deer — pausing, looking back (right side)
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    # Body mass
+    rd.ellipse([(840, 240), (1070, 420)], fill=(185, 55, 30, 185))
+    # Head turned back — retrospective
+    rd.polygon([(1070, 260), (1140, 155), (1050, 130), (970, 215)],
+               fill=(185, 55, 30, 175))
+    rd.polygon([(1070, 260), (1050, 130), (970, 215), (1010, 285)],
+               fill=(185, 55, 30, 180))
+    # Antler suggestion — two upward lines
+    ad2 = ImageDraw.Draw(rl)
+    ad2.line([(1095, 155), (1080, 90)], fill=(185, 55, 30, 170), width=5)
+    ad2.line([(1095, 155), (1130, 80)], fill=(185, 55, 30, 170), width=5)
+    base = comp(base, rl)
+
+    # 8. Jewel-tone scatter — Marc's gem-like tesserae
+    jl = layer()
+    jd = ImageDraw.Draw(jl)
+    jewels = [
+        (490, 120, 34, (200, 155, 15, 190)),    # gold
+        (280, 90,  26, (120, 20, 155, 185)),     # violet
+        (720, 180, 30, (20, 155, 185, 182)),     # cyan
+        (1140, 200, 28, (195, 65, 20, 185)),     # rust-orange
+        (950, 110, 22, (220, 160, 15, 178)),     # gold small
+        (420, 310, 20, (20, 155, 85, 172)),      # green
+        (1130, 400, 24, (160, 20, 100, 172)),    # magenta
+        (160, 490, 20, (200, 155, 15, 162)),     # gold lower
+        (760, 460, 18, (40, 100, 210, 165)),     # blue lower
+        (620, 80,  16, (220, 60, 60, 162)),      # crimson small
+    ]
+    for jx, jy, jr, jcol in jewels:
+        jd.ellipse([(jx - jr, jy - jr), (jx + jr, jy + jr)], fill=jcol)
+    base = comp(base, jl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24293,6 +24404,7 @@ DAYS = [
     ("2026-12-20", img_moholy_20261220,  "Open Licence",   "László Moholy-Nagy"),
     ("2026-12-21", img_seurat_20261221,  "Index Entry",    "Georges Seurat"),
     ("2026-12-22", img_leger_20261222,   "3D & Speed",     "Fernand Léger"),
+    ("2026-12-23", img_franzmarc_20261223, "Year's End",  "Franz Marc"),
 ]
 
 for date, fn, kw, artist in DAYS:

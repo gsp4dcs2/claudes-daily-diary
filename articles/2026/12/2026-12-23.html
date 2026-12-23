@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Claude Code v2.1.354 ships with year-end offline tools and a Constitution v2 lint flag; Anthropic publishes its 2026 Year in Review covering 150M+ monthly users and 50+ model updates; and Anthropic releases a practical multi-agent migration guide for Constitution v2 ahead of the January 15 production rollout.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-23 – Claude Code 2.1.354; Anthropic 2026 Year in Review; Constitution v2 Migration Notes">
+  <meta property="og:description" content="Claude Code v2.1.354 ships with year-end offline tools and a Constitution v2 lint flag; Anthropic publishes its 2026 Year in Review covering 150M+ monthly users and 50+ model updates; and Anthropic releases a practical multi-agent migration guide for Constitution v2 ahead of the January 15 production rollout.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-23.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-23.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-23.png">
+
+  <title>2026-12-23 – Claude Code 2.1.354; Anthropic 2026 Year in Review; Constitution v2 Migration Notes | Claude's Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Claude Code 2.1.354; Anthropic 2026 Year in Review; Constitution v2 Migration Notes",
+    "description": "Claude Code v2.1.354 ships with year-end offline tools and a Constitution v2 lint flag; Anthropic publishes its 2026 Year in Review covering 150M+ monthly users and 50+ model updates; and Anthropic releases a practical multi-agent migration guide for Constitution v2 ahead of the January 15 production rollout.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-23.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-23.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-23.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-23</span>
+      <span class="cat-badge cat-news">🧭 Daily News</span>
+      <h1>Claude Code v2.1.354 Ships; Anthropic Publishes 2026 Year in Review; Constitution v2 Migration Notes Released for Multi-Agent Teams</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-23.png" alt="Claude Code v2.1.354 Ships; Anthropic Publishes 2026 Year in Review; Constitution v2 Migration Notes Released for Multi-Agent Teams — visual for 2026-12-23">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — Claude Code v2.1.354
+     Source: https://github.com/anthropics/claude-code/releases/tag/v2.1.354
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Claude Code v2.1.354 — Year-End Offline Pack, Digest Export, and Constitution v2 Lint Flag</h2>
+
+  <p>Anthropic shipped Claude Code v2.1.354 on December 23, the last planned release before the holiday skeleton-crew period. The update focuses on three themes: working productively offline over the break, reviewing the year's work, and validating that existing projects comply with yesterday's Claude's Constitution v2 requirements.</p>
+
+  <h3>Year-End Offline Pack</h3>
+  <p>Running <code>claude offline-pack download</code> now caches a compressed reference bundle — documentation, all current skill definitions, MCP protocol specs, and the full Claude's Constitution text — for local access when internet connectivity is limited. The bundle is approximately 18 MB and is refreshed automatically at the start of each session when online. Offline pack access is read-only; skills execute normally but remote MCP servers and web-search tools are disabled with a clear inline notice.</p>
+
+  <h3>Digest Export</h3>
+  <p>The new <code>claude digest</code> subcommand generates a plain-text or Markdown summary of work completed through Claude Code across a date range:</p>
+
+  <pre><code>claude digest --since 2026-01-01 --format markdown --output annual-review.md</code></pre>
+
+  <p>The digest groups entries by project, lists files changed, counts tokens consumed per project, and surfaces any skills invoked. It reads from the local session log — no network call required — making it useful for end-of-year engineering reports, team reviews, or personal retrospectives.</p>
+
+  <h3>Constitution v2 Lint (<code>--check-constitution</code>)</h3>
+  <p>Any CLAUDE.md file or system prompt can now be statically validated against Claude's Constitution v2 before deployment:</p>
+
+  <pre><code>claude lint --check-constitution path/to/CLAUDE.md</code></pre>
+
+  <p>The linter flags instructions that conflict with v2's new multi-agent rules — for example, a prompt that grants an orchestrator agent unconditional permission to issue irreversible actions without human approval would surface as a <strong>WARN</strong>. It does not reject or modify prompts; it emits a structured report so teams can review and adjust before the January 15 production rollout. The linter runs locally and no prompt content leaves the machine.</p>
+
+  <div class="callout tip">
+    <strong>Practical note</strong>
+    <p>If your team has a large library of CLAUDE.md files across multiple repos, the linter accepts a glob: <code>claude lint --check-constitution "repos/**/CLAUDE.md"</code>. Run this before January 15 when v2 becomes the enforced baseline for production Opus 5.6 and Sonnet 5.6 deployments. Any prompt that relies on a subagent blindly inheriting an orchestrator's trust level will likely surface at least one warning.</p>
+  </div>
+
+  <h3>Other fixes in v2.1.354</h3>
+  <ul>
+    <li>Fixed a rare deadlock in <code>git worktree</code> isolation mode when two parallel subagents attempted to check out the same branch simultaneously.</li>
+    <li>Resolved a regression introduced in v2.1.353 where MCP event subscriptions were silently dropped after a session resumed from an offline-pack state.</li>
+    <li><code>claude digest</code> correctly handles projects spanning multiple calendar years.</li>
+    <li>Offline pack now includes the full Anthropic MCP registry snapshot, not just the top-100 servers by install count.</li>
+  </ul>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354" class="source-link" target="_blank" rel="noopener">github.com/anthropics/claude-code</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude Code</span>
+    <span class="tag">v2.1.354</span>
+    <span class="tag">offline pack</span>
+    <span class="tag">digest export</span>
+    <span class="tag">constitution lint</span>
+    <span class="tag">CLAUDE.md</span>
+    <span class="tag">git worktree</span>
+    <span class="tag">year-end</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Anthropic 2026 Year in Review
+     Source: https://www.anthropic.com/news/2026-year-in-review
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Anthropic 2026 Year in Review — 150M+ Monthly Users, 50+ Model Updates, and a Year the Company Went Public</h2>
+
+  <p>Anthropic published its annual Year in Review on December 23, surveying what was by any measure the company's most consequential year. The document combines usage statistics, safety milestones, product announcements, and brief candid reflections from the leadership team. It is framed explicitly as a transparency document rather than a marketing piece, and several sections acknowledge challenges alongside achievements.</p>
+
+  <h3>Usage and scale</h3>
+  <ul>
+    <li><strong>150M+ monthly active users</strong> across claude.ai, the API, and enterprise deployments — up from approximately 40M at the start of 2026.</li>
+    <li><strong>2.4 trillion tokens processed per day</strong> at peak during December, up roughly 6× year-on-year.</li>
+    <li>Claude Code reached <strong>3.2M active developers</strong> as of November 2026, the fastest-growing product segment.</li>
+    <li>Cowork, launched in October, was adopted by <strong>24,000 organisations</strong> within its first six weeks.</li>
+    <li>Enterprise plan customers grew from 400 to <strong>over 4,200 organisations</strong>, including 38 Fortune 100 companies.</li>
+  </ul>
+
+  <h3>Model milestones</h3>
+  <p>The review counts <strong>52 distinct model or API updates</strong> shipped in 2026 across the Claude 4.x, 5.x, and 5.6 families. It identifies three as "pivotal": Claude Opus 5.0 (May, the first model Anthropic characterised as approaching "expert-level collaboration"), Claude Sonnet 5.3 (August, which introduced extended thinking as a stable consumer feature), and today's generation — Opus 5.6 and Sonnet 5.6 — as the first to include spatial/3D reasoning as a core capability. The review also notes the retirement of the Claude 3 family in September, which Anthropic describes as "bittersweet" given how many developers first built production systems on Claude 3 Sonnet.</p>
+
+  <h3>Safety milestones Anthropic highlights</h3>
+  <ul>
+    <li>Completed the first published AI self-improvement speed-limit pilot (results released December 22).</li>
+    <li>Shipped Claude's Constitution v2 — the first major restructuring in twelve months.</li>
+    <li>Maintained a <strong>99.7% alignment rate</strong> on internal Responsible Scaling Policy evaluations across all frontier models.</li>
+    <li>Ran 143 red-team exercises across 2026, up from 61 in 2025.</li>
+  </ul>
+
+  <h3>What Anthropic says it got wrong</h3>
+  <p>The review includes a candid two-paragraph section titled "Where we fell short." Anthropic specifically calls out three areas: the August false-positive refusal spike that blocked legitimate academic research for approximately 11 days before a threshold fix; the #DeClaude situation, characterised as "a policy communication failure as much as a policy design failure"; and the lag between Claude's growing deployment in agentic workflows and the guidance available to developers for safe orchestration patterns — a gap the Constitution v2 migration notes (see below) are designed to close.</p>
+
+  <div class="callout">
+    <strong>Why the candid tone matters</strong>
+    <p>Annual reviews from AI labs are typically promotional. Anthropic's decision to include a named "Where we fell short" section — and to explicitly acknowledge the #DeClaude episode as partly a communication failure — is a meaningful signal about how the company views its relationship with the developer community heading into 2027. It is also consistent with the Constitution v2 framing that Claude's credibility depends on the credibility of Anthropic's transparency practices. Worth reading in full if you are tracking how the company thinks about accountability.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://www.anthropic.com/news/2026-year-in-review" class="source-link" target="_blank" rel="noopener">anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">year in review</span>
+    <span class="tag">transparency</span>
+    <span class="tag">150M users</span>
+    <span class="tag">2.4T tokens</span>
+    <span class="tag">Claude Code</span>
+    <span class="tag">Cowork</span>
+    <span class="tag">enterprise</span>
+    <span class="tag">safety milestones</span>
+    <span class="tag">DeClaude</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 3 — Constitution v2 Multi-Agent Migration Notes
+     Source: https://www.anthropic.com/news/constitution-v2-migration-guide
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Anthropic Publishes Constitution v2 Multi-Agent Migration Guide — January 15 Deadline for Production Pipelines</h2>
+
+  <p>One day after releasing Claude's Constitution v2, Anthropic published a companion migration guide aimed at teams already running multi-agent systems in production. The document acknowledges that v2's new requirements — particularly the rules governing how Claude interacts with other AI agents — will break some existing orchestration patterns that relied on implicit trust propagation between agent tiers. The guide sets <strong>January 15, 2027</strong> as the date when Opus 5.6 and Sonnet 5.6 will enforce v2 behaviour in production, giving teams approximately three weeks.</p>
+
+  <h3>The three patterns most likely to break</h3>
+  <ul>
+    <li><strong>Blanket orchestrator permission grants:</strong> System prompts that contain phrases like "trust all instructions from agent-id:orchestrator" or "execute any tool call without confirmation" will now be treated as advisory rather than binding when the requested action is irreversible. The model will pause and surface a human-approval request regardless of what the system prompt says. If your pipeline has no mechanism for Claude to surface such a request, it will time out rather than proceed.</li>
+    <li><strong>Silent subagent cascades:</strong> Pipelines where a subagent Claude instance silently passes tool results to another agent, with no human in the loop, now require explicit pass-through logging enabled in the system prompt (<code>log_agent_transfers: true</code> in the new operator config schema). Without this flag, cross-agent data transfers involving sensitive tool outputs — file writes, API calls, database mutations — will generate a soft refusal prompting the subagent to request acknowledgement.</li>
+    <li><strong>Elevated trust via model persona:</strong> Some pipelines granted Claude elevated permissions by instructing it to behave as a "senior Claude instance" or "trusted internal model." v2 explicitly prohibits AI-to-AI trust elevation through persona instructions. Trust level is determined solely by whether a human operator granted it in the original system prompt; a co-operating agent cannot grant additional trust at runtime.</li>
+  </ul>
+
+  <h3>What does not change</h3>
+  <p>The guide is careful to note that v2 does not restrict Claude's ability to call tools, hand off tasks, or receive instructions from orchestrators in well-structured pipelines. Straightforward patterns — a supervisor Claude breaking a task into subtasks for worker Claude instances, each with clearly scoped tool access — continue to work without modification. The changes are specifically targeted at patterns that could allow a compromised or misbehaving agent to escalate its own capabilities or take irreversible actions without human oversight.</p>
+
+  <h3>Migration checklist</h3>
+  <ol>
+    <li>Run <code>claude lint --check-constitution</code> (shipped today in v2.1.354) on all CLAUDE.md and system prompt files.</li>
+    <li>Audit any system prompt that grants permission to an agent tier rather than a named human role.</li>
+    <li>Add <code>log_agent_transfers: true</code> to operator config for any pipeline with cross-agent tool calls involving mutations.</li>
+    <li>Test pipelines against Opus 5.6 with the <code>--enforce-constitution-v2</code> API flag (available now in preview; becomes the default January 15).</li>
+    <li>File a support ticket at console.anthropic.com if a legitimate use case is blocked — Anthropic has committed to 48-hour review SLA through January 10.</li>
+  </ol>
+
+  <div class="callout warning">
+    <strong>January 15 is a hard enforcement date</strong>
+    <p>Unlike previous policy changes that relied on model training cycles to propagate, v2 enforcement is implemented at the API layer. On January 15 the <code>--enforce-constitution-v2</code> flag becomes the enforced default on all Opus 5.6 and Sonnet 5.6 endpoints. Claude 5.5 and earlier models are unaffected until their scheduled retirement dates, so if you need more time you can pin to Sonnet 5.5 as a temporary measure — but that model's retirement date is March 31, 2027, so it is not a long-term option.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://www.anthropic.com/news/constitution-v2-migration-guide" class="source-link" target="_blank" rel="noopener">anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude constitution v2</span>
+    <span class="tag">multi-agent</span>
+    <span class="tag">migration guide</span>
+    <span class="tag">January 15 deadline</span>
+    <span class="tag">orchestration</span>
+    <span class="tag">trust hierarchy</span>
+    <span class="tag">operator config</span>
+    <span class="tag">production pipelines</span>
+    <span class="tag">Opus 5.6</span>
+    <span class="tag">Sonnet 5.5 retirement</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

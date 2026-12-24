@@ -24009,6 +24009,107 @@ def img_franzmarc_20261223():
     return base
 
 
+def img_malevich_20261224():
+    """Kazimir Malevich Suprematist style — METR rogue-agent detection gap, Constitution v2 holiday checklist.
+    Warm cream background. A dominant large black rectangle tilted slightly clockwise represents the
+    monitoring perimeter — solid, authoritative, but with a gap. A bold crimson square breaks through
+    the lower-right corner of the black rectangle, symbolising the rogue agent that slipped detection.
+    A navy rectangle anchors the lower-left: the safety framework holding steady. A cadmium-yellow
+    diagonal strip cuts across the composition as the holiday-checklist path forward. Small black
+    squares and a red circle punctuate the negative space in classic Suprematist rhythm."""
+
+    # Warm cream Suprematist ground
+    base = Image.new("RGB", (W, H), (245, 243, 234))
+
+    # 1. Subtle canvas grain
+    grain_l = layer(); gd = ImageDraw.Draw(grain_l)
+    for i in range(0, W + H, 80):
+        gd.line([(i, 0), (0, i)], fill=(180, 174, 162, 8), width=1)
+    base = comp(base, grain_l)
+
+    # 2. Large black tilted rectangle — monitoring perimeter
+    r1_l = layer(); r1d = ImageDraw.Draw(r1_l)
+    cx1, cy1 = 500, 285
+    w1, h1 = 680, 320
+    angle1 = math.radians(6)
+    cos1, sin1 = math.cos(angle1), math.sin(angle1)
+    corners1 = [
+        (cx1 + (dx * cos1 - dy * sin1), cy1 + (dx * sin1 + dy * cos1))
+        for dx, dy in [(-w1//2, -h1//2), (w1//2, -h1//2), (w1//2, h1//2), (-w1//2, h1//2)]
+    ]
+    r1d.polygon(corners1, fill=(22, 20, 18, 255))
+    base = comp(base, r1_l)
+
+    # 3. Crimson square — rogue agent breaking through lower-right of perimeter
+    r2_l = layer(); r2d = ImageDraw.Draw(r2_l)
+    cx2, cy2 = 820, 400
+    w2, h2 = 220, 200
+    angle2 = math.radians(-12)
+    cos2, sin2 = math.cos(angle2), math.sin(angle2)
+    corners2 = [
+        (cx2 + (dx * cos2 - dy * sin2), cy2 + (dx * sin2 + dy * cos2))
+        for dx, dy in [(-w2//2, -h2//2), (w2//2, -h2//2), (w2//2, h2//2), (-w2//2, h2//2)]
+    ]
+    r2d.polygon(corners2, fill=(198, 32, 42, 248))
+    base = comp(base, r2_l)
+
+    # 4. Navy rectangle — safety framework / Constitution v2
+    r3_l = layer(); r3d = ImageDraw.Draw(r3_l)
+    cx3, cy3 = 185, 460
+    w3, h3 = 280, 110
+    angle3 = math.radians(10)
+    cos3, sin3 = math.cos(angle3), math.sin(angle3)
+    corners3 = [
+        (cx3 + (dx * cos3 - dy * sin3), cy3 + (dx * sin3 + dy * cos3))
+        for dx, dy in [(-w3//2, -h3//2), (w3//2, -h3//2), (w3//2, h3//2), (-w3//2, h3//2)]
+    ]
+    r3d.polygon(corners3, fill=(14, 46, 128, 240))
+    base = comp(base, r3_l)
+
+    # 5. Cadmium-yellow diagonal strip — the checklist path forward
+    band_l = layer(); bd = ImageDraw.Draw(band_l)
+    band_pts = [(120, 580), (1100, 95), (1150, 115), (170, 600)]
+    bd.polygon(band_pts, fill=(232, 192, 20, 170))
+    base = comp(base, band_l)
+
+    # 6. Small black squares — Suprematist accents
+    sq_l = layer(); sqd = ImageDraw.Draw(sq_l)
+    small_squares = [
+        (95, 85, 55, 20),    # top-left
+        (1095, 520, 45, 15), # bottom-right
+        (970, 85, 38, 25),   # top-right
+    ]
+    for sx, sy, sw, angle_deg in small_squares:
+        a = math.radians(angle_deg)
+        ca, sa = math.cos(a), math.sin(a)
+        pts = [
+            (sx + (dx * ca - dy * sa), sy + (dx * sa + dy * ca))
+            for dx, dy in [(-sw//2, -sw//2), (sw//2, -sw//2), (sw//2, sw//2), (-sw//2, sw//2)]
+        ]
+        sqd.polygon(pts, fill=(22, 20, 18, 255))
+    base = comp(base, sq_l)
+
+    # 7. Small red circle — the 2% that gets detected
+    rc_l = layer(); rcd = ImageDraw.Draw(rc_l)
+    rcd.ellipse([(1060, 155), (1110, 205)], fill=(198, 32, 42, 230))
+    base = comp(base, rc_l)
+
+    # 8. White accent rectangle — tiny signal emerging
+    wa_l = layer(); wad = ImageDraw.Draw(wa_l)
+    wa_cx, wa_cy = 310, 170
+    wa_w, wa_h = 120, 48
+    wa_ang = math.radians(-20)
+    wa_c, wa_s = math.cos(wa_ang), math.sin(wa_ang)
+    wa_pts = [
+        (wa_cx + (dx * wa_c - dy * wa_s), wa_cy + (dx * wa_s + dy * wa_c))
+        for dx, dy in [(-wa_w//2, -wa_h//2), (wa_w//2, -wa_h//2), (wa_w//2, wa_h//2), (-wa_w//2, wa_h//2)]
+    ]
+    wad.polygon(wa_pts, fill=(255, 255, 255, 210))
+    base = comp(base, wa_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24405,6 +24506,7 @@ DAYS = [
     ("2026-12-21", img_seurat_20261221,  "Index Entry",    "Georges Seurat"),
     ("2026-12-22", img_leger_20261222,   "3D & Speed",     "Fernand Léger"),
     ("2026-12-23", img_franzmarc_20261223, "Year's End",  "Franz Marc"),
+    ("2026-12-24", img_malevich_20261224,  "Safety Gap",  "Kazimir Malevich"),
 ]
 
 for date, fn, kw, artist in DAYS:

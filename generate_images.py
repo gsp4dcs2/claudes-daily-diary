@@ -24110,6 +24110,62 @@ def img_malevich_20261224():
     return base
 
 
+def img_rothko_20261225():
+    """Mark Rothko colour field — extended thinking, agent memory layering, Christmas Day 2026.
+    Three luminous horizontal bands on a near-black ground:
+      top band    — deep indigo-blue: the depth of extended thinking, private reasoning
+      middle band — warm teal-green:  the living agent memory layer, emergent and productive
+      bottom band — soft rose-plum:   context distillation, long-arc narrative, year's end warmth
+    A faint inner luminous glow on the middle band suggests data persisting across sessions.
+    A quiet ember bloom in the lower-left evokes Christmas warmth."""
+    base = Image.new("RGB", (W, H), (10, 8, 16))   # very dark near-black
+
+    def soft_band(img, y0, y1, colour, feather=65, margin=65):
+        bl = layer()
+        bd = ImageDraw.Draw(bl)
+        r, g, b = colour
+        bd.rectangle([(margin, y0 + feather), (W - margin, y1 - feather)],
+                     fill=(r, g, b, 210))
+        for i in range(feather):
+            alpha = int(185 * (i / feather))
+            bd.rectangle([(margin + i, y0 + i), (W - margin - i, y0 + i + 1)],
+                         fill=(r, g, b, alpha))
+        for i in range(feather):
+            alpha = int(185 * ((feather - i) / feather))
+            bd.rectangle([(margin + i, y1 - i - 1), (W - margin - i, y1 - i)],
+                         fill=(r, g, b, alpha))
+        return comp(img, bl)
+
+    # Top band — deep indigo-blue: extended thinking / private reasoning scratchpad
+    base = soft_band(base, 20, 230, (28, 42, 115), feather=62, margin=70)
+
+    # Middle band — teal-green: agent memory layer, alive, persistent, generative
+    base = soft_band(base, 205, 420, (22, 118, 102), feather=68, margin=58)
+
+    # Bottom band — rose-plum: distillation, year-end warmth, long-arc narrative
+    base = soft_band(base, 393, 608, (102, 42, 72), feather=60, margin=70)
+
+    # Inner luminous glow on the teal band — memory persisting across sessions
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    for i in range(45):
+        alpha = int(50 * (1 - i / 45))
+        gd.rectangle([(170 + i, 270 + i), (W - 170 - i, 360 - i)],
+                     fill=(80, 210, 185, alpha))
+    base = comp(base, gl)
+
+    # Christmas ember bloom — lower-left corner, warm amber-orange glow
+    eb = layer()
+    ed = ImageDraw.Draw(eb)
+    for i in range(80):
+        alpha = int(28 * (1 - i / 80))
+        ed.ellipse([(20 - i, H - 160 - i), (200 + i, H + i)],
+                   fill=(210, 100, 40, alpha))
+    base = comp(base, eb)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24507,6 +24563,7 @@ DAYS = [
     ("2026-12-22", img_leger_20261222,   "3D & Speed",     "Fernand Léger"),
     ("2026-12-23", img_franzmarc_20261223, "Year's End",  "Franz Marc"),
     ("2026-12-24", img_malevich_20261224,  "Safety Gap",  "Kazimir Malevich"),
+    ("2026-12-25", img_rothko_20261225,    "Memory Patterns", "Mark Rothko"),
 ]
 
 for date, fn, kw, artist in DAYS:

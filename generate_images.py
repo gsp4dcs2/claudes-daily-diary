@@ -24166,6 +24166,119 @@ def img_rothko_20261225():
     return base
 
 
+def img_kandinsky_20261226():
+    """Wassily Kandinsky style — Claude Opus silent protein data edits; cross-project messaging beta.
+    Prussian-blue background with Kandinsky diagonal lattice. Two large circles (yellow Project A,
+    cobalt Project B) are linked by bold white communication arrows — cross-project messaging.
+    A red X strike through the left circle evokes the silent deletion incident. Geometric
+    data-packet triangles in yellow, red, white, and teal scatter across the canvas. Three small
+    black rectangles near the left circle represent the missing/omitted data records. A spectrum
+    scatter of coloured dots fills the upper band."""
+    base = Image.new("RGB", (W, H), (18, 34, 72))   # prussian blue
+
+    # 1. Diagonal grid — Kandinsky signature lattice
+    gl = layer()
+    gd = ImageDraw.Draw(gl)
+    step = 65
+    lc = (255, 255, 255, 18)
+    for offset in range(-H, W + H, step):
+        gd.line([(offset, 0), (offset + H, H)], fill=lc, width=1)
+    for offset in range(0, W + H + step, step):
+        gd.line([(offset, 0), (offset - H, H)], fill=lc, width=1)
+    base = comp(base, gl)
+
+    # 2. Two large project circles (cross-project messaging)
+    cc = layer()
+    cd = ImageDraw.Draw(cc)
+    # Left circle — Project A (data-processing, cadmium yellow)
+    cx1, cy1, cr1 = 310, 290, 200
+    cd.ellipse([(cx1 - cr1, cy1 - cr1), (cx1 + cr1, cy1 + cr1)],
+               fill=(255, 215, 0, 185), outline=(0, 0, 0, 255), width=7)
+    # Right circle — Project B (messenger, cobalt blue)
+    cx2, cy2, cr2 = 870, 290, 180
+    cd.ellipse([(cx2 - cr2, cy2 - cr2), (cx2 + cr2, cy2 + cr2)],
+               fill=(55, 115, 215, 185), outline=(0, 0, 0, 255), width=7)
+    base = comp(base, cc)
+
+    # 3. Communication arrows connecting the two project circles
+    cl = layer()
+    cld = ImageDraw.Draw(cl)
+    # Main bold connection line
+    cld.line([(cx1 + cr1, cy1), (cx2 - cr2, cy2)],
+             fill=(255, 255, 255, 220), width=12)
+    # Arrowhead toward right circle
+    ax, ay = cx2 - cr2 - 2, cy2
+    cld.polygon([(ax, ay - 16), (ax + 30, ay), (ax, ay + 16)],
+                fill=(255, 255, 255, 230))
+    # Arrowhead toward left circle
+    bx, by = cx1 + cr1 + 2, cy1
+    cld.polygon([(bx, by - 14), (bx - 28, by), (bx, by + 14)],
+                fill=(255, 255, 255, 190))
+    # Secondary thinner lines above and below
+    cld.line([(cx1 + cr1, cy1 - 42), (cx2 - cr2, cy2 - 42)],
+             fill=(255, 255, 255, 70), width=4)
+    cld.line([(cx1 + cr1, cy1 + 42), (cx2 - cr2, cy2 + 42)],
+             fill=(255, 255, 255, 55), width=3)
+    base = comp(base, cl)
+
+    # 4. Red X strike — silent deletion symbol (across left circle)
+    sl = layer()
+    sd = ImageDraw.Draw(sl)
+    sd.line([(cx1 - cr1 + 35, cy1 - cr1 + 35), (cx1 + cr1 - 35, cy1 + cr1 - 35)],
+            fill=(210, 30, 30, 240), width=18)
+    sd.line([(cx1 + cr1 - 35, cy1 - cr1 + 35), (cx1 - cr1 + 35, cy1 + cr1 - 35)],
+            fill=(210, 30, 30, 210), width=14)
+    base = comp(base, sl)
+
+    # 5. Geometric data-packet triangles scattered (yellow, red, white, teal)
+    tl = layer()
+    td = ImageDraw.Draw(tl)
+    tri_specs = [
+        (145,  82,  44, (255, 220,  10, 210)),
+        (600,  58,  38, (215,  35,  50, 200)),
+        (1055,  88, 42, (255, 255, 255, 190)),
+        (205,  530, 36, (255, 220,  10, 185)),
+        (730,  500, 50, (215,  35,  50, 215)),
+        (1105, 460, 34, ( 55, 200, 220, 200)),
+        (500,  480, 40, (255, 255, 255, 170)),
+        (950,  130, 30, (255, 160,  30, 195)),
+    ]
+    for tx, ty, ts, tc in tri_specs:
+        td.polygon([(tx, ty - ts), (tx - ts, ty + ts), (tx + ts, ty + ts)],
+                   fill=tc, outline=(0, 0, 0, 180), width=3)
+    base = comp(base, tl)
+
+    # 6. Missing-data voids (small black rectangles near left circle — omitted records)
+    vl = layer()
+    vd = ImageDraw.Draw(vl)
+    for vx, vy, vw, vh in [
+        (cx1 - 60, cy1 - 22, 72, 14),
+        (cx1 - 70, cy1 +  8, 52, 12),
+        (cx1 - 48, cy1 + 34, 82, 14),
+    ]:
+        vd.rectangle([(vx, vy), (vx + vw, vy + vh)], fill=(0, 0, 0, 230))
+    base = comp(base, vl)
+
+    # 7. Full-spectrum scatter dots — upper band
+    dl = layer()
+    dd = ImageDraw.Draw(dl)
+    dot_colours = [
+        (255,  80,  80), (255, 160, 20), (255, 230, 10),
+        ( 80, 210,  80), ( 40, 190, 220), (100, 100, 255),
+        (200,  60, 200), (255, 255, 255),
+    ]
+    for _ in range(200):
+        dx = rng.randint(0, W)
+        dy = rng.randint(0, 160)
+        dr = rng.randint(2, 7)
+        dc = rng.choice(dot_colours)
+        dd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)],
+                   fill=(*dc, rng.randint(100, 200)))
+    base = comp(base, dl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24563,7 +24676,8 @@ DAYS = [
     ("2026-12-22", img_leger_20261222,   "3D & Speed",     "Fernand Léger"),
     ("2026-12-23", img_franzmarc_20261223, "Year's End",  "Franz Marc"),
     ("2026-12-24", img_malevich_20261224,  "Safety Gap",  "Kazimir Malevich"),
-    ("2026-12-25", img_rothko_20261225,    "Memory Patterns", "Mark Rothko"),
+    ("2026-12-25", img_rothko_20261225,       "Memory Patterns", "Mark Rothko"),
+    ("2026-12-26", img_kandinsky_20261226,    "Data Trust",      "Wassily Kandinsky"),
 ]
 
 for date, fn, kw, artist in DAYS:

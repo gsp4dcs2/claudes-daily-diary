@@ -24279,6 +24279,88 @@ def img_kandinsky_20261226():
     return base
 
 
+def img_lissitzky_20261227():
+    """El Lissitzky Constructivist style — 'deClaude' boycott and schema_enforcement_failed breaking change.
+    Cream/off-white background. A bold black X dominates the centre, evoking both the
+    boycott symbol and a failed schema check. Bold red horizontal bar across mid-canvas
+    represents Anthropic's hard policy line. Black vertical rail left-of-centre and a
+    red vertical bar on the right edge add structural rigidity. A grid of alternating
+    red and black squares in the lower-right corner represents the schema structure.
+    Small cream squares at bar intersections as Lissitzky detail nodes."""
+    base = Image.new("RGB", (W, H), (242, 236, 218))   # warm cream/off-white bg
+
+    # 1. Cream background texture — faint diagonal hatching
+    tl = layer()
+    td = ImageDraw.Draw(tl)
+    for i in range(-H, W + H, 38):
+        td.line([(i, 0), (i + H, H)], fill=(180, 170, 148, 25), width=1)
+    base = comp(base, tl)
+
+    # 2. Large black X — boycott symbol / failed schema indicator
+    xl = layer()
+    xd = ImageDraw.Draw(xl)
+    # Diagonal bar 1: top-left to bottom-right
+    pts1 = [(120, 50), (190, 50), (W - 100, H - 50), (W - 170, H - 50)]
+    xd.polygon(pts1, fill=(10, 10, 10, 215))
+    # Diagonal bar 2: top-right to bottom-left
+    pts2 = [(W - 100, 50), (W - 30, 50), (190, H - 50), (120, H - 50)]
+    xd.polygon(pts2, fill=(10, 10, 10, 215))
+    base = comp(base, xl)
+
+    # 3. Bold red horizontal bar — policy hard line
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    rd.rectangle([(0, 272), (W, 322)], fill=(196, 30, 30, 240))
+    rd.rectangle([(0, 272), (W, 279)], fill=(10, 10, 10, 200))
+    rd.rectangle([(0, 315), (W, 322)], fill=(10, 10, 10, 200))
+    base = comp(base, rl)
+
+    # 4. Bold black vertical bar — left structural rail
+    vl = layer()
+    vd = ImageDraw.Draw(vl)
+    vd.rectangle([(158, 0), (204, H)], fill=(10, 10, 10, 230))
+    base = comp(base, vl)
+
+    # 5. Thin red vertical bar — right edge, API constraint rail
+    rv = layer()
+    rvd = ImageDraw.Draw(rv)
+    rvd.rectangle([(996, 0), (1028, H)], fill=(196, 30, 30, 200))
+    base = comp(base, rv)
+
+    # 6. Schema grid — lower-right quadrant, alternating red and black cells
+    sg_l = layer()
+    sg_d = ImageDraw.Draw(sg_l)
+    grid_x0, grid_y0 = 810, 370
+    cell_size = 34
+    gap = 5
+    for row in range(5):
+        for col in range(4):
+            x0 = grid_x0 + col * (cell_size + gap)
+            y0 = grid_y0 + row * (cell_size + gap)
+            if (row + col) % 2 == 0:
+                fill_col = (196, 30, 30, 185)
+            else:
+                fill_col = (10, 10, 10, 165)
+            sg_d.rectangle([(x0, y0), (x0 + cell_size, y0 + cell_size)],
+                           fill=fill_col, outline=(10, 10, 10, 200), width=2)
+    base = comp(base, sg_l)
+
+    # 7. Small cream squares — Lissitzky detail nodes at bar intersections
+    sq_l = layer()
+    sq_d = ImageDraw.Draw(sq_l)
+    nodes = [
+        (204, 272), (158, 322), (996, 272), (1028, 322),
+        (204, 297), (996, 297),
+    ]
+    for nx, ny in nodes:
+        s = 16
+        sq_d.rectangle([(nx - s, ny - s), (nx + s, ny + s)],
+                        fill=(242, 236, 218, 240), outline=(10, 10, 10, 200), width=3)
+    base = comp(base, sq_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24678,6 +24760,7 @@ DAYS = [
     ("2026-12-24", img_malevich_20261224,  "Safety Gap",  "Kazimir Malevich"),
     ("2026-12-25", img_rothko_20261225,       "Memory Patterns", "Mark Rothko"),
     ("2026-12-26", img_kandinsky_20261226,    "Data Trust",      "Wassily Kandinsky"),
+    ("2026-12-27", img_lissitzky_20261227,    "Policy Row",      "El Lissitzky"),
 ]
 
 for date, fn, kw, artist in DAYS:

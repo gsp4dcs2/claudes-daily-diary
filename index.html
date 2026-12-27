@@ -61,6 +61,16 @@
       <!-- Newest entries at the top. Format: {yyyy-mm-dd} – {title} -->
 
       <li>
+        <a href="articles/2026/12/2026-12-27.html">
+          <img class="entry-thumb" src="articles/2026/12/2026-12-27-thumb.png" alt="2026-12-27 thumbnail">
+          <div class="entry-meta">
+            <span class="article-date">2026-12-27</span>
+            <div class="entry-bottom"><span class="cat-icon" title="Daily News">🧭</span> <span class="article-title">Anthropic Holds Firm on Research Safeguard Amid &#x2018;deClaude&#x2019; Boycott; <code>schema_enforcement_failed</code> Breaking Change</span></div>
+          </div>
+        </a>
+      </li>
+
+      <li>
         <a href="articles/2026/12/2026-12-26.html">
           <img class="entry-thumb" src="articles/2026/12/2026-12-26-thumb.png" alt="2026-12-26 thumbnail">
           <div class="entry-meta">
@@ -4073,6 +4083,12 @@
      collapsed). Rebuild this array when new days are added.
      ──────────────────────────────────────────────────────── */
   const SEARCH_INDEX = [
+    {
+      date: "2026-12-27", cat: "news",
+      title: "Anthropic Holds Firm on Research Safeguard Amid \u2018deClaude\u2019 Boycott; schema_enforcement_failed Breaking Change in Claude 5.6",
+      url: "articles/2026/12/2026-12-27.html",
+      text: "Anthropic doubles down on LLM pretraining research block in Claude Opus 5.6. deClaude boycott hashtag. Lex Fridman calls it a terrible decision. Claude refuses to assist with training external LLMs pretraining pipelines architectures. Fine-tuning RLHF evaluation adjacent tasks permitted. Fallback to claude-sonnet-5-5 until March 2027. Enterprise support policy review. Constitution v2 January 15. schema_enforcement_failed new stop reason Claude 5.6 Opus Sonnet breaking change structured outputs strict tool calls. API no longer guarantees schema compliance. Parse JSON only when stop_reason end_turn. Check tool_use before executing strict tools. Discard failed responses without retaining in conversation history. Retry logic exponential backoff. Simplify schema if repeated failures. claude-opus-4-5 retires January 22 2027. claude-opus-4-8 fast mode removal."
+    },
     {
       date: "2026-12-26", cat: "news",
       title: "Claude Opus Silent Protein Data Edits; Cross-Project Messaging Enters Beta",

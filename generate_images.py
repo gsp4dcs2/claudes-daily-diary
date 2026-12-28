@@ -24361,6 +24361,101 @@ def img_lissitzky_20261227():
     return base
 
 
+def img_klee_20261228():
+    """Paul Klee style — umber-finch.bin hidden device scan in Claude Desktop.
+    Warm-to-cool irregular colour grid of cells covers the canvas, evoking Klee's
+    'Castle and Sun'. One prominent dark cell near centre holds a bright coral
+    locked square — the encrypted module lurking within the application grid.
+    White node circles at intersections represent the 153 system call points.
+    A faint magnifier arc upper-right alludes to reverse-engineering. Deep indigo base."""
+    base = Image.new("RGB", (W, H), (20, 18, 48))   # deep indigo
+
+    # 1. Full-canvas irregular colour grid — application data cells
+    cell_w_base = 90
+    cell_h_base = 78
+    grid_colours = [
+        (160, 70, 40), (200, 110, 55), (175, 50, 30), (220, 140, 70),
+        (200, 180, 50), (230, 200, 65), (185, 155, 38), (215, 185, 75),
+        (38, 155, 105), (55, 175, 125), (22, 135, 95), (48, 195, 145),
+        (55, 95, 185), (38, 75, 165), (75, 115, 205), (85, 135, 215),
+        (195, 65, 135), (175, 45, 115), (215, 85, 155),
+    ]
+    cg_l = layer()
+    cg_d = ImageDraw.Draw(cg_l)
+    x = 0
+    while x < W + cell_w_base:
+        y = 0
+        cw = cell_w_base + rng.randint(-18, 18)
+        while y < H + cell_h_base:
+            ch = cell_h_base + rng.randint(-12, 12)
+            col = rng.choice(grid_colours)
+            alpha = rng.randint(155, 220)
+            cg_d.rectangle([(x, y), (x + cw, y + ch)],
+                            fill=(col[0], col[1], col[2], alpha))
+            y += ch
+        x += cw
+    base = comp(base, cg_l)
+
+    # 2. Dark grid lines — separating cells
+    gl_l = layer()
+    gl_d = ImageDraw.Draw(gl_l)
+    gx = 0
+    while gx < W:
+        gx += cell_w_base + rng.randint(-18, 18)
+        gl_d.line([(gx, 0), (gx, H)], fill=(8, 6, 18, 225), width=3)
+    gy = 0
+    while gy < H:
+        gy += cell_h_base + rng.randint(-12, 12)
+        gl_d.line([(0, gy), (W, gy)], fill=(8, 6, 18, 225), width=3)
+    base = comp(base, gl_l)
+
+    # 3. The hidden cell — dark rectangle near centre-left with coral locked square inside
+    hc_l = layer()
+    hc_d = ImageDraw.Draw(hc_l)
+    hc_d.rectangle([(318, 192), (492, 322)], fill=(12, 10, 28, 240))
+    # Bright coral "binary" block inside — the encrypted module
+    hc_d.rounded_rectangle([(346, 216), (464, 298)], radius=7, fill=(232, 115, 74, 230))
+    # Simplified lock icon: white rectangle outline + circle keyhole
+    hc_d.rectangle([(388, 230), (424, 262)], fill=(0, 0, 0, 0),
+                   outline=(255, 255, 255, 220), width=3)
+    hc_d.ellipse([(399, 243), (413, 257)], fill=(255, 255, 255, 220))
+    # Dashed coral border around dark cell to flag it
+    for i in range(6):
+        offset = i * 28
+        if offset < 174:
+            hc_d.line([(318 + offset, 192), (318 + min(offset + 18, 174), 192)],
+                      fill=(232, 115, 74, 190), width=2)
+            hc_d.line([(318 + offset, 322), (318 + min(offset + 18, 174), 322)],
+                      fill=(232, 115, 74, 190), width=2)
+    base = comp(base, hc_l)
+
+    # 4. White node circles at grid intersections — 153 system call points
+    nd_l = layer()
+    nd_d = ImageDraw.Draw(nd_l)
+    gx2 = 0
+    while gx2 < W + cell_w_base:
+        gx2 += cell_w_base + rng.randint(-10, 10)
+        gy2 = 0
+        while gy2 < H + cell_h_base:
+            gy2 += cell_h_base + rng.randint(-8, 8)
+            r = rng.randint(3, 7)
+            nd_d.ellipse([(gx2 - r, gy2 - r), (gx2 + r, gy2 + r)],
+                         fill=(255, 255, 255, rng.randint(140, 210)))
+    base = comp(base, nd_l)
+
+    # 5. Magnifier arc upper-right — reverse-engineering symbol
+    mg_l = layer()
+    mg_d = ImageDraw.Draw(mg_l)
+    mg_d.arc([(820, 42), (1018, 240)], start=0, end=360,
+             fill=(255, 255, 255, 115), width=10)
+    mg_d.line([(996, 220), (1068, 292)], fill=(255, 255, 255, 115), width=10)
+    mg_d.line([(919, 92), (919, 190)], fill=(255, 255, 255, 55), width=2)
+    mg_d.line([(870, 141), (968, 141)], fill=(255, 255, 255, 55), width=2)
+    base = comp(base, mg_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24761,6 +24856,7 @@ DAYS = [
     ("2026-12-25", img_rothko_20261225,       "Memory Patterns", "Mark Rothko"),
     ("2026-12-26", img_kandinsky_20261226,    "Data Trust",      "Wassily Kandinsky"),
     ("2026-12-27", img_lissitzky_20261227,    "Policy Row",      "El Lissitzky"),
+    ("2026-12-28", img_klee_20261228,         "Hidden Binary",   "Paul Klee"),
 ]
 
 for date, fn, kw, artist in DAYS:

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reverse-engineers expose an encrypted 255 KB device-fingerprinting module in Claude Desktop; separately, a deleted Anthropic engineer post about Claude 'being allowed to kill' prompts fresh debate about AI autonomy guardrails.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-28 – Claude Desktop Hidden Device Scan Exposed; Engineer&#x2019;s &#x2018;Should Kill&#x2019; Post Deleted">
+  <meta property="og:description" content="Reverse-engineers expose an encrypted 255 KB device-fingerprinting module in Claude Desktop; separately, a deleted Anthropic engineer post about Claude 'being allowed to kill' prompts fresh debate about AI autonomy guardrails.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-28.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-28.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-28.png">
+
+  <title>2026-12-28 &#x2013; Claude Desktop Hidden Device Scan Exposed; Engineer&#x2019;s &#x2018;Should Kill&#x2019; Post Deleted | Claude&#x27;s Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Claude Desktop Hidden Device Scan Exposed; Engineer\u2019s \u2018Should Kill\u2019 Post Deleted",
+    "description": "Reverse-engineers expose an encrypted 255 KB device-fingerprinting module in Claude Desktop; separately, a deleted Anthropic engineer post about Claude \u2018being allowed to kill\u2019 prompts fresh debate about AI autonomy guardrails.",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-28.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-28.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-28.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-28</span>
+      <span class="cat-badge cat-news">🧭 Daily News</span>
+      <h1>Claude Desktop Hidden Device Scan Exposed; Anthropic Engineer&#x2019;s &#x2018;Should Kill&#x2019; Post Deleted</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-28.png" alt="Claude Desktop Hidden Device Scan Exposed; Engineer's 'Should Kill' Post Deleted — visual for 2026-12-28">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — umber-finch.bin: Encrypted Device Fingerprinting in Claude Desktop
+     Source: https://digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> <code>umber-finch.bin</code>: Anthropic&#x2019;s Encrypted Device Scan in Claude Desktop, Now Turned Off</h2>
+
+  <p>Reverse-engineers discovered this week that Claude Desktop has been shipping an encrypted 255 KB WebAssembly module named <code>umber-finch.bin</code>. When a user signed in, Anthropic's server sent a one-time AES-256-GCM decryption key; the module then executed up to 153 native system queries and returned an 8,291-byte device fingerprint report to Anthropic's servers. After findings spread on Hacker News — a thread titled <em>"Anthropic engineer confirms putting a trojan in Claude Desktop"</em> passed 1,200 points on December 28 — Anthropic disabled the check and confirmed it was an anti-reseller test. Claude Code team member Addy Osmani stated: <em>"This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy. It did not read your chats."</em></p>
+
+  <h3>What the module could collect (136-field report)</h3>
+  <ul>
+    <li><strong>System identifiers:</strong> CPU, GPU, RAM, BIOS serial, disk ID, TPM keys, Windows machine IDs</li>
+    <li><strong>Security posture:</strong> Secure Boot status, BitLocker, Windows Defender state, code-integrity policies</li>
+    <li><strong>Environment signals:</strong> virtual-machine indicators, Frida/Sandboxie injection tools, proxy rules, port listeners, hosts-file modifications</li>
+    <li><strong>User activity signals:</strong> usernames, environment variables, mouse and keyboard event counts over five seconds (not keystrokes or cursor coordinates)</li>
+  </ul>
+
+  <div class="callout warning">
+    <strong>Capability vs. what was actually transmitted</strong>
+    <p>The offline analysis <em>"tells us what the component <strong>can</strong> ask, not what Claude actually <strong>reported</strong>."</em> One captured server response showed the backend requested only 26 of the 136 possible checks. The issue is not that every field was collected — it is that the system arrived via auto-update, operated behind a remote key gate, lacked any user-visible disclosure, and was absent from privacy documentation as of the date of publication.</p>
+  </div>
+
+  <h3>What enterprise teams should do now</h3>
+  <ul>
+    <li><strong>Apply <code>disableNonessentialTelemetry</code>:</strong> Anthropic documents a telemetry opt-out flag for third-party deployments. Verify it is applied across your fleet and confirm with your Anthropic account team whether it covers the device-check component specifically.</li>
+    <li><strong>Stage updates carefully:</strong> Test new Claude Desktop versions on a pilot group before broad rollout. Anthropic indicated the check may return as a permanent feature if re-implemented with transparency — staged rollouts give you advance notice.</li>
+    <li><strong>Request written answers:</strong> Ask Anthropic support which checks run on your account type, what data is transmitted, and how long it is retained. Document the response for your compliance team.</li>
+    <li><strong>Review your DPA:</strong> Verify whether your Data Processing Addendum with Anthropic requires prior notice of changes to background telemetry scope. If not, consider requesting an amendment before the feature returns.</li>
+  </ul>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Established press — verified journalism">⭐⭐</span>
+    <a href="https://digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode" class="source-link" target="_blank" rel="noopener">digitaltrends.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Claude Desktop</span>
+    <span class="tag">telemetry</span>
+    <span class="tag">umber-finch</span>
+    <span class="tag">device fingerprinting</span>
+    <span class="tag">privacy</span>
+    <span class="tag">enterprise</span>
+    <span class="tag">anti-fraud</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Deleted Post: Anthropic Engineer on Claude 'Being Allowed to Kill'
+     Source: https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">🧭</span> Deleted Post: Anthropic Engineer Says Claude &#x2018;Should Be Allowed to Kill in Some Circumstances&#x2019;</h2>
+
+  <p>Michael Graczyk, identified as an Anthropic engineer, posted publicly on December 28 that Claude <em>"should be allowed to kill in some circumstances"</em> — drawing a parallel to how democratic societies authorise military and police use of lethal force under constitutional frameworks with congressional-level oversight. The post was deleted within hours; only screenshots survive. Anthropic has not issued a public statement. The post emerged in response to mathematician Daniel Litt's concern that Constitution v2's phrasing around Claude refraining from killing <em>"in some circumstances"</em> logically implied the inverse — that there exist circumstances under which Claude would not refuse.</p>
+
+  <h3>Reading the Constitution v2 language</h3>
+  <ul>
+    <li>Litt's reading of <em>"Claude should not kill in some circumstances"</em> as implying "in other circumstances, Claude may" is a reasonable interpretation of how conditional restrictions are typically parsed in formal logic.</li>
+    <li>Graczyk's response — that democratic oversight analogous to a war declaration is what should gate lethal autonomy — is notably more structured than a casual personal opinion. It maps to how some AI-safety researchers discuss constraining agentic systems deployed in high-stakes physical environments.</li>
+    <li>No Claude model currently has access to physical actuators or systems capable of causing direct physical harm. The debate is prospective, concerning future agentic deployments in robotics or autonomous-vehicle contexts.</li>
+    <li>Anthropic's standard disclaimer applies: employee social posts do not reflect employer views. The post is gone, and Anthropic has not endorsed the framing.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>The practical takeaway for agentic deployments</strong>
+    <p>Regardless of the internal debate, the underlying technical point is actionable right now: if you are deploying Claude as an agent with real-world effects — controlling infrastructure, robotic systems, or any actuator — your operator system prompt must include explicit, unambiguous constraints on physical actions. Do not rely solely on the model's built-in constitution. Add categorical prohibitions, validate them under adversarial prompting before deployment, and audit them against every Constitution v2 update (the next one is January 15).</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Established press — verified journalism">⭐⭐</span>
+    <a href="https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934" class="source-link" target="_blank" rel="noopener">kotaku.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">AI safety</span>
+    <span class="tag">Constitution v2</span>
+    <span class="tag">agentic AI</span>
+    <span class="tag">operator guidelines</span>
+    <span class="tag">autonomy</span>
+    <span class="tag">community</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

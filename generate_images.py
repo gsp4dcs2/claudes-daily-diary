@@ -24456,6 +24456,104 @@ def img_klee_20261228():
     return base
 
 
+def img_mondrian_20261229():
+    """Piet Mondrian De Stijl style — Anthropic data-deletion response theme.
+    A clean off-white canvas partitioned by bold black and yellow grid lines,
+    evoking a data inventory being cleared cell by cell. Several prominent
+    coloured rectangles (red, blue) represent the device-check fields that
+    were collected; a row of white cells near the top signals the deletion
+    sweep — emptied cells replacing what was held. Thin coral hairlines
+    underline the deletion row as a visual marker of the cleanup in progress."""
+    base = Image.new("RGB", (W, H), (248, 243, 230))   # warm off-white De Stijl ground
+
+    YELLOW = (255, 210, 0)
+    RED    = (210, 32, 32)
+    BLUE   = (22, 68, 196)
+    BLACK  = (14, 14, 14)
+    CORAL  = (232, 115, 74)
+
+    # 1. Vertical dividers
+    col_x = [0, 160, 340, 530, 700, 870, 1050, W]
+    # 2. Horizontal dividers — top band is the "deletion row"
+    row_y = [0, 90, 220, 360, 480, H]
+    band_w = 18
+
+    draw = ImageDraw.Draw(base)
+    for gx in col_x[1:-1]:
+        draw.rectangle([(gx - band_w // 2, 0), (gx + band_w // 2, H)], fill=YELLOW)
+    for gy in row_y[1:-1]:
+        draw.rectangle([(0, gy - band_w // 2), (W, gy + band_w // 2)], fill=YELLOW)
+
+    # 3. Coloured cell fills — data fields that were collected
+    half = band_w // 2
+    inset = half + 2
+    colored_cells = [
+        # (col_index, row_index, colour) — rows 1-4 represent data records
+        (0, 1, RED),   (2, 1, BLUE),  (4, 1, RED),   (6, 1, BLUE),
+        (1, 2, BLUE),  (3, 2, RED),   (5, 2, BLUE),
+        (0, 3, RED),   (2, 3, BLUE),  (4, 3, RED),   (6, 3, BLUE),
+        (1, 4, BLUE),  (3, 4, RED),   (5, 4, BLUE),
+    ]
+    for ci, ri, col in colored_cells:
+        if ci < len(col_x) - 1 and ri < len(row_y) - 1:
+            x0 = col_x[ci] + half + inset
+            y0 = row_y[ri] + half + inset
+            x1 = col_x[ci + 1] - half - inset
+            y1 = row_y[ri + 1] - half - inset
+            if x1 > x0 and y1 > y0:
+                draw.rectangle([(x0, y0), (x1, y1)], fill=col)
+
+    # 4. Deletion row (row 0) — white cells replacing filled ones
+    del_layer = layer()
+    dd = ImageDraw.Draw(del_layer)
+    for ci in range(len(col_x) - 1):
+        x0 = col_x[ci] + half + inset
+        y0 = row_y[0] + half + inset
+        x1 = col_x[ci + 1] - half - inset
+        y1 = row_y[1] - half - inset
+        if x1 > x0 and y1 > y0:
+            # Mostly white (emptied), alternating with very faint coral tint
+            tint = (255, 240, 232, 200) if ci % 2 == 0 else (255, 255, 255, 230)
+            dd.rectangle([(x0, y0), (x1, y1)], fill=tint)
+    base = comp(base, del_layer)
+
+    # 5. Coral hairlines marking the deletion sweep beneath the top band
+    coral_layer = layer()
+    cd = ImageDraw.Draw(coral_layer)
+    for offset in range(3):
+        y_line = row_y[1] + half + 6 + offset * 5
+        cd.line([(0, y_line), (W, y_line)], fill=(CORAL[0], CORAL[1], CORAL[2], 160 - offset * 40), width=2)
+    base = comp(base, coral_layer)
+
+    # 6. Bold black outlines along grid lines
+    draw2 = ImageDraw.Draw(base)
+    lw = 3
+    for gx in col_x[1:-1]:
+        draw2.line([(gx - half, 0), (gx - half, H)], fill=BLACK, width=lw)
+        draw2.line([(gx + half, 0), (gx + half, H)], fill=BLACK, width=lw)
+    for gy in row_y[1:-1]:
+        draw2.line([(0, gy - half), (W, gy - half)], fill=BLACK, width=lw)
+        draw2.line([(0, gy + half), (W, gy + half)], fill=BLACK, width=lw)
+
+    # 7. Small accent squares at selected intersections
+    accent_layer = layer()
+    ad = ImageDraw.Draw(accent_layer)
+    accent_pts = [
+        (col_x[2], row_y[2]), (col_x[5], row_y[1]),
+        (col_x[4], row_y[3]), (col_x[1], row_y[4]),
+        (col_x[6], row_y[2]), (col_x[3], row_y[1]),
+    ]
+    for ax, ay in accent_pts:
+        sz = 13
+        ad.rectangle([(ax - sz, ay - sz), (ax + sz, ay + sz)],
+                     fill=(255, 255, 255, 200))
+        ad.rectangle([(ax - 5, ay - 5), (ax + 5, ay + 5)],
+                     fill=(255, 210, 0, 230))
+    base = comp(base, accent_layer)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24857,6 +24955,7 @@ DAYS = [
     ("2026-12-26", img_kandinsky_20261226,    "Data Trust",      "Wassily Kandinsky"),
     ("2026-12-27", img_lissitzky_20261227,    "Policy Row",      "El Lissitzky"),
     ("2026-12-28", img_klee_20261228,         "Hidden Binary",   "Paul Klee"),
+    ("2026-12-29", img_mondrian_20261229,     "Data Deleted",    "Piet Mondrian"),
 ]
 
 for date, fn, kw, artist in DAYS:

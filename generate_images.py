@@ -24554,6 +24554,131 @@ def img_mondrian_20261229():
     return base
 
 
+def img_calder_20261230():
+    """Alexander Calder mobile style — year-in-review / balance of 2026 milestones.
+    Off-white canvas with a hierarchical mobile structure: a long horizontal spine
+    suspended from a central pivot, three descending tiers of arms, and twelve
+    primary-coloured shapes (one per month of 2026) hanging at the wire tips.
+    Red discs, blue rectangles, and yellow circles alternate across the tiers,
+    evoking the balanced interplay of milestones — IPO, model launches, platform
+    growth — that defined the year. Thin black wire lines and small pivot dots
+    at every junction give the classic Calder studio-mobile feel."""
+    base = Image.new("RGB", (W, H), (248, 246, 240))   # warm off-white Calder canvas
+
+    RED    = (210, 32,  32,  255)
+    BLUE   = (22,  68,  196, 255)
+    YELLOW = (225, 185, 0,   255)
+    GREEN  = (15,  140, 70,  255)
+    BLACK  = (14,  14,  14,  255)
+
+    # ── 1. Mobile wire structure ────────────────────────────────────────────
+    wl = layer()
+    wd = ImageDraw.Draw(wl)
+
+    # Ceiling wire — from top-centre down to main spine midpoint
+    wd.line([(600, 0), (600, 100)], fill=BLACK, width=4)
+
+    # Main horizontal spine (Tier 1)
+    wd.line([(180, 100), (1020, 100)], fill=BLACK, width=3)
+
+    # Tier-1 → Tier-2 drop wires (four sub-pivots)
+    drop_x = [200, 450, 750, 1000]
+    tier2_y = 220
+    for dx in drop_x:
+        wd.line([(dx, 100), (dx, tier2_y)], fill=BLACK, width=2)
+
+    # Tier-2 horizontal arms
+    # Left pair
+    wd.line([(130, tier2_y), (270, tier2_y)], fill=BLACK, width=2)
+    # Left-centre pair
+    wd.line([(380, tier2_y), (520, tier2_y)], fill=BLACK, width=2)
+    # Right-centre pair
+    wd.line([(670, tier2_y), (830, tier2_y)], fill=BLACK, width=2)
+    # Right pair
+    wd.line([(920, tier2_y), (1080, tier2_y)], fill=BLACK, width=2)
+
+    # Tier-2 → Tier-3 drop wires (shape attachment wires)
+    tier3_y_map = {
+        130: 340,  270: 380,
+        380: 350,  520: 390,
+        670: 345,  830: 385,
+        920: 355,  1080: 395,
+    }
+    for tx, ty in tier3_y_map.items():
+        wd.line([(tx, tier2_y), (tx, ty)], fill=BLACK, width=2)
+
+    # Four more shapes on extra drop wires from spine
+    extra_drops = [(600, 100, 480)]  # (x_on_spine, y_start, y_end)
+    for ex, ey_s, ey_e in extra_drops:
+        wd.line([(ex, ey_s), (ex, ey_e)], fill=BLACK, width=2)
+
+    # Tier-3 mini horizontal arms for bottom shapes
+    wd.line([(540, 480), (660, 480)], fill=BLACK, width=2)
+    for bx in [540, 660]:
+        wd.line([(bx, 480), (bx, 560)], fill=BLACK, width=2)
+
+    base = comp(base, wl)
+
+    # ── 2. Twelve primary-coloured shapes (one per month) ─────────────────
+    # Format: (x, y, radius, shape_type, colour)
+    shapes = [
+        # Tier-3 endpoints
+        (130,  340, 44, 'disc',  RED),
+        (270,  380, 38, 'rect',  BLUE),
+        (380,  350, 42, 'disc',  YELLOW),
+        (520,  390, 36, 'rect',  RED),
+        (670,  345, 46, 'disc',  BLUE),
+        (830,  385, 40, 'rect',  YELLOW),
+        (920,  355, 38, 'disc',  GREEN),
+        (1080, 395, 42, 'rect',  RED),
+        # Bottom tier (mini arms below spine drop)
+        (540,  560, 34, 'disc',  BLUE),
+        (660,  560, 34, 'rect',  YELLOW),
+        # Two extra shapes hanging from outer spine ends
+        (180,  210, 28, 'disc',  YELLOW),
+        (1020, 210, 28, 'disc',  BLUE),
+    ]
+
+    for sx, sy, sr, stype, scol in shapes:
+        sl = layer()
+        sd = ImageDraw.Draw(sl)
+        if stype == 'disc':
+            sd.ellipse([(sx - sr, sy - sr), (sx + sr, sy + sr)], fill=scol)
+        else:
+            # Calder rectangle — wider than tall
+            sd.rectangle([(sx - sr, sy - sr // 2), (sx + sr, sy + sr // 2)], fill=scol)
+        base = comp(base, sl)
+
+    # ── 3. Pivot dots at every wire junction ──────────────────────────────
+    pivot_layer = layer()
+    pd = ImageDraw.Draw(pivot_layer)
+    pivots = [
+        (600, 100),
+        (200, 100), (450, 100), (750, 100), (1000, 100),
+        (130, tier2_y), (270, tier2_y),
+        (380, tier2_y), (520, tier2_y),
+        (670, tier2_y), (830, tier2_y),
+        (920, tier2_y), (1080, tier2_y),
+        (600, 480), (540, 480), (660, 480),
+    ]
+    for px, py in pivots:
+        pd.ellipse([(px - 7, py - 7), (px + 7, py + 7)], fill=BLACK)
+    base = comp(pivot_layer, base)
+
+    # ── 4. Faint coral ground-shadow under each hanging shape ─────────────
+    shadow_layer = layer()
+    shd = ImageDraw.Draw(shadow_layer)
+    for sx, sy, sr, _, _ in shapes:
+        # Very soft elliptical shadow just below shape
+        shd.ellipse(
+            [(sx - sr, sy + sr + 4), (sx + sr, sy + sr + 14)],
+            fill=(232, 115, 74, 40),
+        )
+    base = comp(base, shadow_layer)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -24956,6 +25081,7 @@ DAYS = [
     ("2026-12-27", img_lissitzky_20261227,    "Policy Row",      "El Lissitzky"),
     ("2026-12-28", img_klee_20261228,         "Hidden Binary",   "Paul Klee"),
     ("2026-12-29", img_mondrian_20261229,     "Data Deleted",    "Piet Mondrian"),
+    ("2026-12-30", img_calder_20261230,       "Year in Review",  "Alexander Calder"),
 ]
 
 for date, fn, kw, artist in DAYS:

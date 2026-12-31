@@ -24679,6 +24679,115 @@ def img_calder_20261230():
     return base
 
 
+def img_balla_20261231():
+    """Giacomo Balla Futurist style — New Year's Eve 2026 → 2027 kinetic leap.
+    Near-black background, explosive radiating planes from bottom-centre
+    (firework launch point) and upper-right, soaring velocity arcs, concentric
+    burst rings, and a dense particle scatter — the visual energy of a year turning."""
+    base = Image.new("RGB", (W, H), (8, 8, 16))   # near-black New Year's night
+
+    # 1. Radiating colour planes from bottom-centre — firework / year-end burst
+    vp = (600, 580)
+    plane_cols = [
+        (220, 55, 30, 72),   # vermilion
+        (230, 160, 0, 68),   # golden yellow
+        (20, 90, 220, 75),   # electric blue
+        (190, 220, 20, 62),  # acid green
+        (200, 40, 200, 58),  # violet
+        (220, 100, 0, 65),   # orange
+        (60, 220, 210, 60),  # cyan
+        (255, 255, 100, 55), # pale yellow
+    ]
+    for i, col in enumerate(plane_cols):
+        angle = math.radians(200 + i * 20)
+        spread = math.radians(10)
+        pts = [(vp[0], vp[1])]
+        for a in [angle - spread, angle, angle + spread]:
+            pts.append((vp[0] + int(math.cos(a) * 1500),
+                         vp[1] + int(math.sin(a) * 1500)))
+        pl = layer()
+        pd = ImageDraw.Draw(pl)
+        pd.polygon(pts, fill=col)
+        base = comp(base, pl)
+
+    # 2. Second radiating burst from upper-right corner
+    vp2 = (1050, 80)
+    for i, col in enumerate(plane_cols[:5]):
+        angle = math.radians(90 + i * 25)
+        spread = math.radians(12)
+        pts = [(vp2[0], vp2[1])]
+        for a in [angle - spread, angle, angle + spread]:
+            pts.append((vp2[0] + int(math.cos(a) * 1200),
+                         vp2[1] + int(math.sin(a) * 1200)))
+        pl = layer()
+        pd = ImageDraw.Draw(pl)
+        pd.polygon(pts, fill=col)
+        base = comp(base, pl)
+
+    # 3. Bold velocity arcs — year transitioning into 2027
+    ml = layer()
+    md = ImageDraw.Draw(ml)
+    arc_data = [
+        (100,  50,  500, 380, 160, 300, (220,  55,  30, 185), 5),
+        (280,  20,  720, 340, 150, 290, (230, 160,   0, 175), 4),
+        (500,  80,  980, 460, 170, 320, ( 20,  90, 220, 185), 5),
+        (700,  30, 1180, 420, 155, 310, (190, 220,  20, 160), 4),
+        ( 80, 320,  580, 590, 230, 310, (200,  40, 200, 165), 4),
+        (620, 280, 1150, 580, 220, 325, (220, 100,   0, 170), 4),
+    ]
+    for x0, y0, x1, y1, sa, ea, col, w in arc_data:
+        md.arc([(x0, y0), (x1, y1)], start=sa, end=ea, fill=col, width=w)
+    base = comp(base, ml)
+
+    # 4. Concentric burst rings from canvas centre-upper
+    cx, cy = W // 2, 310
+    rl = layer()
+    rd = ImageDraw.Draw(rl)
+    ring_cols = [
+        (220, 55, 30, 95), (230, 160, 0, 85), (20, 90, 220, 90),
+        (190, 220, 20, 78), (200, 40, 200, 72), (255, 255, 255, 60),
+    ]
+    for i, col in enumerate(ring_cols):
+        r = 50 + i * 65
+        rd.ellipse([(cx - r, cy - r), (cx + r, cy + r)], outline=col, width=3)
+    base = comp(base, rl)
+
+    # 5. Bright primary anchors — geometric Futurist force nodes
+    al = layer()
+    ad = ImageDraw.Draw(al)
+    # Red triangle — left thrust
+    ad.polygon([(40, 200), (200, 200), (120, 350)], fill=(220, 30, 20, 240))
+    # Blue circle — upper-right
+    ad.ellipse([(950, 50), (1100, 200)], fill=(20, 85, 220, 240))
+    # Green diamond — lower-right
+    ad.polygon([(1070, 450), (1140, 520), (1070, 590), (1000, 520)],
+               fill=(155, 215, 15, 230))
+    # Yellow horizontal bar — mid-left energy streak
+    ad.rectangle([(0, 290), (220, 302)], fill=(225, 185, 0, 220))
+    # White central flash — zero-hour moment
+    ad.ellipse([(cx - 25, cy - 25), (cx + 25, cy + 25)],
+               fill=(255, 255, 255, 220))
+    base = comp(base, al)
+
+    # 6. Firework particle scatter — kinetic New Year energy
+    dl = layer()
+    dd = ImageDraw.Draw(dl)
+    dot_cols = [
+        (220, 55,  30, 165), (230, 160,   0, 155), ( 20,  90, 220, 155),
+        (190, 220,  20, 150), (255, 255, 255, 130), (200,  40, 200, 155),
+        (255, 215,   0, 145), ( 60, 220, 210, 140),
+    ]
+    for _ in range(240):
+        dx = rng.randint(0, W)
+        dy = rng.randint(0, H)
+        dr = rng.randint(1, 5)
+        dc = dot_cols[rng.randint(0, len(dot_cols) - 1)]
+        dd.ellipse([(dx - dr, dy - dr), (dx + dr, dy + dr)], fill=dc)
+    base = comp(base, dl)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -25082,6 +25191,7 @@ DAYS = [
     ("2026-12-28", img_klee_20261228,         "Hidden Binary",   "Paul Klee"),
     ("2026-12-29", img_mondrian_20261229,     "Data Deleted",    "Piet Mondrian"),
     ("2026-12-30", img_calder_20261230,       "Year in Review",  "Alexander Calder"),
+    ("2026-12-31", img_balla_20261231,        "New Year Ready",  "Giacomo Balla"),
 ]
 
 for date, fn, kw, artist in DAYS:

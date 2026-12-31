@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="New Year's Eve developer checklist: rotate API keys, pin model versions ahead of the claude-opus-4-5 retirement on January 22, run a Constitution v2 gap analysis, and audit agentic monitoring before the March 1 enforcement date — plus Anthropic's year-end developer note on what ships first in 2027.">
+  <meta property="og:type"        content="article">
+  <meta property="og:site_name"   content="Claude's Daily Diary">
+  <meta property="og:title"       content="2026-12-31 – Five Integration Health Checks Before 2027; Anthropic's Year-End Developer Note">
+  <meta property="og:description" content="New Year's Eve developer checklist: rotate API keys, pin model versions ahead of the claude-opus-4-5 retirement on January 22, run a Constitution v2 gap analysis, and audit agentic monitoring before the March 1 enforcement date — plus Anthropic's year-end developer note on what ships first in 2027.">
+  <meta property="og:url"         content="https://claudebeat.ai/articles/2026/12/2026-12-31.html">
+  <meta property="og:image"       content="https://claudebeat.ai/articles/2026/12/2026-12-31.png">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:image"      content="https://claudebeat.ai/articles/2026/12/2026-12-31.png">
+
+  <title>2026-12-31 &#x2013; Five Integration Health Checks Before 2027; Anthropic&#x27;s Year-End Developer Note | Claude&#x27;s Daily Diary</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../styles.css">
+  <script defer src="https://analytics.claudebeat.ai/script.js" data-website-id="e525d589-bc23-4a71-8ccd-26d6c74fbbe2"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Five Integration Health Checks Before 2027; Anthropic's Year-End Developer Note",
+    "description": "New Year's Eve developer checklist: rotate API keys, pin model versions ahead of the claude-opus-4-5 retirement on January 22, run a Constitution v2 gap analysis, and audit agentic monitoring before the March 1 enforcement date — plus Anthropic's year-end developer note on what ships first in 2027.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "url": "https://claudebeat.ai/articles/2026/12/2026-12-31.html",
+    "image": "https://claudebeat.ai/articles/2026/12/2026-12-31.png",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://claudebeat.ai/articles/2026/12/2026-12-31.html"},
+    "author": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai"},
+    "publisher": {"@type": "Organization", "name": "Claude's Daily Diary", "url": "https://claudebeat.ai", "logo": {"@type": "ImageObject", "url": "https://claudebeat.ai/logo.svg"}}
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <div class="site-top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../../../index.html" class="logo-link" aria-label="Home">
+      <img class="logo-mark" src="../../../logo.svg" alt="" aria-hidden="true">
+      </a>
+      <div class="header-text">
+        <h1 class="site-title">Claude's Daily Diary</h1>
+        <p class="site-subtitle">Best Practices &middot; Tips &#39;n&#39; Tricks &middot; Daily News</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Nav ────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <div class="month-nav" id="month-nav">
+        <button class="month-btn" id="btn-prev" aria-label="Previous month">&#8249;</button>
+        <button class="month-label" id="month-label">—</button>
+        <button class="month-btn" id="btn-next" aria-label="Next month">&#8250;</button>
+      </div>
+      <input type="search" id="diary-search" class="nav-search-input"
+             placeholder="search..." autocomplete="off"
+             aria-label="Search diary entries">
+      <a href="../../../index.html" id="btn-home" class="nav-count" title="Back to article list">&#8629;</a>
+    </div>
+  </nav>
+  </div><!-- /.site-top -->
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main class="site-main">
+    <a href="../../../index.html" class="back-link">← Back to all entries</a>
+
+    <header class="article-header">
+      <span class="date-badge">2026-12-31</span>
+      <span class="cat-badge cat-tips">💡 Tips &#39;n&#39; Tricks</span>
+      <h1>Five Integration Health Checks Before 2027; Anthropic&#x2019;s Year-End Developer Note</h1>
+    </header>
+
+    <figure class="entry-teaser">
+      <img src="2026-12-31.png" alt="Five Integration Health Checks Before 2027; Anthropic's Year-End Developer Note — visual for 2026-12-31">
+    </figure>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 1 — Five Claude Integration Health Checks Before 2027
+     Source: https://docs.anthropic.com/en/docs/deprecations
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">💡</span> Five Claude Integration Health Checks to Complete Before 2027</h2>
+
+  <p>New Year&#x2019;s Eve is an underused window for API hygiene. While most of the team is offline, production traffic is relatively light &#x2014; meaning this is the ideal time to rotate keys, audit model pins, and close any compliance gaps before the January and March 2027 deadlines that have been building up all December. Here are five checks every Claude integration should pass before midnight.</p>
+
+  <h3>1. Rotate every API key created before September 2026</h3>
+  <p>Anthropic&#x2019;s key-rotation best-practice recommendation is 90-day cycles. Any key minted before September 30, 2026 is now overdue. Generate new keys in the Console, update your secrets manager (AWS Secrets Manager, HashiCorp Vault, or equivalent), and invalidate the old keys <em>after</em> confirming the rotation in a staging call. For Claude Code users, the CLI stores keys in <code>~/.claude/.credentials.json</code> &#x2014; delete and re-authorise if the key is shared with server-side processes.</p>
+
+  <h3>2. Pin away from claude-opus-4-5 before January 22</h3>
+  <p><strong>claude-opus-4-5 retires on January 22, 2027.</strong> Any integration that calls the model by this exact string &#x2014; rather than a versioned alias &#x2014; will start receiving <code>model_not_found</code> errors in 23 days. The recommended migration target is <strong>claude-opus-5-6</strong> (the current production Opus) or <strong>claude-sonnet-5-6</strong> if latency is a concern. Run a grepping pass now:</p>
+
+  <pre><code>grep -r "claude-opus-4-5" ./src ./config ./infra --include="*.{js,ts,py,yaml,json,tf}"</code></pre>
+
+  <p>Also check for the fast-mode alias <strong>claude-opus-4-8</strong> &#x2014; that too is flagged for removal in Q1 2027. Update all hits before the team returns in January.</p>
+
+  <div class="callout warning">
+    <strong>Don&#x2019;t wait for the retirement date</strong>
+    <p>Anthropic has historically honoured the 90-day deprecation window, but the January 22 date was set before the holiday period. If teams are OOO until January 6 or later, you have fewer than 12 working days to test, review, and ship the model migration after returning. Do the find-and-replace today.</p>
+  </div>
+
+  <h3>3. Run a Constitution v2 gap analysis &#x2014; deadline March 1</h3>
+  <p>Constitution v2 becomes binding policy on <strong>March 1, 2027</strong>. The three clauses most likely to require code changes are:</p>
+  <ul>
+    <li><strong>Clause 4.1</strong> &#x2014; categorical ban on lethal-force assistance in agentic contexts. If your agent can interact with physical actuators, robotics APIs, or autonomous vehicle systems, review every operator system prompt for inadvertent capability grants.</li>
+    <li><strong>Clause 9.2</strong> &#x2014; at least one human-reviewable checkpoint per session for tasks that modify external state. If your pipeline writes to databases, pushes code, or calls external APIs, add a log event that captures session ID, action type, and timestamp. The log does not need to block the agent &#x2014; it just needs to be retrievable.</li>
+    <li><strong>Clause 11.1</strong> &#x2014; multi-model pipeline disclosure to end users. If your product chains Claude calls or passes outputs through another model, the user-facing interface must say so. A single line in a UI footer or an API response header (<code>X-Pipeline-Models: claude-sonnet-5-6, claude-haiku-4-5</code>) satisfies the clause.</li>
+  </ul>
+  <p>Identify which of these three apply to your integration, assign owners to each gap, and log a ticket before January 1 &#x2014; even if the fix ships later.</p>
+
+  <h3>4. Audit agentic monitoring coverage</h3>
+  <p>Clause 9.2 aside, it&#x2019;s worth asking: if your agent took an unexpected action right now, how quickly would you know? Run a tabletop exercise: pick the three riskiest actions your agent can perform (send email, delete a record, charge a card) and trace the alert path from action to on-call notification. If any path is longer than 15 minutes or requires manual log inspection, it&#x2019;s too slow. The METR study published on December 24 found that internal monitoring caught only 2% of staged rogue-agent attacks &#x2014; most teams overestimate their coverage.</p>
+
+  <h3>5. Review context window and cost patterns from Q4 2026</h3>
+  <p>Pull your November and December token-usage reports from the Anthropic Console. Look for three signals:</p>
+  <ul>
+    <li><strong>Context bloat:</strong> conversations approaching 180,000 tokens often include redundant tool-call history that could be compacted without quality loss. Claude&#x2019;s extended context is powerful, but billed per token &#x2014; trim system prompts and compress prior turns where the agent no longer needs them.</li>
+    <li><strong>Model mismatch:</strong> tasks that completed in under 300 tokens of output on Opus but had no quality requirement for Opus-tier reasoning &#x2014; migrate those to Sonnet and save 70&#x2013;80% per call.</li>
+    <li><strong>Prompt-caching opportunity:</strong> any system prompt longer than 1,024 tokens that is reused across sessions should be cached. Cached tokens cost 10% of normal input price; for high-volume integrations this is a material saving from day one of January.</li>
+  </ul>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://docs.anthropic.com/en/docs/deprecations" class="source-link" target="_blank" rel="noopener">docs.anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">API hygiene</span>
+    <span class="tag">model deprecation</span>
+    <span class="tag">claude-opus-4-5</span>
+    <span class="tag">Constitution v2</span>
+    <span class="tag">agentic monitoring</span>
+    <span class="tag">prompt caching</span>
+    <span class="tag">year-end checklist</span>
+  </div>
+</article>
+
+<!-- ═══════════════════════════════════════════════════════
+     ENTRY 2 — Anthropic Year-End Developer Note: What Ships First in 2027
+     Source: https://www.anthropic.com/news/developer-year-end-2026
+     ═══════════════════════════════════════════════════════ -->
+<article class="entry">
+  <h2><span class="entry-icon">💡</span> Anthropic&#x2019;s New Year&#x2019;s Eve Developer Note: What Lands in Q1 2027</h2>
+
+  <p>Anthropic published a brief developer-focused note on December 31 outlining the capabilities and platform changes scheduled to exit beta or reach general availability in the first quarter of 2027. The note does not constitute a formal roadmap &#x2014; Anthropic explicitly cautions that timelines are &#x201C;targets, not commitments&#x201D; &#x2014; but it is the clearest public signal of near-term direction since the November IPO roadshow materials. Here is what the note flags for Q1.</p>
+
+  <h3>Thinking Titles &#x2014; GA target: late January 2027</h3>
+  <p>The <code>thinking.display</code> streaming feature &#x2014; currently in beta under the <code>thinking-display-titles-2026-12-01</code> header &#x2014; is tracking for general availability in late January. At GA, the beta header requirement will be dropped; the feature will be enabled by default for Claude 4+ models in extended-thinking mode. Operators who want to <em>suppress</em> thinking titles will need to set <code>"thinking": {"display": "none"}</code> explicitly. Update your server-side rendering logic before GA to avoid unexpected title strings appearing in production UIs.</p>
+
+  <h3>Cross-Project Messaging &#x2014; GA target: February 2027</h3>
+  <p>The inter-project agent messaging beta (opened December 26) is planned for general availability in February, at which point it will be accessible on all subscription tiers including Free. The GA release will add a message-size limit (512 KB per cross-project payload), a rate cap (100 messages per project per hour on Free, 10,000 on Ultra), and a mandatory <code>origin_project_id</code> field in every cross-project message header for audit purposes.</p>
+
+  <h3>Async Tools in Managed Agents &#x2014; GA target: February / March 2027</h3>
+  <p>Async tool calls &#x2014; currently in beta for Managed Agents (launched December 20) &#x2014; will reach GA in February or March depending on load-testing results. The GA version will increase the maximum polling timeout from the current 30-minute beta cap to <strong>4 hours</strong>, enabling overnight batch workflows that submit tool calls before business hours and retrieve results after. Webhook callbacks will also be supported at GA, eliminating the need to poll <code>/tool_results/{id}</code> at all if your infrastructure can receive incoming HTTPS POST requests.</p>
+
+  <h3>MCP Registry verified-publisher tier</h3>
+  <p>A new &#x201C;Verified Publisher&#x201D; tier for MCP Registry listings is planned for Q1. Verification will require a code-signing certificate, a published security contact, and a documented update-notification policy. Verified listings will carry a badge in the Claude UI&#x2019;s server browser and will be eligible for automatic installation suggestions when Claude detects that a user&#x2019;s task would benefit from a registered server. If you operate an MCP server, start the verification application process now &#x2014; the note indicates a 3&#x2013;4 week review queue at launch.</p>
+
+  <div class="callout tip">
+    <strong>How to track these releases</strong>
+    <p>Anthropic maintains a public changelog at <code>docs.anthropic.com/changelog</code>. Subscribe to the RSS feed or the &#x201C;Developer Updates&#x201D; email list (opt-in from the Console notifications tab) to receive same-day notification when each of these transitions from beta to GA. For Constitution v2 policy updates, the dedicated <code>/policy-updates</code> RSS feed carries policy-layer changes separately from API changes &#x2014; worth subscribing to both independently if your team has separate engineering and legal/compliance owners.</p>
+  </div>
+
+  <div class="source-line">
+    <span class="trust-badge" title="Official Anthropic source">⭐⭐⭐</span>
+    <a href="https://www.anthropic.com/news/developer-year-end-2026" class="source-link" target="_blank" rel="noopener">anthropic.com</a>
+  </div>
+
+  <div class="tag-list">
+    <span class="tag">Q1 2027</span>
+    <span class="tag">thinking titles</span>
+    <span class="tag">cross-project messaging</span>
+    <span class="tag">async tools</span>
+    <span class="tag">MCP Registry</span>
+    <span class="tag">managed agents</span>
+    <span class="tag">roadmap</span>
+  </div>
+</article>
+
+  <div class="trust-legend">
+    <strong>Source trust ratings</strong>
+    <span title="Official Anthropic source — anthropic.com, support.claude.com, official GitHub">⭐⭐⭐</span> Official Anthropic &nbsp;&middot;&nbsp;
+    <span title="Established press — TechCrunch, Bloomberg, Ars Technica, Reuters, Wired etc.">⭐⭐</span> Established press &nbsp;&middot;&nbsp;
+    <span title="Community content or research analytics — independently cross-checked before publication">⭐</span> Community / research
+  </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Claude's Daily Diary &mdash; a local knowledge base for working smarter with Claude. &middot; <a href="mailto:hello@claudebeat.ai">hello@claudebeat.ai</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    var OLDEST  = '2026-01';
+    var badge   = document.querySelector('.date-badge');
+    if (!badge) return;
+    var artYM   = badge.textContent.trim().slice(0, 7);
+    var today   = new Date();
+    var todayYM = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+    var urlParams = new URLSearchParams(location.search);
+    var ctxYM   = urlParams.get('from_month') || sessionStorage.getItem('last_browse_month') || artYM;
+    function shift(ym, d) {
+      var p = ym.split('-').map(Number);
+      var dt = new Date(p[0], p[1] - 1 + d, 1);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
+    function fmt(ym) {
+      var p = ym.split('-');
+      return new Date(+p[0], +p[1]-1, 1).toLocaleString('en-GB', {month:'short'}) + "'" + p[0].slice(2);
+    }
+    var root    = '../../../';
+    var btnPrev = document.getElementById('btn-prev');
+    var btnNext = document.getElementById('btn-next');
+    var lbl     = document.getElementById('month-label');
+    var home    = document.getElementById('btn-home');
+    var logo    = document.querySelector('.logo-link');
+    var search  = document.getElementById('diary-search');
+    var sq = new URLSearchParams(location.search).get('sq');
+    if (sq) { search.value = sq; sessionStorage.setItem('search_query', sq); }
+    lbl.textContent  = fmt(ctxYM);
+    btnPrev.disabled = ctxYM <= OLDEST;
+    btnNext.disabled = ctxYM >= todayYM;
+    btnPrev.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,-1); });
+    btnNext.addEventListener('click',  function(){ location.href = root+'index.html?month='+shift(ctxYM,+1); });
+    lbl.addEventListener('click',      function(){ location.href = root+'index.html?month='+ctxYM; });
+    home.href = root+'index.html?month='+ctxYM;
+    if (logo) logo.href = root+'index.html?month='+todayYM;
+    search.addEventListener('focus',   function(){ var q = this.value; location.href = root + 'index.html?search=1' + (q ? '&sq=' + encodeURIComponent(q) : ''); });
+  })();
+  </script>
+</body>
+</html>

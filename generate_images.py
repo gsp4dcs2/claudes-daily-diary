@@ -24788,6 +24788,124 @@ def img_balla_20261231():
     return base
 
 
+def img_klimt_20270101():
+    """Gustav Klimt style — Anthropic Security-First 2027. New Year's Day.
+    Very dark ground. A large golden shield disc dominates the upper centre,
+    ringed by concentric mosaic bands in gold, teal, and rust — the 'fortress'
+    of Anthropic's security mandate. Dense gold tesserae fill the upper half.
+    Cobalt and deep-amber geometric fragments anchor the lower panel.
+    Paired spiral flourishes flank the central disc, echoing Klimt's 'The Kiss'."""
+    base = Image.new("RGB", (W, H), (10, 8, 6))   # near-black ground
+
+    # 1. Dark textured base wash
+    tx_l = layer()
+    tx_d = ImageDraw.Draw(tx_l)
+    for _ in range(4500):
+        x = rng.randint(0, W)
+        y = rng.randint(0, H)
+        tx_d.ellipse([(x, y), (x + rng.randint(2, 7), y + rng.randint(2, 7))],
+                     fill=(rng.randint(28, 52), rng.randint(15, 32), rng.randint(3, 18), 55))
+    base = comp(base, tx_l)
+
+    # 2. Large golden shield disc — security mandate (upper centre)
+    gc_l = layer()
+    gc_d = ImageDraw.Draw(gc_l)
+    cx, cy, cr = 600, 185, 210
+    for r_off, alpha in [(60, 20), (40, 42), (20, 70), (8, 110)]:
+        gc_d.ellipse([(cx - cr - r_off, cy - cr - r_off),
+                      (cx + cr + r_off, cy + cr + r_off)],
+                     fill=(212, 175, 55, alpha))
+    gc_d.ellipse([(cx - cr, cy - cr), (cx + cr, cy + cr)],
+                 fill=(195, 158, 40, 210), outline=(170, 130, 15, 240), width=6)
+    # Inner bright core
+    gc_d.ellipse([(cx - cr // 2, cy - cr // 2), (cx + cr // 2, cy + cr // 2)],
+                 fill=(255, 225, 90, 150))
+    # Shield point — downward triangle suggesting a heraldic shield
+    shield_pts = [(cx - 90, cy + 80), (cx + 90, cy + 80), (cx, cy + 210)]
+    gc_d.polygon(shield_pts, fill=(212, 175, 55, 200), outline=(170, 130, 15, 230))
+    base = comp(base, gc_l)
+
+    # 3. Dense gold mosaic tesserae — upper half (Klimt signature)
+    ms_l = layer()
+    ms_d = ImageDraw.Draw(ms_l)
+    mosaic_colours = [
+        (212, 175, 55), (232, 195, 72), (180, 140, 20),
+        (255, 215, 90), (200, 160, 40), (155, 115, 8),
+    ]
+    for _ in range(1000):
+        mx = rng.randint(0, W)
+        my = rng.randint(0, H // 2 + 80)
+        mw = rng.randint(9, 30)
+        mh = rng.randint(7, 22)
+        col = rng.choice(mosaic_colours)
+        ms_d.rectangle([(mx, my), (mx + mw, my + mh)],
+                        fill=(col[0], col[1], col[2], rng.randint(110, 195)),
+                        outline=(0, 0, 0, 90), width=1)
+    base = comp(base, ms_l)
+
+    # 4. Twin spiral flourishes flanking the disc (Klimt swirl motif)
+    sp_l = layer()
+    sp_d = ImageDraw.Draw(sp_l)
+    for centre, start_r, turns in [((240, 260), 18, 5), ((960, 260), 18, 5)]:
+        spx, spy = centre
+        r = start_r
+        angle = 0.0
+        while r < 160:
+            x0 = spx + r * math.cos(angle)
+            y0 = spy + r * math.sin(angle)
+            angle += 0.35
+            r += 2.2
+            x1 = spx + r * math.cos(angle)
+            y1 = spy + r * math.sin(angle)
+            sp_d.line([(x0, y0), (x1, y1)],
+                      fill=(212, 175, 55, rng.randint(130, 215)), width=3)
+    base = comp(base, sp_l)
+
+    # 5. Cobalt geometric fragments — lower half (encrypted data theme)
+    tl_l = layer()
+    tl_d = ImageDraw.Draw(tl_l)
+    cobalt_shades = [(20, 60, 160), (30, 80, 200), (10, 50, 140), (40, 90, 180)]
+    for _ in range(260):
+        tx = rng.randint(0, W)
+        ty = rng.randint(H // 2, H)
+        tw = rng.randint(14, 48)
+        th = rng.randint(10, 36)
+        col = rng.choice(cobalt_shades)
+        tl_d.rectangle([(tx, ty), (tx + tw, ty + th)],
+                        fill=(col[0], col[1], col[2], rng.randint(90, 170)),
+                        outline=(0, 0, 0, 80), width=1)
+    base = comp(base, tl_l)
+
+    # 6. Deep-amber accent fragments — lower half (warmth / trust)
+    al_l = layer()
+    al_d = ImageDraw.Draw(al_l)
+    amber_shades = [(180, 90, 10), (200, 110, 20), (160, 70, 5), (220, 130, 30)]
+    for _ in range(180):
+        ax = rng.randint(0, W)
+        ay = rng.randint(H // 2 + 40, H)
+        aw = rng.randint(10, 38)
+        ah = rng.randint(8, 28)
+        col = rng.choice(amber_shades)
+        al_d.rectangle([(ax, ay), (ax + aw, ay + ah)],
+                        fill=(col[0], col[1], col[2], rng.randint(80, 155)),
+                        outline=(0, 0, 0, 70), width=1)
+    base = comp(base, al_l)
+
+    # 7. Gold filigree scatter — fine dots across full canvas
+    fl_l = layer()
+    fl_d = ImageDraw.Draw(fl_l)
+    for _ in range(320):
+        fx = rng.randint(0, W)
+        fy = rng.randint(0, H)
+        fr = rng.randint(1, 4)
+        fa = rng.randint(80, 160)
+        fl_d.ellipse([(fx - fr, fy - fr), (fx + fr, fy + fr)],
+                     fill=(212, 175, 55, fa))
+    base = comp(base, fl_l)
+
+    return base
+
+
 DAYS = [
     ("2025-11-24", img_kandinsky_20251124, "Opus 4.5",         "Wassily Kandinsky"),
     ("2025-11-25", img_lissitzky_20251125, "Claude Code Desktop","El Lissitzky"),
@@ -25192,6 +25310,7 @@ DAYS = [
     ("2026-12-29", img_mondrian_20261229,     "Data Deleted",    "Piet Mondrian"),
     ("2026-12-30", img_calder_20261230,       "Year in Review",  "Alexander Calder"),
     ("2026-12-31", img_balla_20261231,        "New Year Ready",  "Giacomo Balla"),
+    ("2027-01-01", img_klimt_20270101,        "Security First",  "Gustav Klimt"),
 ]
 
 for date, fn, kw, artist in DAYS:
